@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>R7AAL · مهندس سوفتوير · تصميم وتطوير مواقع وأبلكيشن</title>
 <meta name="description" content="مهندس سوفتوير ببني وأصمم مواقع وأبلكيشن من الأول للآخر.">
-<meta name="build" content="v12v-20261227-1949">
+<meta name="build" content="v12w-20261227-1951">
 <style>html[data-theme="light"]{color-scheme:light}</style>
 <script>(function(){try{var q=new URLSearchParams(location.search).get("theme");
 if(q==="light"||q==="dark"){if(q==="dark"){localStorage.removeItem("r7aal-theme");}else{localStorage.setItem("r7aal-theme","light");}}
@@ -2323,11 +2323,6 @@ html:not(.js) .rv,html:not(.js) .hv,html:not(.js) .masked .mi{opacity:1!importan
   transform-origin:left center;white-space:nowrap}
 .lab-para{max-width:46ch;font-family:var(--ar);font-weight:calc(var(--w) * .6);letter-spacing:var(--ls);
   line-height:calc(var(--lh) + .25);font-size:15px;color:var(--tx);opacity:.86;margin:0}
-.lab-read{display:flex;flex-wrap:wrap;gap:clamp(12px,2.6vw,30px);font-family:Geist,var(--ar);
-  font-size:11px;letter-spacing:.1em;color:var(--ink-3);border-top:1px solid var(--hair);padding-top:14px}
-.lab-read span{display:flex;flex-direction:column;gap:3px}
-.lab-read b{font-size:15px;font-weight:500;color:var(--blue2);letter-spacing:.02em;font-variant-numeric:tabular-nums}
-.lab-read i{font-style:normal;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
 .lab-ctl{display:flex;flex-direction:column;gap:14px}
 .lab-ctl-top{display:flex;justify-content:space-between;font-family:Geist,var(--ar);font-size:10px;
   letter-spacing:.18em;color:var(--mute)}
@@ -2721,24 +2716,17 @@ html[data-theme="light"] .cs-hero .cs-tag{background:rgba(255,255,255,.86);borde
 <!-- NOW -->
 <section class="lab" id="lab">
   <div class="sec-head"><span class="n rv">LAB</span><h2 data-mask class="rv" style="--i:1">المعمل</h2><span class="l rv" style="--i:2"></span></div>
-  <p class="lab-lead rv" style="--i:3">ده مش فيديو ولا صورة. اسحب الشريط، والنص اللي قدامك بيتغيّر بجد: الوزن، والمسافات بين الحروف، والتباعد بين السطور. نظام تايبوجرافي كامل في إيدك.</p>
+  <p class="lab-lead rv" style="--i:3">كلمة واحدة، وحالتين: عنوان، ونص. اسحب بينهم.</p>
   <div class="lab-grid rv" style="--i:4">
     <div class="lab-stage" id="labStage" style="--w:340;--ls:-.01em;--lh:1.18;--fs:1">
       <span class="lab-live" aria-hidden="true"><i></i>LIVE</span>
       <span class="lab-word" id="labWord" dir="ltr">R7AAL</span>
-      <p class="lab-para">اللي بيبان بسيط هو اللي متظبط أكتر. الوزن والمسافة والسطر كلهم قرار واحد.</p>
-      <div class="lab-read">
-        <span><b id="labW">340</b><i>الوزن</i></span>
-        <span><b id="labT">-.010</b><i>تباعد الحروف</i></span>
-        <span><b id="labL">1.18</b><i>التباعد بين السطور</i></span>
-        <span><b id="labS">96</b><i>الحجم</i></span>
-      </div>
+      <p class="lab-para">اللي بيبان بسيط هو اللي متظبط أكتر.</p>
     </div>
     <div class="lab-ctl">
       <div class="lab-ctl-top"><span>عرض</span><span>نص</span></div>
       <input class="lab-range" id="labRange" type="range" min="0" max="100" value="12" step="1"
-             aria-label="Display to text: weight, tracking, leading and size" aria-valuetext="Display">
-      <p class="lab-hint">اسحب الشريط: من العرض للنص.</p>
+             aria-label="Display to text" aria-valuetext="Display">
     </div>
   </div>
 </section>
@@ -3276,15 +3264,13 @@ frame();
     "أفكار وسكربتات وخطة نشر بشكل موحّد":"Ideas, scripts and a publishing plan in one consistent voice",
     "كتابة كلام البروفايل والباقات بشكل مقنع":"Profile and package copy that actually persuades",
     /* lab labels */
-    "عرض":"DISPLAY","نص":"TEXT","الوزن":"WEIGHT","تباعد الحروف":"TRACKING",
-    "التباعد بين السطور":"LEADING","الحجم":"SIZE",
+    "عرض":"DISPLAY","نص":"TEXT",
     /* lab */
     "المعمل":"The Lab",
-    "اسحب الشريط، والنص اللي قدامك بيتغيّر بجد: الوزن، والمسافات بين الحروف، والتباعد بين السطور. نظام تايبوجرافي كامل في إيدك.":
-      "This is not a video and not an image. Drag the control and the text in front of you really changes: weight, letter spacing, leading. A whole type system in your hand.",
-    "اللي بيبان بسيط هو اللي متظبط أكتر. الوزن والمسافة والسطر كلهم قرار واحد.":
-      "What looks simple is what has been tuned hardest. Weight, spacing and leading are one decision.",
-    "اسحب الشريط: من العرض للنص.":"Drag the control: display to text.",
+    "كلمة واحدة، وحالتين: عنوان، ونص. اسحب بينهم.":
+      "One word, two states: display, and text. Drag between them.",
+    "اللي بيبان بسيط هو اللي متظبط أكتر.":
+      "What looks simple is what has been tuned hardest.",
     /* process */
     "طريقتي في الشغل":"How I work","كمّل سكرول، الخطوات بتمشي أفقي":"Keep scrolling",
     "كلمني":"Talk to me","نتفق":"We agree","أنفّذ":"I build","تسليم ومتابعة":"Handover and follow-up",
@@ -3927,11 +3913,6 @@ var R7AAL_STATUS = {
   /* --- 1. the lab: one control drives a real type system --- */
   var range = document.getElementById('labRange');
   var stage = document.getElementById('labStage');
-  var word  = document.getElementById('labWord');
-  var outW  = document.getElementById('labW');
-  var outT  = document.getElementById('labT');
-  var outL  = document.getElementById('labL');
-  var outS  = document.getElementById('labS');
   var lerp = function(a,b,t){ return a + (b-a)*t; };
   function lab(){
     if(!range || !stage) return;
@@ -3944,10 +3925,6 @@ var R7AAL_STATUS = {
     stage.style.setProperty('--ls', ls.toFixed(3) + 'em');
     stage.style.setProperty('--lh', lh.toFixed(2));
     stage.style.setProperty('--fs', fs.toFixed(3));
-    if(outW) outW.textContent = w;
-    if(outT) outT.textContent = (ls >= 0 ? '+' : '−') + Math.abs(ls).toFixed(3);
-    if(outL) outL.textContent = lh.toFixed(2);
-    if(outS && word) outS.textContent = Math.round(parseFloat(getComputedStyle(word).fontSize));
     var v = t < 0.12 ? 'Display' : t > 0.88 ? 'Text' : 'Between display and text';
     range.setAttribute('aria-valuetext', v);
   }
