@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>R7AAL — مهندس سوفتوير · تصميم وتطوير مواقع وأبلكيشن</title>
 <meta name="description" content="مهندس سوفتوير ببني وأصمم مواقع وأبلكيشن من الأول للآخر.">
-<meta name="build" content="v12j-20261227-1132">
+<meta name="build" content="v12k-20261227-1136">
 <style>html[data-theme="light"]{color-scheme:light}</style>
 <script>(function(){try{var q=new URLSearchParams(location.search).get("theme");
 if(q==="light"||q==="dark"){if(q==="dark"){localStorage.removeItem("r7aal-theme");}else{localStorage.setItem("r7aal-theme","light");}}
@@ -2433,6 +2433,23 @@ html[lang="ar"] .lab-read i{font-size:10.5px}
 
   html[data-theme="light"] .intro .iskip{color:rgba(11,11,12,.72)!important;border-color:rgba(11,11,12,.28)!important}
 
+<style>
+/* ===== v12k — the hero hands off to the work grid instead of cutting ===== */
+.projects{position:relative;isolation:isolate}
+.projects::before,.projects::after{content:"";position:absolute;pointer-events:none;left:50%;translate:-50% 0;z-index:3}
+/* horizontal hairline across the seam, drawn by scroll */
+.projects::before{top:-1px;height:1px;width:calc(var(--seam,0) * 100%);max-width:100%;
+  background:linear-gradient(90deg,transparent,rgba(122,170,255,.6) 22%,rgba(122,170,255,.6) 78%,transparent);
+  opacity:calc(.35 + var(--seam,0) * .65)}
+/* a short vertical stitch dropping into the grid */
+.projects::after{top:0;width:1px;height:calc(var(--seam,0) * 56px);
+  background:linear-gradient(180deg,rgba(122,170,255,.55),rgba(122,170,255,0))}
+@media (max-width:860px){ .projects::after{height:calc(var(--seam,0) * 34px)} }
+html[data-theme="light"] .projects::before{background:linear-gradient(90deg,transparent,rgba(31,99,214,.5) 22%,rgba(31,99,214,.5) 78%,transparent)}
+html[data-theme="light"] .projects::after{background:linear-gradient(180deg,rgba(31,99,214,.45),rgba(31,99,214,0))}
+/* the two names and the portrait are scrubbed from JS; keep it on the compositor */
+.hero .disp .ln,.hero .portrait{will-change:transform,opacity}
+@media (prefers-reduced-motion: reduce){ .hero .disp .ln,.hero .portrait{will-change:auto} }
 </style>
 </head>
 <body class="ready">
@@ -3708,6 +3725,8 @@ var R7AAL_STATUS = {
 
   /* 3 — one loop for every scroll-driven effect */
   var hero = document.querySelector('.hero');
+  var portrait = hero && hero.querySelector('.portrait');
+  var workSec = document.getElementById('work');
   var disp = hero && hero.querySelector('.disp');
   var lnA = disp && disp.querySelector('.ln');
   var lnB = disp && disp.querySelector('.ln2');
@@ -3726,13 +3745,26 @@ var R7AAL_STATUS = {
     var y = window.pageYOffset || docEl.scrollTop || 0;
     var vh = innerHeight;
 
-    if(hero && desk()){
-      var p = clamp(y / (vh * 0.9), 0, 1);
-      hero.style.setProperty('--py', (p * 86 * calm).toFixed(1) + 'px');
+    if(hero){
+      /* v12k - one connected moment: the hero does not cut to the work grid, it hands off.
+         Progress runs across the whole hero, not just the first screen. */
+      var heroH = hero.offsetHeight || vh;
+      var p = clamp(y / (heroH * 0.94), 0, 1);
+      var pe = p * p;
+      hero.style.setProperty('--py', (pe * 86 * calm).toFixed(1) + 'px');
       if(lnA && lnB){
-        lnA.style.transform = 'translate3d(' + (-p * 34 * calm).toFixed(1) + 'px,0,0)';
-        lnB.style.transform = 'translate3d(' + ( p * 34 * calm).toFixed(1) + 'px,0,0)';
+        var sp = (desk() ? 148 : 76) * calm;
+        lnA.style.transform = 'translate3d(' + (-pe * sp).toFixed(1) + 'px,0,0)';
+        lnB.style.transform = 'translate3d(' + ( pe * sp).toFixed(1) + 'px,0,0)';
+        var lo = Math.max(0, (p - 0.3) / 0.7);
+        lnA.style.opacity = lnB.style.opacity = (1 - lo * 0.92 * calm).toFixed(3);
       }
+      if(portrait){
+        var q = Math.max(0, (p - 0.4) / 0.6);
+        portrait.style.transform = 'translate3d(0,' + (q * 34 * calm).toFixed(1) + 'px,0) scale(' + (1 - q * 0.07 * calm).toFixed(3) + ')';
+        portrait.style.opacity = (1 - q * 0.6 * calm).toFixed(3);
+      }
+      if(workSec) workSec.style.setProperty('--seam', p.toFixed(3));
     }
 
     for(var i = 0; i < pxEls.length; i++){
