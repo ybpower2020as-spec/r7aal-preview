@@ -6,7 +6,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>R7AAL — مهندس سوفتوير · تصميم وتطوير مواقع وأبلكيشن</title>
 <meta name="description" content="مهندس سوفتوير ببني وأصمم مواقع وأبلكيشن من الأول للآخر.">
-<meta name="build" content="v12i-20261227-1125">
+<meta name="build" content="v12j-20261227-1132">
+<style>html[data-theme="light"]{color-scheme:light}</style>
+<script>(function(){try{var q=new URLSearchParams(location.search).get("theme");
+if(q==="light"||q==="dark"){if(q==="dark"){localStorage.removeItem("r7aal-theme");}else{localStorage.setItem("r7aal-theme","light");}}
+if(localStorage.getItem("r7aal-theme")==="light"){document.documentElement.setAttribute("data-theme","light");}
+}catch(e){}})();</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="R7AAL">
 <meta property="og:url" content="https://ybpower2020as-spec.github.io/r7aal-preview/preview.html">
@@ -1547,88 +1552,91 @@ html:not(.js) .intro{display:none!important}
    (assets/dark-UymBx64l.css: --bg #0b0b0c, --bg-2 #0e0e10, --bg-3 #111113, --tile #161618,
    --tile-2 #121214, --ink #f2f1ee at 100/70/54/34%, --hair 10/17%, --plate #111113).
    Their accent brightens on dark; ours stays the brand blue. ===== */
-@media (prefers-color-scheme: dark){
-  html{color-scheme:dark}
-  :root{
+/* v12j: dark (default) theme */
+
+  html:not([data-theme="light"]){color-scheme:dark}
+  html:not([data-theme="light"]){
     --bg:#0b0b0c; --bg-2:#0e0e10; --bg-3:#111113;
     --tile:#161618; --tile-2:#121214;
     --ink:#f2f1ee; --ink-2:rgba(242,241,238,.70); --ink-3:rgba(242,241,238,.54); --ink-4:rgba(242,241,238,.34);
     --hair:rgba(242,241,238,.10); --hair-2:rgba(242,241,238,.17); --plate:#111113;
   }
-  body{background:var(--bg);color:var(--ink)}
-  .hero .disp,.hero .disp .ln2>span,.disp2,.who b,.contact p{color:var(--ink)!important}
-  .hero-kick{color:rgba(242,241,238,.55)!important}
-  .hero-kick::before{background:#6fa8f5;box-shadow:0 0 10px rgba(111,168,245,.8)}
-  .hlinks .ico{color:rgba(242,241,238,.5)!important}
-  .hlinks a:hover .ico{color:#f2f1ee!important}
-  .hlinks span.hl::after{background:rgba(242,241,238,.18)!important}
-  #nav .cta{background:rgba(242,241,238,.08)!important;color:#f2f1ee!important;
+  html:not([data-theme="light"]) body{background:var(--bg);color:var(--ink)}
+  html:not([data-theme="light"]) .hero .disp, html:not([data-theme="light"]) .hero .disp .ln2>span, html:not([data-theme="light"]) .disp2, html:not([data-theme="light"]) .who b, html:not([data-theme="light"]) .contact p{color:var(--ink)!important}
+  html:not([data-theme="light"]) .hero-kick{color:rgba(242,241,238,.55)!important}
+  html:not([data-theme="light"]) .hero-kick::before{background:#6fa8f5;box-shadow:0 0 10px rgba(111,168,245,.8)}
+  html:not([data-theme="light"]) .hlinks .ico{color:rgba(242,241,238,.5)!important}
+  html:not([data-theme="light"]) .hlinks a:hover .ico{color:#f2f1ee!important}
+  html:not([data-theme="light"]) .hlinks span.hl::after{background:rgba(242,241,238,.18)!important}
+  html:not([data-theme="light"]) #nav .cta{background:rgba(242,241,238,.08)!important;color:#f2f1ee!important;
     box-shadow:inset 0 0 0 1px rgba(242,241,238,.22)!important}
-  #nav .cta .ar{color:#6fa8f5!important}
-  .nav .brand b,.nav .brand span{color:var(--ink)!important}
-  .contact,.about2,.services,.tst,.work,.projects,.journey,.more{border-color:rgba(242,241,238,.09)!important}
-  .foot{border-color:rgba(242,241,238,.10)!important;background:var(--bg-3)!important}
-  .foot-big{background:linear-gradient(180deg,rgba(242,241,238,.22),rgba(242,241,238,.03));
+  html:not([data-theme="light"]) #nav .cta .ar{color:#6fa8f5!important}
+  html:not([data-theme="light"]) .nav .brand b, html:not([data-theme="light"]) .nav .brand span{color:var(--ink)!important}
+  html:not([data-theme="light"]) .contact, html:not([data-theme="light"]) .about2, html:not([data-theme="light"]) .services, html:not([data-theme="light"]) .tst, html:not([data-theme="light"]) .work, html:not([data-theme="light"]) .projects, html:not([data-theme="light"]) .journey, html:not([data-theme="light"]) .more{border-color:rgba(242,241,238,.09)!important}
+  html:not([data-theme="light"]) .foot{border-color:rgba(242,241,238,.10)!important;background:var(--bg-3)!important}
+  html:not([data-theme="light"]) .foot-big{background:linear-gradient(180deg,rgba(242,241,238,.22),rgba(242,241,238,.03));
     -webkit-background-clip:text;background-clip:text;color:transparent}
-  .foot-row a{color:rgba(242,241,238,.5)!important}
-  .srow .pts li::after{color:rgba(242,241,238,.38)!important}
-  .srow:hover{background:rgba(91,155,240,.10)!important}
-  .card,.mtile,.scard{background-color:var(--tile)!important}
-  .intro{background:#0b0b0c}
-  .intro__half{background:#0b0b0c}
-  .intro__word{color:#f2f1ee}
-  .iskip{background:rgba(0,0,0,.55);border-color:rgba(242,241,238,.14);color:rgba(242,241,238,.55)}
-  .cursor .cring{border-color:rgba(242,241,238,.4)}
-  .arc{border-color:rgba(242,241,238,.10)!important}
-}
+  html:not([data-theme="light"]) .foot-row a{color:rgba(242,241,238,.5)!important}
+  html:not([data-theme="light"]) .srow .pts li::after{color:rgba(242,241,238,.38)!important}
+  html:not([data-theme="light"]) .srow:hover{background:rgba(91,155,240,.10)!important}
+  html:not([data-theme="light"]) .card, html:not([data-theme="light"]) .mtile, html:not([data-theme="light"]) .scard{background-color:var(--tile)!important}
+  html:not([data-theme="light"]) .intro{background:#0b0b0c}
+  html:not([data-theme="light"]) .intro__half{background:#0b0b0c}
+  html:not([data-theme="light"]) .intro__word{color:#f2f1ee}
+  html:not([data-theme="light"]) .iskip{background:rgba(0,0,0,.55);border-color:rgba(242,241,238,.14);color:rgba(242,241,238,.55)}
+  html:not([data-theme="light"]) .cursor .cring{border-color:rgba(242,241,238,.4)}
+  html:not([data-theme="light"]) .arc{border-color:rgba(242,241,238,.10)!important}
+
 /* v7CH — dark: the nav and the hero copy carried literal light-theme ink, so force them */
-@media (prefers-color-scheme: dark){
-  #nav{background:var(--plate)!important;box-shadow:inset 0 0 0 1px rgba(242,241,238,.10)!important}
-  #nav .brand b,#nav .brand span,#nav .nlinks,#nav .nlinks a{color:rgba(242,241,238,.80)!important}
-  #nav .nlinks a:hover,#nav .nlinks a.on{color:#f2f1ee!important}
-  #nav .nlinks a::after{background:rgba(242,241,238,.35)!important}
-  .hero .hb-text,.hero .hb-text .role,.hero .hb-text .lead,
-  .hero .hb-right .hlinks a,.hero .hb-right .hlinks span.hl{color:rgba(242,241,238,.74)!important}
-  .hero .hb-text .role b{color:#6fa8f5!important}
-  .hero .hb-right .hpill{background:#5b9bf0!important;color:#0b0b0c!important}
-  .hero .hb-right .hpill i{background:#0b0b0c!important;color:#f2f1ee!important}
-}
+/* v12j: dark (default) theme */
+
+  html:not([data-theme="light"]) #nav{background:var(--plate)!important;box-shadow:inset 0 0 0 1px rgba(242,241,238,.10)!important}
+  html:not([data-theme="light"]) #nav .brand b, html:not([data-theme="light"]) #nav .brand span, html:not([data-theme="light"]) #nav .nlinks, html:not([data-theme="light"]) #nav .nlinks a{color:rgba(242,241,238,.80)!important}
+  html:not([data-theme="light"]) #nav .nlinks a:hover, html:not([data-theme="light"]) #nav .nlinks a.on{color:#f2f1ee!important}
+  html:not([data-theme="light"]) #nav .nlinks a::after{background:rgba(242,241,238,.35)!important}
+  html:not([data-theme="light"]) .hero .hb-text, html:not([data-theme="light"]) .hero .hb-text .role, html:not([data-theme="light"]) .hero .hb-text .lead, html:not([data-theme="light"]) .hero .hb-right .hlinks a, html:not([data-theme="light"]) .hero .hb-right .hlinks span.hl{color:rgba(242,241,238,.74)!important}
+  html:not([data-theme="light"]) .hero .hb-text .role b{color:#6fa8f5!important}
+  html:not([data-theme="light"]) .hero .hb-right .hpill{background:#5b9bf0!important;color:#0b0b0c!important}
+  html:not([data-theme="light"]) .hero .hb-right .hpill i{background:#0b0b0c!important;color:#f2f1ee!important}
+
 /* v7CI — dark: the brand wordmark is gradient-filled text, so force a light fill */
-@media (prefers-color-scheme: dark){
-  #nav .brand b{-webkit-text-fill-color:#f2f1ee!important;color:#f2f1ee!important}
-}
+/* v12j: dark (default) theme */
+
+  html:not([data-theme="light"]) #nav .brand b{-webkit-text-fill-color:#f2f1ee!important;color:#f2f1ee!important}
+
 /* v7CJ — dark: the remaining surfaces and body copy that were still light-theme literals */
-@media (prefers-color-scheme: dark){
-  .card,.mtile,.scard,.cimg,.card .cin,.jitem,.proj,.pcard{background-color:var(--tile)!important;
+/* v12j: dark (default) theme */
+
+  html:not([data-theme="light"]) .card, html:not([data-theme="light"]) .mtile, html:not([data-theme="light"]) .scard, html:not([data-theme="light"]) .cimg, html:not([data-theme="light"]) .card .cin, html:not([data-theme="light"]) .jitem, html:not([data-theme="light"]) .proj, html:not([data-theme="light"]) .pcard{background-color:var(--tile)!important;
     border-color:rgba(242,241,238,.10)!important}
-  .card *,.mtile *,.scard *,.jitem *{color:rgba(242,241,238,.78)}
-  .card h3,.mtile h3,.scard h3,.jitem h3,.jitem b{color:#f2f1ee!important}
-  .about2,.about2 p,.about2 .acol-text,.about2 .acol-text p,.who{color:rgba(242,241,238,.78)!important}
-  .about2 h2,.about2 .big2,.who b{color:#f2f1ee!important}
-  .journey p,.journey span,.contact p{color:rgba(242,241,238,.78)!important}
-  .contact h2,.contact .big,.contact a,.foot-row,.tnote{color:#f2f1ee!important}
-  .lbl,.n{color:rgba(242,241,238,.5)!important}
+  html:not([data-theme="light"]) .card *, html:not([data-theme="light"]) .mtile *, html:not([data-theme="light"]) .scard *, html:not([data-theme="light"]) .jitem *{color:rgba(242,241,238,.78)}
+  html:not([data-theme="light"]) .card h3, html:not([data-theme="light"]) .mtile h3, html:not([data-theme="light"]) .scard h3, html:not([data-theme="light"]) .jitem h3, html:not([data-theme="light"]) .jitem b{color:#f2f1ee!important}
+  html:not([data-theme="light"]) .about2, html:not([data-theme="light"]) .about2 p, html:not([data-theme="light"]) .about2 .acol-text, html:not([data-theme="light"]) .about2 .acol-text p, html:not([data-theme="light"]) .who{color:rgba(242,241,238,.78)!important}
+  html:not([data-theme="light"]) .about2 h2, html:not([data-theme="light"]) .about2 .big2, html:not([data-theme="light"]) .who b{color:#f2f1ee!important}
+  html:not([data-theme="light"]) .journey p, html:not([data-theme="light"]) .journey span, html:not([data-theme="light"]) .contact p{color:rgba(242,241,238,.78)!important}
+  html:not([data-theme="light"]) .contact h2, html:not([data-theme="light"]) .contact .big, html:not([data-theme="light"]) .contact a, html:not([data-theme="light"]) .foot-row, html:not([data-theme="light"]) .tnote{color:#f2f1ee!important}
+  html:not([data-theme="light"]) .lbl, html:not([data-theme="light"]) .n{color:rgba(242,241,238,.5)!important}
   @media(max-width:860px){
-    #nav,.nav{background:var(--plate)!important;border-color:rgba(242,241,238,.10)!important}
-    .mmenu{background:var(--bg)!important}
-    .mmenu a{color:rgba(242,241,238,.85)!important}
-    .mbtn{background:rgba(242,241,238,.08)!important}
+    html:not([data-theme="light"]) #nav, html:not([data-theme="light"]) .nav{background:var(--plate)!important;border-color:rgba(242,241,238,.10)!important}
+    html:not([data-theme="light"]) .mmenu{background:var(--bg)!important}
+    html:not([data-theme="light"]) .mmenu a{color:rgba(242,241,238,.85)!important}
+    html:not([data-theme="light"]) .mbtn{background:rgba(242,241,238,.08)!important}
   }
-}
+
 /* v7CK — dark: headings and service-row titles were still light-theme ink; plus the dark intro
    (black screen, the mark builds in like a pen stroke over 1.25s = their pen animation) */
-@media (prefers-color-scheme: dark){
-  .big,.big2,.sec-head h2,.pin-head h2,.statement,.srow h3,.step h3,.scard b,
-  .card h3,.jitem h3,.jitem b,.about2 h2,.about2 .big2{color:#f2f1ee!important}
-  .big2 em,.big2 span:last-child{color:rgba(242,241,238,.55)!important}
-  .srow h3{opacity:.72}
-  .srow:hover h3{opacity:1}
-  .srow .idx{color:rgba(242,241,238,.45)!important}
-  .srow .pts li{color:rgba(242,241,238,.6)!important}
-  .intro__mark img{animation:r7draw 1.25s var(--inout) backwards!important;
+/* v12j: dark (default) theme */
+
+  html:not([data-theme="light"]) .big, html:not([data-theme="light"]) .big2, html:not([data-theme="light"]) .sec-head h2, html:not([data-theme="light"]) .pin-head h2, html:not([data-theme="light"]) .statement, html:not([data-theme="light"]) .srow h3, html:not([data-theme="light"]) .step h3, html:not([data-theme="light"]) .scard b, html:not([data-theme="light"]) .card h3, html:not([data-theme="light"]) .jitem h3, html:not([data-theme="light"]) .jitem b, html:not([data-theme="light"]) .about2 h2, html:not([data-theme="light"]) .about2 .big2{color:#f2f1ee!important}
+  html:not([data-theme="light"]) .big2 em, html:not([data-theme="light"]) .big2 span:last-child{color:rgba(242,241,238,.55)!important}
+  html:not([data-theme="light"]) .srow h3{opacity:.72}
+  html:not([data-theme="light"]) .srow:hover h3{opacity:1}
+  html:not([data-theme="light"]) .srow .idx{color:rgba(242,241,238,.45)!important}
+  html:not([data-theme="light"]) .srow .pts li{color:rgba(242,241,238,.6)!important}
+  html:not([data-theme="light"]) .intro__mark img{animation:r7draw 1.25s var(--inout) backwards!important;
     -webkit-mask-image:linear-gradient(90deg,#000 0,#000 100%);}
-  @keyframes r7draw{0%{clip-path:inset(0 100% 0 0)}100%{clip-path:inset(0 0 0 0)}}
-}
+  @keyframes r7draw{html:not([data-theme="light"]) 0%{clip-path:inset(0 100% 0 0)}html:not([data-theme="light"]) 100%{clip-path:inset(0 0 0 0)}}
+
 /* ===== v7CL — the suit edge: no hard cut, no lighter block behind the portrait =====
    The asset already fades to alpha 0 over its last ~15%; the hard line was `.hero-mid{overflow:hidden}`
    clipping the portrait box. Open it, put the portrait back where v7m had it on phones, and make the
@@ -1639,38 +1647,41 @@ html:not(.js) .intro{display:none!important}
   .hero .portrait{margin-top:1.5%!important}
 }
 /* v7CM — dark: the process steps, journey/more tiles and contact copy still used the old dark-on-light set */
-@media (prefers-color-scheme: dark){
-  .step{background-color:var(--tile)!important;border-color:rgba(242,241,238,.10)!important}
-  .step h3{color:#f2f1ee!important}
-  .step p{color:rgba(242,241,238,.66)!important}
-  .step .sn{color:#6fa8f5!important}
-  .step:hover{background:rgba(242,241,238,.05)!important;border-color:rgba(242,241,238,.20)!important}
-  .steps::before{background:rgba(242,241,238,.10)!important}
-  .scard{background-color:var(--tile)!important;border-color:rgba(242,241,238,.10)!important}
-  .scard b{color:#f2f1ee!important}
-  .scard p,.scard span,.scard li{color:rgba(242,241,238,.66)!important}
-  .contact p{color:rgba(242,241,238,.66)!important}
-  .jitem,.jitem b,.jitem span,.jitem p{color:rgba(242,241,238,.78)!important}
-  .jitem{border-color:rgba(242,241,238,.10)!important}
-  .tnote,.chips .chip{color:rgba(242,241,238,.6)!important;border-color:rgba(242,241,238,.14)!important}
-}
+/* v12j: dark (default) theme */
+
+  html:not([data-theme="light"]) .step{background-color:var(--tile)!important;border-color:rgba(242,241,238,.10)!important}
+  html:not([data-theme="light"]) .step h3{color:#f2f1ee!important}
+  html:not([data-theme="light"]) .step p{color:rgba(242,241,238,.66)!important}
+  html:not([data-theme="light"]) .step .sn{color:#6fa8f5!important}
+  html:not([data-theme="light"]) .step:hover{background:rgba(242,241,238,.05)!important;border-color:rgba(242,241,238,.20)!important}
+  html:not([data-theme="light"]) .steps::before{background:rgba(242,241,238,.10)!important}
+  html:not([data-theme="light"]) .scard{background-color:var(--tile)!important;border-color:rgba(242,241,238,.10)!important}
+  html:not([data-theme="light"]) .scard b{color:#f2f1ee!important}
+  html:not([data-theme="light"]) .scard p, html:not([data-theme="light"]) .scard span, html:not([data-theme="light"]) .scard li{color:rgba(242,241,238,.66)!important}
+  html:not([data-theme="light"]) .contact p{color:rgba(242,241,238,.66)!important}
+  html:not([data-theme="light"]) .jitem, html:not([data-theme="light"]) .jitem b, html:not([data-theme="light"]) .jitem span, html:not([data-theme="light"]) .jitem p{color:rgba(242,241,238,.78)!important}
+  html:not([data-theme="light"]) .jitem{border-color:rgba(242,241,238,.10)!important}
+  html:not([data-theme="light"]) .tnote, html:not([data-theme="light"]) .chips .chip{color:rgba(242,241,238,.6)!important;border-color:rgba(242,241,238,.14)!important}
+
 /* v7CN — dark: remaining literal-light/dark text, menu sheet, ghost button */
-@media (prefers-color-scheme: dark){
-  .mtile b{color:#f2f1ee!important}
-  .mtile span{color:rgba(242,241,238,.66)!important}
-  .mtile{border-color:rgba(242,241,238,.10)!important}
-  .cin .cbody p{color:rgba(242,241,238,.70)!important}
-  .handle span,.handle{color:rgba(242,241,238,.54)!important}
-  .hero .lead,.hero-copy p,.proj-sub,.sec-head p{color:rgba(242,241,238,.70)!important}
-  .btn.g{background-color:rgba(242,241,238,.06)!important;color:#f2f1ee!important;border-color:rgba(242,241,238,.16)!important}
-  .mmenu,.mmenu-in{background-color:#0b0b0c!important}
-  .mmenu-in a,.mmenu a{color:#f2f1ee!important;border-color:rgba(242,241,238,.10)!important}
-  .mimg{background-color:transparent!important}
-}
-@media (prefers-color-scheme: dark){
-  #nav,.nav{background-color:rgba(11,11,12,.94)!important}
-  .nav.solid{background-color:rgba(11,11,12,.94)!important;border-bottom-color:rgba(242,241,238,.08)!important}
-}
+/* v12j: dark (default) theme */
+
+  html:not([data-theme="light"]) .mtile b{color:#f2f1ee!important}
+  html:not([data-theme="light"]) .mtile span{color:rgba(242,241,238,.66)!important}
+  html:not([data-theme="light"]) .mtile{border-color:rgba(242,241,238,.10)!important}
+  html:not([data-theme="light"]) .cin .cbody p{color:rgba(242,241,238,.70)!important}
+  html:not([data-theme="light"]) .handle span, html:not([data-theme="light"]) .handle{color:rgba(242,241,238,.54)!important}
+  html:not([data-theme="light"]) .hero .lead, html:not([data-theme="light"]) .hero-copy p, html:not([data-theme="light"]) .proj-sub, html:not([data-theme="light"]) .sec-head p{color:rgba(242,241,238,.70)!important}
+  html:not([data-theme="light"]) .btn.g{background-color:rgba(242,241,238,.06)!important;color:#f2f1ee!important;border-color:rgba(242,241,238,.16)!important}
+  html:not([data-theme="light"]) .mmenu, html:not([data-theme="light"]) .mmenu-in{background-color:#0b0b0c!important}
+  html:not([data-theme="light"]) .mmenu-in a, html:not([data-theme="light"]) .mmenu a{color:#f2f1ee!important;border-color:rgba(242,241,238,.10)!important}
+  html:not([data-theme="light"]) .mimg{background-color:transparent!important}
+
+/* v12j: dark (default) theme */
+
+  html:not([data-theme="light"]) #nav, html:not([data-theme="light"]) .nav{background-color:rgba(11,11,12,.94)!important}
+  html:not([data-theme="light"]) .nav.solid{background-color:rgba(11,11,12,.94)!important;border-bottom-color:rgba(242,241,238,.08)!important}
+
 @media (max-width:860px){
   .hero{padding-top:126px!important}
 }
@@ -1715,13 +1726,14 @@ html:not(.js) .intro{display:none!important}
   width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#5b9bf0;box-shadow:0 0 12px rgba(91,155,240,.85)}
 .hero .portrait .arc .ring2::before{width:8px;height:8px;margin:-4px 0 0 -4px}
 @keyframes r7spin{to{transform:rotate(360deg)}}
-@media (prefers-color-scheme: dark){
-  .hero{--hairline:rgba(242,241,238,.16)}
-  .hero .portrait .arc{border-color:rgba(242,241,238,.16);
+/* v12j: dark (default) theme */
+
+  html:not([data-theme="light"]) .hero{--hairline:rgba(242,241,238,.16)}
+  html:not([data-theme="light"]) .hero .portrait .arc{border-color:rgba(242,241,238,.16);
     background:radial-gradient(closest-side,rgba(91,155,240,.22),rgba(91,155,240,.05) 70%,transparent)}
-  .hero .portrait .arc .ring{border-color:rgba(242,241,238,.16)}
-  .hero .portrait .arc .ring2{border-color:rgba(242,241,238,.16)}
-}
+  html:not([data-theme="light"]) .hero .portrait .arc .ring{border-color:rgba(242,241,238,.16)}
+  html:not([data-theme="light"]) .hero .portrait .arc .ring2{border-color:rgba(242,241,238,.16)}
+
 @media (max-width:860px){
   .hero{--figure:min(100vw,62svh);--gutter:clamp(14px,4vw,24px);
     position:relative!important;display:flex!important;flex-direction:column!important;align-items:center!important;
@@ -1780,10 +1792,11 @@ a:focus-visible,button:focus-visible,.hpill:focus-visible,.btn:focus-visible,.mt
 /* finish: vignette + grain over flat backgrounds, consistent hairlines/radii */
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;
   background:radial-gradient(120% 90% at 50% 0%,transparent 55%,rgba(11,11,12,.055) 100%)}
-@media (prefers-color-scheme: dark){
-  body::after{background:radial-gradient(120% 90% at 50% 0%,transparent 50%,rgba(0,0,0,.34) 100%)}
-  :root{--hair:rgba(242,241,238,.10)}
-}
+/* v12j: dark (default) theme */
+
+  html:not([data-theme="light"]) body::after{background:radial-gradient(120% 90% at 50% 0%,transparent 50%,rgba(0,0,0,.34) 100%)}
+  html:not([data-theme="light"]){--hair:rgba(242,241,238,.10)}
+
 @media (prefers-reduced-motion: reduce){
   .card,.mtile,.scard,.step,.jitem,.cimg,.mimg,.hpill,.btn,.cta{transition:none!important}
   .hero .portrait .arc .ring,.hero .portrait .arc .ring2{animation:none!important}
@@ -1805,15 +1818,18 @@ html,body{overflow-x:clip}
 .hlinks a{box-shadow:inset 0 -1px 0 rgba(122,170,255,.35);transition:color .25s,box-shadow .25s}
 .hlinks a:hover{box-shadow:inset 0 -1px 0 currentColor}
 .hlinks span.hl{box-shadow:none!important}
-@media (prefers-color-scheme:light){ .hlinks a{box-shadow:inset 0 -1px 0 rgba(11,11,12,.18)} }
-@media (prefers-color-scheme:dark){ .hlinks a{box-shadow:inset 0 -1px 0 rgba(242,241,238,.22)} }
+/* v12j: light (opt-in) theme */
+ html[data-theme="light"] .hlinks a{box-shadow:inset 0 -1px 0 rgba(11,11,12,.18)} 
+/* v12j: dark (default) theme */
+ html:not([data-theme="light"]) .hlinks a{box-shadow:inset 0 -1px 0 rgba(242,241,238,.22)} 
 /* 3) the pill glow is a radial that fades to nothing — no rectangle, no clipped shadow */
 .hpill{box-shadow:none!important;position:relative;isolation:isolate}
 .hpill::before{content:"";position:absolute;inset:-38% -12%;z-index:-1;pointer-events:none;
   background:radial-gradient(closest-side,rgba(47,123,255,.30),rgba(47,123,255,.10) 55%,rgba(47,123,255,0) 100%)}
-@media (prefers-color-scheme: dark){
-  .hpill::before{background:radial-gradient(closest-side,rgba(91,155,240,.34),rgba(91,155,240,.10) 55%,rgba(91,155,240,0) 100%)}
-}
+/* v12j: dark (default) theme */
+
+  html:not([data-theme="light"]) .hpill::before{background:radial-gradient(closest-side,rgba(91,155,240,.34),rgba(91,155,240,.10) 55%,rgba(91,155,240,0) 100%)}
+
 /* v8CW — the dashed orbit stays inside the viewport on narrow phones */
 @media (max-width:430px){ .hero .portrait .arc .ring2{inset:-5%} }
 /* v8CX — bottom-right block: CTA / links / SHARK AGENCY as three separate rows, nothing can collide */
@@ -1834,32 +1850,36 @@ html,body{overflow-x:clip}
 .hb-right .hlinks,.hb-right .hlinks span.hl{justify-content:flex-start!important}
 
 /* ================= v8G : final audit pass — contrast on secondary text, both themes ================= */
-@media (prefers-color-scheme: light){
-  :root{--mute:rgba(11,11,12,.58);--blue2:#1f63d6;--ink-3:rgba(11,11,12,.58)}
-  .about p,.acol-text p,.step p,.item p,.proj-sub{color:rgba(11,11,12,.62)!important}
-  .ctop span,.ctop2 span,.ctag,.clink.soon,.srow h3 em.extra{color:rgba(11,11,12,.58)!important}
-  .hlinks{color:rgba(11,11,12,.55)!important}
-  .hlinks .ico{color:rgba(11,11,12,.45)!important}
-  .lbl{color:#1f63d6!important}
-  .brand span{color:rgba(11,11,12,.55)!important}
-  .srow h3 em.core{color:#f7fbff!important;background:#1f63d6!important;border-color:#1f63d6!important}
-}
-@media (prefers-color-scheme: dark){
-  .srow h3 em.extra{color:rgba(242,241,238,.55)!important;border-color:rgba(242,241,238,.18)!important}
-  .clink.soon{color:rgba(242,241,238,.55)!important;border-color:rgba(242,241,238,.22)!important}
-  .srow h3 em.core{color:#f7fbff!important;background:#1f63d6!important;border-color:#1f63d6!important}
-  .srow .idx{color:rgba(242,241,238,.55)!important}
-}
-@media (prefers-color-scheme: light){
-  .sn,.n,.jyear,.pin-head .n,.sec-head .n,.cnum{color:#1f63d6!important}
-  .nlinks{color:rgba(11,11,12,.6)!important}
-  .handle,.handle span,.contact p:not(.lbl):not(.handle){color:rgba(11,11,12,.58)!important}
-  .contact .handle,.contact .handle span{color:rgba(11,11,12,.58)!important}
-}
-@media (prefers-color-scheme: light){
-  .foot-row,.foot-row span,.foot-row a,.foot-row .num{color:rgba(11,11,12,.58)!important}
-  .foot-row a:hover{color:#0b0b0c!important}
-}
+/* v12j: light (opt-in) theme */
+
+  html[data-theme="light"]{--mute:rgba(11,11,12,.58);--blue2:#1f63d6;--ink-3:rgba(11,11,12,.58)}
+  html[data-theme="light"] .about p, html[data-theme="light"] .acol-text p, html[data-theme="light"] .step p, html[data-theme="light"] .item p, html[data-theme="light"] .proj-sub{color:rgba(11,11,12,.62)!important}
+  html[data-theme="light"] .ctop span, html[data-theme="light"] .ctop2 span, html[data-theme="light"] .ctag, html[data-theme="light"] .clink.soon, html[data-theme="light"] .srow h3 em.extra{color:rgba(11,11,12,.58)!important}
+  html[data-theme="light"] .hlinks{color:rgba(11,11,12,.55)!important}
+  html[data-theme="light"] .hlinks .ico{color:rgba(11,11,12,.45)!important}
+  html[data-theme="light"] .lbl{color:#1f63d6!important}
+  html[data-theme="light"] .brand span{color:rgba(11,11,12,.55)!important}
+  html[data-theme="light"] .srow h3 em.core{color:#f7fbff!important;background:#1f63d6!important;border-color:#1f63d6!important}
+
+/* v12j: dark (default) theme */
+
+  html:not([data-theme="light"]) .srow h3 em.extra{color:rgba(242,241,238,.55)!important;border-color:rgba(242,241,238,.18)!important}
+  html:not([data-theme="light"]) .clink.soon{color:rgba(242,241,238,.55)!important;border-color:rgba(242,241,238,.22)!important}
+  html:not([data-theme="light"]) .srow h3 em.core{color:#f7fbff!important;background:#1f63d6!important;border-color:#1f63d6!important}
+  html:not([data-theme="light"]) .srow .idx{color:rgba(242,241,238,.55)!important}
+
+/* v12j: light (opt-in) theme */
+
+  html[data-theme="light"] .sn, html[data-theme="light"] .n, html[data-theme="light"] .jyear, html[data-theme="light"] .pin-head .n, html[data-theme="light"] .sec-head .n, html[data-theme="light"] .cnum{color:#1f63d6!important}
+  html[data-theme="light"] .nlinks{color:rgba(11,11,12,.6)!important}
+  html[data-theme="light"] .handle, html[data-theme="light"] .handle span, html[data-theme="light"] .contact p:not(.lbl):not(.handle){color:rgba(11,11,12,.58)!important}
+  html[data-theme="light"] .contact .handle, html[data-theme="light"] .contact .handle span{color:rgba(11,11,12,.58)!important}
+
+/* v12j: light (opt-in) theme */
+
+  html[data-theme="light"] .foot-row, html[data-theme="light"] .foot-row span, html[data-theme="light"] .foot-row a, html[data-theme="light"] .foot-row .num{color:rgba(11,11,12,.58)!important}
+  html[data-theme="light"] .foot-row a:hover{color:#0b0b0c!important}
+
 
 /* ================= v8J : "طريقة الشغل" is a plain vertical block — no pin, no horizontal travel ================= */
 .process{height:auto!important;padding:clamp(64px,10vh,120px) 0!important}
@@ -1903,7 +1923,8 @@ html,body{overflow-x:clip}
 .jitem .jbody{transition:opacity .6s,transform .6s}
 .jitem:not(.on) .jbody{opacity:.55}
 .jitem.on .jbody{opacity:1}
-@media (prefers-color-scheme:light){ .jitem::before{background:#f2f1ee;border-color:rgba(47,123,255,.35)} }
+/* v12j: light (opt-in) theme */
+ html[data-theme="light"] .jitem::before{background:#f2f1ee;border-color:rgba(47,123,255,.35)} 
 
 /* ---- 3. kinetic words in the statement ---- */
 .kw{display:inline-block;will-change:transform;transition:transform .5s cubic-bezier(.16,1,.3,1)}
@@ -1987,9 +2008,10 @@ body.cs-open{overflow:hidden}
 .projects::before,.about2::before,.services::before,.process::before,.journey::before,.more::before,.contact::before{
  content:"";position:absolute;top:0;left:var(--pad);right:var(--pad);height:1px;
  background:linear-gradient(90deg,transparent,var(--edge) 12%,var(--edge) 88%,transparent)}
-@media (prefers-color-scheme:light){
- .cs-panel{background:#fbfaf8}
-}
+/* v12j: light (opt-in) theme */
+
+ html[data-theme="light"] .cs-panel{background:#fbfaf8}
+
 
 /* ---- v9b: card 01 stacked (image plate on top), CTA styling ---- */
 .deck .card:nth-child(1) .cin{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;min-height:0;padding:clamp(16px,2.4vw,26px)}
@@ -2030,15 +2052,16 @@ body.cs-open{overflow:hidden}
 .cs-x{color:#f2f1ee;border-color:rgba(242,241,238,.2)}
 .cs-meta{border-color:rgba(242,241,238,.12)}
 .cs-blocks li::before{background:#5b9bf0}
-@media (prefers-color-scheme:light){
- .cs-panel{color:#0b0b0c}
- .cs-panel h2,.cs-blocks h3,.cs-meta dd{color:#0b0b0c}
- .cs-lead,.cs-blocks p,.cs-blocks li{color:rgba(11,11,12,.7)}
- .cs-meta dt{color:rgba(11,11,12,.5)}
- .cs-lbl{color:#1f63d6}
- .cs-x{color:#0b0b0c;border-color:rgba(11,11,12,.18)}
- .cs-meta{border-color:rgba(11,11,12,.12)}
-}
+/* v12j: light (opt-in) theme */
+
+ html[data-theme="light"] .cs-panel{color:#0b0b0c}
+ html[data-theme="light"] .cs-panel h2, html[data-theme="light"] .cs-blocks h3, html[data-theme="light"] .cs-meta dd{color:#0b0b0c}
+ html[data-theme="light"] .cs-lead, html[data-theme="light"] .cs-blocks p, html[data-theme="light"] .cs-blocks li{color:rgba(11,11,12,.7)}
+ html[data-theme="light"] .cs-meta dt{color:rgba(11,11,12,.5)}
+ html[data-theme="light"] .cs-lbl{color:#1f63d6}
+ html[data-theme="light"] .cs-x{color:#0b0b0c;border-color:rgba(11,11,12,.18)}
+ html[data-theme="light"] .cs-meta{border-color:rgba(11,11,12,.12)}
+
 
 /* ---- v9g: anchors land below the sticky nav ---- */
 section[id],#journey,#work,#about2,#process,#contact{scroll-margin-top:104px}
@@ -2047,10 +2070,11 @@ section[id],#journey,#work,#about2,#process,#contact{scroll-margin-top:104px}
 /* ---- v9h: "افتح الحالة" button was ink-on-ink in dark ---- */
 .cs-open{color:#f2f1ee;border-color:rgba(242,241,238,.22)}
 .cs-open:hover,.cs-open:focus-visible{color:#fff;border-color:#5b9bf0;background:rgba(91,155,240,.14)}
-@media (prefers-color-scheme:light){
- .cs-open{color:#0b0b0c;border-color:rgba(11,11,12,.2)}
- .cs-open:hover,.cs-open:focus-visible{color:#0b0b0c;border-color:#1f63d6;background:rgba(31,99,214,.08)}
-}
+/* v12j: light (opt-in) theme */
+
+ html[data-theme="light"] .cs-open{color:#0b0b0c;border-color:rgba(11,11,12,.2)}
+ html[data-theme="light"] .cs-open:hover, html[data-theme="light"] .cs-open:focus-visible{color:#0b0b0c;border-color:#1f63d6;background:rgba(31,99,214,.08)}
+
 
 /* ---- v9i: case-study panel must fit the phone width (content-box was overflowing) ---- */
 .cs-panel{box-sizing:border-box;width:min(920px,calc(100% - 22px));max-width:100%;overflow-x:hidden;
@@ -2081,7 +2105,8 @@ section[id],#journey,#work,#about2,#process,#contact{scroll-margin-top:104px}
 .langsw button:not(.on):hover{color:var(--hi)}
 .langsw button:focus-visible{outline:2px solid #5b9bf0;outline-offset:2px}
 .m-langsw{margin:8px 0 14px;align-self:flex-start}
-@media (prefers-color-scheme:light){.langsw button.on{color:#f7fbff;background:#1f63d6}}
+/* v12j: light (opt-in) theme */
+html[data-theme="light"] .langsw button.on{color:#f7fbff;background:#1f63d6}
 @media (max-width:520px){.langsw{margin-inline-start:8px;padding:2px}.langsw button{padding:6px 7px;font-size:10.5px}}
 
 /* loader without the wordmark: mark on top, signature under it, bar and number below */
@@ -2116,7 +2141,8 @@ section[id],#journey,#work,#about2,#process,#contact{scroll-margin-top:104px}
  box-shadow:0 30px 80px rgba(0,0,0,.55)}
 .cs-tghost{background:transparent;box-shadow:none;color:#f2f1ee;font-family:Geist,var(--ar);font-weight:700;
  letter-spacing:-.01em;white-space:nowrap;overflow:hidden}
-@media (prefers-color-scheme:light){.cs-tghost{color:#0b0b0c}}
+/* v12j: light (opt-in) theme */
+html[data-theme="light"] .cs-tghost{color:#0b0b0c}
 .cs-hero.img-bot{background-image:url(data:image/webp;base64,UklGRmobAABXRUJQVlA4WAoAAAAQAAAAbQAAhwAAQUxQSN0HAAABsIb/nyFJ0u8f/8jhGrO2bdu2bdu2bdu27d151vbe2GbPVET8fy+qu7oqM/peR8QE4P9CEXHOOZFSOC+Va1RV1Ym0BIC6arm555xv4aWXWXTumTza9YVrmsNmJ80JqFbI4ZwxA0aOHTd64G9fv/PwRXutMBsAVWnWo+x32+pA4arjZnmGDU/54aGDlwDgXRNEZv7byLYHlgTESzXggPtTNEspxRgjSY545YA+gHedUuxgyaJx2A1rdYNoJQS73fcJjR1bCpHkf1csA0jhOiFPMpAWyPDW3gW0Ck42ncbITloM5PDrVioALw2orDDWjCQtGPn5+vAVgGK9sSl1gmSqkdPePWo+wEsHHrcwsMMYOPlA+ArAY5c2S50iLRr5zwV9INqOw3ITU5pm7ZE1m74lfAVQYP8QU+dIxhr5v+N6QQWAd88wTRrLBhMHLg2tADyOjGbNIFMgv9gATl2BXUJI/5veCCO/nVOkAlLg8BSsKWSqse38AkCfP4yDBtAaYeCT3lUA8DibsUlkMD63yfLzPso47pvATgZuD62CFHiKoVm0yGnjRzFx0Chap+6rBgoc0gIykjQ2M/Hnnqikx+6MLSDN2FTjxNWdlwoU2LlFTY+2LwC40nnsy1CFxLd2WmO+7pDyncZYBRo5fcgn68Or1zIp7mKoBFMk2W9RD0DLIzLDN0zVIGmR/d+97+w14UqjWL9mrHAiyUnnwpfF42HGKtFiqCUeCl8OxRqTk1WqPsaJ68GVwrvXGFj9yD8XElcCxf4WLAOs8SGUwMl8/S0xh2ZjF4a0zMsDDMxj5PHwrVLsEINl4z3vpDXiZvvLEjOZbMJq0NZ43MbESZlg4IXwLVFsOoWT7+pPy0PiT73RqFNAGhLX60uOO+AlJmbS0haiDQBOIdqA4miO2egGBuYy8F505LDxDsCCDl7aE5mj3/i1DmFkNhP7zQ3XnscZ6cHl3nxqScBLneK8uMUK01PKB6MdCN/REeTI8Rx9xTwQDwA9fjjS/cDIjAY+q66jAzidjGS/43rDKeCXxOUMzKlx3GJwHeyakhktkJ/tCDhVrD0lWVYYeCp8O4otphnrU2B8ZV2ge/cPGJjXyM8LJ3UOq06g1ZExcfqj6+AABssMbcra0DrBgsM6ImPixAf+ssTcBl4G316vn5g6IgOznPjNjCIA4PAaYyO0aBliCpuI1imu6USmA29FB3t3BZYGzA0B4LDMOFr2IgcsJg4ApNdnjLmLHLwaHOo9rmAtc5FtO0LRrmL9tpS3yHE7okD7Iv5zizmLHLMlPDpWHM6c1ThkfRRoUGS2P5myFThgTRRo2ON4hlzV+PeKKNC4uN7fMOapxq8WgUdnFRtPyVPg+3ND0XmPexkyFPjizPBoyrptyXJjgfcrHJqqxSuMmbHEG7xTNNdh3VrKS4q8EOrQbMXtjDmpWTwRKmi6c3P/ypgLi5G1g+AFLVTsGFIOUgxG8tMtUKClTpacRKtYiiGRTIMe37UXFK0VLDiqQinFmIwkh396w859AChaNtMfTFWwFENk/fR/Xrts56V7AlAVtFzkw1JZSinGGNnu+D/fvemQ1WcVAOJVUEbFPYylscQO4/Cvn7xg99XmRr1Tr4KSehzLUBYjRw76u+/zN52x5zrz9EC9K9QJyuywRpuVxFLthBWWmEPRvvNenaDsgpm/YyxH5PkA4FS9OkFVPW5iKEXk+4VXJ4JqKzatWRksTV0bHhmUbl8wliDwed9NnZPKKfYuRUo7oV68SrXE9fqMoXWcutvq666x3LwegDivTqoCj21r0VoXx4yfPGHE35/cse+8HgCcSkXg8QBj6xod9vnzV+2xNAAv1XCy0LBkrbP6FENi/fC3D58V0ErA4zqG1jVoKYZI8t8TZ4SvhJOlRicrT7spRPKr9eGlAlBcwlAykilw8sniXAXEzfYbU+nIQN5RwJcPHjtbsPIxBT4yI7R8UNzPWgXIGvsuhKJ8Tub8nbEKDPxxIWjpoNhgcrQqsMZv5oErHTxOZKhCim383yriSgePu1grmcWQSA7tuzsqINr7U4YypUDS+j1y4DKopsMifzOWxaKRk/petdXsANRVAh6rDGYqRyL5zQXrdAOgXgUV9dh4jFkpOO7prXsD4lVQZcUXjCVI9uYqALwKqu0w3wCmEsQ0Zg0tBJV3WGksrXWB4bo5kUPF5tOsdTUO3x159NidqVUW+N1KKCQLBQ5jZGuj8aFZoMhjgRNalAInnggoMulxGkMrauQPm0Ed8nF6K2Lk4DN7o0A+PY5nbFqN9vASgEdGCxzStBT52w5AIcipx65m1pRI3tUH6pBXxcZTmxM58TDAI7eK5UazGYGDN0AhyK5gzv+YOhc5aHUUyLA4/YSxUymNXBPdkGXFfZ0zm7YNCuTZ47jOBZ6Cbsi0wxo1s8Yin/EFci2Y+RemhpINWgAuW1C5l6GhwCNRIN8ee6RoDUTr28tJxkT6/MOGuAcUOVfcliZ1lNi3uyDrIgse+g9Te5EHweet/mWGdhL7zw+Xu8IdzthO4POikjvBfCPM6iLPhEf2FXcz1KW4PbQLkFXHJiONk5eHyx8U9zCQiX/NCOkCnCw7PiVGvgyHrlBxA6fEyMuhXYKTxYbHFLhnFwGPy9lmk5bvKpyb6xPylz6QrgGCmU8c/65zXQUcsNxWEHSZouhinXYt2QQAVlA4IGYTAACQQwCdASpuAIgAPikQhkIhoQtOAs4MAUJYgCFVGCfO/zD0Ma2/iv65vItPeU+4f6jP0T7An6yeeL6l/2Q9Qf7M/sd7wf+29SH929QX+qf5nrCPQA/Zf01P3T+Cb+w/8P91/gU/nX+Y/9PsAegBwEHZ7/Wfxr/bf1V8Svoj2m/uX/c5pL0P3I/G/l5+aXxx3x/D3+89QL8d/kP+D/MD8mfcN21lkvQI9hvpH+m/tn7mf5b9nfbi1U/C3sAfz/+n/7D81P7Fz0/lPsBfzP+uf7z/Dfkl9MX9L/5P9T+Uftx/N/8Z/3/9L+7v0C/yb+gf5/+2/uz/hP///0/vF9mX7N+yH+szUn36gDZIIK0undZWYf3Ip3n2aSBF/j2/DlX+/P3bRtpdVXNHKC20+csfvOtckrh+hcIydI01vMj84COdW6ux/h2RcMb6a9Ji/N1peN5b/zt6QqYpifb8r5UgX/9PNeb1/s/UDUWMf583NZWYLJYC/VNHXl4sUXH5apMzoCr/jq1i5BEPhNxOgXgWz/8MewRIwshV7VGC9VQX+S6sPqqyb22VJaKk43lQofJavPJBE1seDqcTELHrLJJCvo7VJHuL/q+A5dBhkuh3zH4N1HhXWjQzUd5pOAQlhOkTdpwtvD+GqEmj21Gj/FiZzznwBPHK1A6vH0gYUXznf8zT7pxZYLpnLuMor/yYeY9/2fPiZ+I6tzd5pKNihbpzMDGVtdMz8/gA/v+rWI/Hlp62hSps+ODfSVnEzkBL/xfyTltVwdmCzW+aqW9ToVksmAuf9GoWL8modVXP7dshs3bNcVPN9DL0vaywhkb69yZo96gH/y9ohqr0/hrG52mg0mWPRDaM1s2YD/Q7smx+E03iDJE8EU0X8fY9AQyu3aO7+wg+OXIuQxl+TesCVKGFzVEEWHtCaniyus/9pT2TexqHXt02oshM6BYfpQ8vFvyaSv+hfA5UmEw/mYJ2CxPrUjBMHKuQu5tDVP6T2HYPxcgOhDCm74TJLwTDTW0sRWxMrWnn5mLkJEUtd9EHzEki3roxkQxh5w2nxpcm7PgMoaUTDlT1NyG0oJugmKLmFzeiyxTrnk26USV5KnYZX4KeLgdlwDg5wO8djMnlLNMtgULCe7JRDU8PhLEcHLkzOVkvNX+T4aR/LXW6WWMwI6RDEi5JZ9BEzH9jLBYOtuatuN2Gzq0m5mFRXmCTJZZWuT40k/iS/Zp4DasTGBx3DIPcakt+0Gs+U6BcjtH5Pf608plmqgzNP0xb5xJ5HxqVPN65RX3ZOz7E5ASAAaJu34XX2ytdNfkcq/FBIqUxpsngYWUENLGzDbRb+x/ysR8q4St7YjKfS2XFOeekqWrd2nLxhqpqPNGENXMg9leMKP2Aoktg2lsFxDUmYX3dlz0GEJpfL/y3eRcahvPeDySBuog/zX6dNgEI0lSZE7kj2TTf1vmvEWzsOgCVZhbnu82ayjavntTI26xxSxsI1n5VgemYAIgK02xwqx2Vtg47IVNRZGR4E8l2G01z/XmVyPZnc3//y5SkneO+m9MCkCel8fCClCfVejl2n8l7m9+hqhjAfSdGqLtdHuqpU1sZXKzNcYKJ47ozjf+TfCYjekAMfPMxlp6TMmm4aO75O2+WahfriAOXAh8UmfpfdkI8IoHumNdF4Ga56UC4l6SXODP6vgrqhlH87zBf1Hj+pPFim82eJ53wZq2V2LgZRZ82bPDNEkuJUz6LVzlyv6IkqBBswBwykAIhb8niLgslkGoai7d/JcawGyZecaFyXNI9QN9kSDVLFNZLsJrOoPHTzH6buQFNpz1KkkkvxznIp7q1wYXwh+H6MWpjPXMJHK8xAMPkaWMxgKe15rw2W5dRXPYllKtEfbS2lVZhZUFMsCh5x9ta4KLnFUl0bzApPfyWc6xUdBvgokTENwMaMvRM2wUBLAdsQSY6i5hVcBO9kQzOoEmi5iej1nIxtu708I7fLzbWkxij8Lpfgkws+55sIvraFEculf46L13LCEi3WEe5xg+J+b0IoZu93GlB4q4anq8e5ROttVyKN0WNvlrxWA0c2kVJbJCd1VU6G+Mo8V2C8S7K0l7ofVkG+PU0qhc1LUMSkEixhMJsx3dlv48cwSzVnKis/4/a7CvnQyRQTIgQRQy/9sbNItrWofZHb9ILNDFvETb7Xy5yLfuJSn/XDcggMJ0FK+Uzm/9va+IDkL7v0zK6NmoVinI9pVkWY+Q0xUdXNziZKOkuT0UhU+vvcdyFlJZWNrPH8MvcdD3FTDB8/CALxAGQgSP94g+jjxkX5vzwCdgfhJIVIqppUS1v9EY2AY28WKInYwa73SUSp1sHHy9U57LUds99e+vXWcR10lBz6VqinfYDkexPn8Ij0/A2aKYQvgt2+QRGX6OQo6yp5VAjUI6erc7idwKYvGHc2PPB8P02Lv/68/xzodFyqgLV+lRUbQyxqFyUruokDnBd8is0RuNPaJwVe4hzzA6YSbSgBRnTFCYdd1Zrkj2kR5WGDNb+y0HedJW656AaJilAdH53wwdK9FSL0GMkHf2x4Y8EF09Yn+tPyZbj6O17szELiOMxMIks78EZER3NV6jDgmELmvZcXzfOdsPmabQN3XNpnHVy6EcLp3EjeaIJKpgF2oOkX0pSWs8WBfcLyW6cAibQL2rXeRdHMzCok7Nu70SyZPXayfgk4TiloKa8CSMzPWpCmSzqTfMApsL0oEyf1WZJkQq88kh5szzdwQ8ydommPXQZ2Bd/9iYuW994bn0m0WCY4RC57/PxvSNcBhm/1j0q0Pn+EElEKD94ChqsIiw+doeHG6X53Dn78XEmJZrDpGOYLYxCT4Y+jVy9u9j55NSOOM4MDd5WwcrRUxMZfoQeyIxwFNQwgIJzjFUOyFimFLRHcXPTUp9fTaqk1KoGa0MduZCFSLMAAfj7HyIwndoFUUr1in2KF8G2bQOnDnv9Sb4FlSvFO9z+8+4Ey5+Tf6bY/s9WzgmfaW34rsYHXV2iJE5c3i81HamYGNrtBQoYVixmjlNX8OAvVDFzIkZi9H6cneEcMWPAlkoYw4/87xQN8LlsJrXEX62fo16nQ1Bo7SWFMNgW9Ilu83M+0H86Ss5zSgbbjapZDJlEitADsT3QsITuDRFTfDq2F+MKSIXwHf/JrZiE8ZHZ7RY7r8gY9cLJhVy+7ggazC8yYbxNiStZcoNHHCJLwKwaPQQQu5UrYgNanutwXf0OOro3APWaC27zCwqzn4dKGj/ZpG8d701GW8q2zzSaFMupY8xsx4Wtltim+o1jmOOLZ9F6NwRnNcj9k3bjSgDdrEa9gHvU0qim+rotJyZPNvDnuP5iNX6TO9rpBG7m91Kn+cjNrDyShM1sbML8y7bw1mDQi7xCWOYCqIfv9MgZAxJrrfgO7PU7FwNhzfFjRYKFFpfhJgo0AlJRjK+nwVQstpy+fZrRUtXwCwER8M9Ha/6Zhu5mF1CSOdFNFnQk+FbDkXmePmoq50jX6POWY1RAxK73R6f8ESDG15nerm3Cmpbe6zKrTTIZI9kKSUezX1zJsc8B4mpkCQ/WTjuZW2nzwCKngYjFvZi3wuM7uq6l/J8zvjizPWYm5G+V3bBo5fC2vdkGwbDBS5Czt+Yttc2vn3nHwhzfLCWs7OYVhrjXe9UziTYpEq8BygGelDcLu54g1H+5IgFBij/EpN5XhYQ0aV6kwkTakiScM+8H+7uEjM6GAVAi3cFy3rJW4WXerymwj3QStwD6jahqr+an908ryuu+OhCjR2pyIomU1xEmVovXF9VC0kEqT8ObzcmEKw0Uquj3x0z5H4GCkD/90Z7jXDSdEflJ7Pp91hjUYuLFqoRqrya2ggDEK32jiSvBBKTJMs7rhhbmRGWFtVgUIFp3rFY2wlgXOKfacurhy5QpMMkrBc+sy9O/ENcYhZ6n+hs27AAKgpbBba1AkdvU9G3BHDM4r8uRH+FcSgI62L67Y3qJer1qHo6zsC0xDzORjKs3PU8qB12bjNIa5pnjhAl09Ths2HX/ehJ80H3jpqjo6Ys61HmuNj+Pvq3fToHVDeBQxgQEyLZFL+fKK6jh6OS7xpTh2Vp/57Pq6rK7KcmXHqZsTVURr/KWBbeUkYyfXouexwiYrV/ztyT2vlfX+evFMViTmyJj4+8BFs4bcS7W3ocycM0zHG7bCmGzLn6wYYwLXVqKcdxhMAD9gvHJElQi0skHmBPnZpFlqLv0eeTfXU4fi2UfJHxGLZjZwYgQK4iF+YmFwP8v7TjCPfCLCEX89KJjiH3pRwenFtXD9jcbwF7v78cbYrrO9s2sr4polq2yN7NvzbdR+0GAcGGfVqx9GNI61kILoKF///mh+hlnoWvQMB0Yl+4TGaJXyN4S/fPqQfup1moxA8hOd+wGDdoO9jHqzyQyc55P4nwJiKhhK07cdyDmxFBDW1mkE7/2UN3Y46sPS/8+wc5eI71PRiyvQSOlBZhN5UTDDcEErBdhmYmWN7vGqSWxLiFeJbmKKaEHCVFVlHkvLnc6ofkRRBsQjDCgFqgQgbhe3u9eUMUECPC+vf2UtqOnGylagWKZb98LQT1dALXmESXlQjNO43wgRyD0Ab8ABw3/lbr4Dr17EhnxyNpSJJHV+52T+PGKv5JMJtpGHNMem9LZ0LCcxiHS8humYtkuVTCAvfflrgWUC5BUtnttMuXZoiSZ7kIWPLt8uepyjpSRMRQmuP2uQgRU0D+J9w4Y9bZ0tMN3pK7G76It/a/EdRt5pFqWP8Fa3LcN8wAp9xw0fnPb6mtHuodXI3aDr/6FiGFhetNlNa7YPYoam4Qvph3G6uth6JrDGidL6vFqQZPXfu67+fUEH3EHV76X+VpHRLgV5JHZcbff/eP4yVmEOyJ5Ea7kAV1t6S5ASOEE0xuMUsS//4WeToCcNu833XSJ4RE1Nr30COwMNSZ1eq504m5F1iHSNES9hqe93U+rJN91ud8jnCylIMMXi7Ypm5+Y3j5qLfMFoWRFx0WUiz6rtNqmPGrx3tviEOMypyygXPPP/tz3lS/IlEzepZ0C/hExYvS2Y1tY5k90dsJkwC+wviGaFm9DMZXRmLqVls10Bkc/5kCP2+THwrhSwsGBlzyiAyf4Occ6c/4eKTOepBthvSz4VF0Jk4LbRe+19h1kD03O4p3Dx8u4Ta+jdXe1sUg/LG1/xcwS5gQ26Z0owAPiz7wdZXPpacQ0sOwaQeYqsaKI21XQQ53NLX/gCYDZLskvAAlecjx5+ElpOENWunnHqqItwOgEfoLw/7NczPTv5xj7BxHxLc8MieB7Mu838FXgjGxV0oMxOLvrWVnErD8bEf7T3YH+jgbu9/74eZY1/BnbbU2a5Hw85vqv5fkeNiF9ohCKyKx0fzSJ0Vs4oX4oSE1EBa8AZmc0pshB0vDhYU03j0v/7wxNt12fPJb8YzBi5lKnAk8fbSN585syq+Oo0v1xi1pA5Uazi38UZ8QVdtUcmu3U2ChvW4bIAbrKf3XW5wNF+IsMrRcCYX3suMQ4wWCsWgNV7sgv/IYkNWOQpoEdQdbIohlijFwAtVptdAx4DGFVL8P5u0gti0PBP17wZ510u24LDfv7wUELBEh8to6VA5ke3bAFVOMwmY19WvZxvQ5qbNQ/KykOv1PFUbRNHCp0huu8uBQj8dunWmE59qVrhyj+vLZc8ylaQfoRJesVlH3JaLxSjPvEZqoN8L80+451FT4Poz1fpVuXfLUjEgv9HoWiFuuRUP+0X40VcNkHQhiS5/idPPYODCfIv+uMMA0dknv2pAVg0OUK81TKpgOy6Cv7vWdwrdf23X6pUHJOrn1lpViAGE6Ol9aP/SGeukJgt9hOij832GhzJnvyL7rymyRq7C37xKkkIPVhoyfFt/8IgZtH0eoabSUV7eeEgU0oc72Li2qVqFPTzu4DT/HD2KvNxp3sXSp2ni3TyHlVy+tvLnUYyViaQd/4aidNhbBuf59tMEIwjH4BlI5mEzBeNeEtLaOObBxF+s2X0oWX63YyTFN3SqvcIa03wsxXnCOGaLg+qacSp2gsz4ocL8wth69KUv4yiDIDYnu1alc83/EfunmSVxTf4ZnTXcTWSqEZet2oqT++How9hao3jJcA2DD1aZ1Q14MFPksTArgCE62X1Uog6HhSM54Vs6NB7NkCigJrY7DN9gctfVu4AzpUWpNt3ZMBHjfNuRhC2tNcMTiCUWS9PMUC4IpAeBPeB9XyVyTvCJN/EDs1AAHKm3IX98jsIuFQgiiEXh66FOvEhO9En1oyAbiErdjAS0f+9QxZppIWMU8iJNozAGOAYRBVlYJ4+uApjNzcAbJ/zJyrlxKcqan8avzkn68areghPiGW9H2hCL8it1ldHCWF0+dYt6dLErXaJrzy/6sS1c8qAXOKHZ/Cy5B2Oc+5YzqYoIvjTNVi8yp/O2+6eC9cDPyF52RJL9QA+f/eg8s2t3ifrUMeIuTtKxk27MTHyRcnFyQ04TpLZAcjgpxzsUDxFdW9kVAC1uSK5LFfJvtG1++liOAAA/735/0WeMP+vJBsMi8FapOTKkh0ilK3TpPxOp//svQv+JawJRfCRZRKfpXLlgnL1RaPM/ZTWYYUmOI+qzcDe6aY85cAAGPCAAAA);background-size:auto 58%;background-repeat:no-repeat;
  background-position:center;background-color:#0b0b0c}
 .masked .mw{display:inline-block;overflow:hidden;vertical-align:top}
@@ -2143,11 +2169,12 @@ section[id],#journey,#work,#about2,#process,#contact{scroll-margin-top:104px}
 .now-val{color:#f2f1ee}
 .now-lbl,.now-note{color:rgba(242,241,238,.55)}
 .now-in{border-color:rgba(122,170,255,.16);background:rgba(122,170,255,.05)}
-@media (prefers-color-scheme:light){
- .now-val{color:#0b0b0c}
- .now-lbl,.now-note{color:rgba(11,11,12,.55)}
- .now-in{border-color:rgba(11,11,12,.12);background:rgba(31,99,214,.04)}
-}
+/* v12j: light (opt-in) theme */
+
+ html[data-theme="light"] .now-val{color:#0b0b0c}
+ html[data-theme="light"] .now-lbl, html[data-theme="light"] .now-note{color:rgba(11,11,12,.55)}
+ html[data-theme="light"] .now-in{border-color:rgba(11,11,12,.12);background:rgba(31,99,214,.04)}
+
 
 /* ---- v10f: the language pill and the CTA share the nav's last cell ---- */
 .nav-end{display:flex;align-items:center;gap:10px;justify-self:end;flex:0 0 auto}
@@ -2156,20 +2183,22 @@ section[id],#journey,#work,#about2,#process,#contact{scroll-margin-top:104px}
 @media (max-width:860px){.nav-end{gap:8px;margin-inline-start:auto}}
 
 /* ---- v10g: the word band was invisible in dark; loader skip and the lang pill read on black ---- */
-@media (prefers-color-scheme: dark){
-  .band{background:rgba(8,14,24,.55)}
-  .band-in{-webkit-text-stroke:1.4px rgba(122,170,255,.85);color:rgba(122,170,255,.07)}
-  .iskip{color:rgba(242,241,238,.82);border-color:rgba(242,241,238,.3);background:rgba(242,241,238,.04)}
-  .iskip:hover{border-color:rgba(91,155,240,.75);color:#fff}
-  .langsw button{color:rgba(242,241,238,.66)}
-  .langsw button:not(.on):hover{color:#fff;background:rgba(242,241,238,.08)}
-  .langsw{border-color:rgba(242,241,238,.22)}
-}
-@media (prefers-color-scheme: light){
-  .iskip{color:rgba(11,11,12,.72);border-color:rgba(11,11,12,.28)}
-  .langsw button{color:rgba(11,11,12,.6)}
-  .langsw{border-color:rgba(11,11,12,.18)}
-}
+/* v12j: dark (default) theme */
+
+  html:not([data-theme="light"]) .band{background:rgba(8,14,24,.55)}
+  html:not([data-theme="light"]) .band-in{-webkit-text-stroke:1.4px rgba(122,170,255,.85);color:rgba(122,170,255,.07)}
+  html:not([data-theme="light"]) .iskip{color:rgba(242,241,238,.82);border-color:rgba(242,241,238,.3);background:rgba(242,241,238,.04)}
+  html:not([data-theme="light"]) .iskip:hover{border-color:rgba(91,155,240,.75);color:#fff}
+  html:not([data-theme="light"]) .langsw button{color:rgba(242,241,238,.66)}
+  html:not([data-theme="light"]) .langsw button:not(.on):hover{color:#fff;background:rgba(242,241,238,.08)}
+  html:not([data-theme="light"]) .langsw{border-color:rgba(242,241,238,.22)}
+
+/* v12j: light (opt-in) theme */
+
+  html[data-theme="light"] .iskip{color:rgba(11,11,12,.72);border-color:rgba(11,11,12,.28)}
+  html[data-theme="light"] .langsw button{color:rgba(11,11,12,.6)}
+  html[data-theme="light"] .langsw{border-color:rgba(11,11,12,.18)}
+
 
 /* ---- v10h: Arabic descenders were clipped by the mask window ---- */
 .masked .mw{overflow:hidden;padding:.26em 0 .2em;margin:-.26em 0 -.2em}
@@ -2182,14 +2211,16 @@ section[id],#journey,#work,#about2,#process,#contact{scroll-margin-top:104px}
 .srow .pts li:not(:last-child)::after{color:var(--ink-4)!important}
 
 /* ---- v10j: the inactive half of the language switch must read as text and as a button ---- */
-@media (prefers-color-scheme:dark){
-  .langsw{border-color:rgba(242,241,238,.26)!important}
-  .langsw button:not(.on){color:rgba(242,241,238,.86)!important}
-}
-@media (prefers-color-scheme:light){
-  .langsw{border-color:rgba(11,11,12,.2)!important}
-  .langsw button:not(.on){color:rgba(11,11,12,.76)!important}
-}
+/* v12j: dark (default) theme */
+
+  html:not([data-theme="light"]) .langsw{border-color:rgba(242,241,238,.26)!important}
+  html:not([data-theme="light"]) .langsw button:not(.on){color:rgba(242,241,238,.86)!important}
+
+/* v12j: light (opt-in) theme */
+
+  html[data-theme="light"] .langsw{border-color:rgba(11,11,12,.2)!important}
+  html[data-theme="light"] .langsw button:not(.on){color:rgba(11,11,12,.76)!important}
+
 
 /* ---- v10k: mobile header reads brand → controls → menu, in both directions ---- */
 @media (max-width:860px){
@@ -2201,8 +2232,10 @@ section[id],#journey,#work,#about2,#process,#contact{scroll-margin-top:104px}
 
 /* ---- v10l: the language switch is two chips, and the Arabic glyph gets its size back ---- */
 .langsw button[data-lang="ar"]{font-family:var(--ar);font-size:12.5px!important;line-height:1!important;padding-inline:8px!important}
-@media (prefers-color-scheme:dark){ .langsw button:not(.on){background:rgba(242,241,238,.06)!important} }
-@media (prefers-color-scheme:light){ .langsw button:not(.on){background:rgba(11,11,12,.045)!important} }
+/* v12j: dark (default) theme */
+ html:not([data-theme="light"]) .langsw button:not(.on){background:rgba(242,241,238,.06)!important} 
+/* v12j: light (opt-in) theme */
+ html[data-theme="light"] .langsw button:not(.on){background:rgba(11,11,12,.045)!important} 
 
 /* ================= v11 : motion that survives any machine, and a name that sits on the head ================= */
 /* no JavaScript at all -> everything is visible, nothing waits for a script */
@@ -2236,10 +2269,11 @@ html:not(.js) .rv,html:not(.js) .hv,html:not(.js) .masked .mi{opacity:1!importan
 .jsticky .jy{color:#5b9bf0;letter-spacing:.1em}
 .jsticky .jt{max-width:44vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .jsticky .jn{color:rgba(242,241,238,.45);font-size:10px}
-@media (prefers-color-scheme:light){
-  .jsticky{background:rgba(255,255,255,.82);border-color:rgba(11,11,12,.12);color:rgba(11,11,12,.78)}
-  .jsticky .jn{color:rgba(11,11,12,.4)}
-}
+/* v12j: light (opt-in) theme */
+
+  html[data-theme="light"] .jsticky{background:rgba(255,255,255,.82);border-color:rgba(11,11,12,.12);color:rgba(11,11,12,.78)}
+  html[data-theme="light"] .jsticky .jn{color:rgba(11,11,12,.4)}
+
 @media (max-width:860px){.jsticky{top:104px;font-size:10px;padding:7px 12px;margin-bottom:12px}}
 
 /* v11b — the head is not perfectly centred in the cutout (its centre sits 1vw left of the box centre),
@@ -2306,11 +2340,12 @@ html:not(.js) .rv,html:not(.js) .hv,html:not(.js) .masked .mi{opacity:1!importan
   .lab-stage{min-height:230px;padding:18px}
   .lab-para{font-size:13.5px}
 }
-@media (prefers-color-scheme:light){
-  .lab-stage{background:linear-gradient(160deg,rgba(31,99,214,.06),rgba(31,99,214,.012) 60%,transparent)}
-  .lab-read b{color:#1f63d6}
-  .lab-range::-webkit-slider-thumb{background:#fff;border-color:#1f63d6;box-shadow:0 0 0 4px rgba(31,99,214,.12)}
-}
+/* v12j: light (opt-in) theme */
+
+  html[data-theme="light"] .lab-stage{background:linear-gradient(160deg,rgba(31,99,214,.06),rgba(31,99,214,.012) 60%,transparent)}
+  html[data-theme="light"] .lab-read b{color:#1f63d6}
+  html[data-theme="light"] .lab-range::-webkit-slider-thumb{background:#fff;border-color:#1f63d6;box-shadow:0 0 0 4px rgba(31,99,214,.12)}
+
 
 /* --- cursor: states + a preview that follows the pointer over a project --- */
 .curprev{position:fixed;top:0;left:0;z-index:98;pointer-events:none;width:196px;opacity:0;
@@ -2345,18 +2380,19 @@ p,.lead,.lab-lead,.lab-para,.jbody p{text-wrap:pretty}
 .lab-read i{color:rgba(242,241,238,.45)}
 .lab-ctl-top{color:rgba(242,241,238,.5)}
 .lab-hint{color:rgba(242,241,238,.45)}
-@media (prefers-color-scheme:light){
-  .lab{border-top-color:rgba(11,11,12,.09)}
-  .lab-lead{color:rgba(11,11,12,.7)}
-  .lab-stage{border-color:rgba(11,11,12,.12)}
-  .lab-word{color:#0b0b0c}
-  .lab-para{color:rgba(11,11,12,.66)}
-  .lab-read{color:rgba(11,11,12,.5);border-top-color:rgba(11,11,12,.1)}
-  .lab-read b{color:#1f63d6}
-  .lab-read i{color:rgba(11,11,12,.42)}
-  .lab-ctl-top{color:rgba(11,11,12,.45)}
-  .lab-hint{color:rgba(11,11,12,.45)}
-}
+/* v12j: light (opt-in) theme */
+
+  html[data-theme="light"] .lab{border-top-color:rgba(11,11,12,.09)}
+  html[data-theme="light"] .lab-lead{color:rgba(11,11,12,.7)}
+  html[data-theme="light"] .lab-stage{border-color:rgba(11,11,12,.12)}
+  html[data-theme="light"] .lab-word{color:#0b0b0c}
+  html[data-theme="light"] .lab-para{color:rgba(11,11,12,.66)}
+  html[data-theme="light"] .lab-read{color:rgba(11,11,12,.5);border-top-color:rgba(11,11,12,.1)}
+  html[data-theme="light"] .lab-read b{color:#1f63d6}
+  html[data-theme="light"] .lab-read i{color:rgba(11,11,12,.42)}
+  html[data-theme="light"] .lab-ctl-top{color:rgba(11,11,12,.45)}
+  html[data-theme="light"] .lab-hint{color:rgba(11,11,12,.45)}
+
 @media (min-width:861px){ .lab{padding-bottom:clamp(40px,6vh,70px)} }
 
 /* v12c — the lab reads as live, and the readout numbers stay left-to-right inside Arabic */
@@ -2366,7 +2402,8 @@ p,.lead,.lab-lead,.lab-para,.jbody p{text-wrap:pretty}
   animation:labpulse 1.9s ease-in-out infinite}
 @keyframes labpulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.78)}}
 .lab-read b{direction:ltr;unicode-bidi:isolate;display:inline-block}
-@media (prefers-color-scheme:light){.lab-live{color:rgba(11,11,12,.5)}}
+/* v12j: light (opt-in) theme */
+html[data-theme="light"] .lab-live{color:rgba(11,11,12,.5)}
 
 /* v12d — the preview label needs its own plate to stay readable over any project image */
 .curprev-lbl{display:block;width:max-content;max-width:196px;margin:8px auto 0;padding:5px 10px;border-radius:999px;
@@ -2387,13 +2424,15 @@ html[lang="ar"] .lab-read i{font-size:10.5px}
   .srow .pts{opacity:.86!important}
 }
 /* v12i - the loader's skip button was almost invisible on the dark loader */
-@media (prefers-color-scheme: dark){
-  .intro .iskip{color:rgba(242,241,238,.86)!important;border-color:rgba(242,241,238,.34)!important;background:rgba(255,255,255,.05)!important}
-  .intro .iskip:hover{color:#fff!important;border-color:rgba(91,155,240,.8)!important}
-}
-@media (prefers-color-scheme: light){
-  .intro .iskip{color:rgba(11,11,12,.72)!important;border-color:rgba(11,11,12,.28)!important}
-}
+/* v12j: dark (default) theme */
+
+  html:not([data-theme="light"]) .intro .iskip{color:rgba(242,241,238,.86)!important;border-color:rgba(242,241,238,.34)!important;background:rgba(255,255,255,.05)!important}
+  html:not([data-theme="light"]) .intro .iskip:hover{color:#fff!important;border-color:rgba(91,155,240,.8)!important}
+
+/* v12j: light (opt-in) theme */
+
+  html[data-theme="light"] .intro .iskip{color:rgba(11,11,12,.72)!important;border-color:rgba(11,11,12,.28)!important}
+
 </style>
 </head>
 <body class="ready">
