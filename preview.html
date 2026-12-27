@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>R7AAL — مهندس سوفتوير · تصميم وتطوير مواقع وأبلكيشن</title>
 <meta name="description" content="مهندس سوفتوير ببني وأصمم مواقع وأبلكيشن من الأول للآخر.">
-<meta name="build" content="v12l-20261227-1140">
+<meta name="build" content="v12m-20261227-1345">
 <style>html[data-theme="light"]{color-scheme:light}</style>
 <script>(function(){try{var q=new URLSearchParams(location.search).get("theme");
 if(q==="light"||q==="dark"){if(q==="dark"){localStorage.removeItem("r7aal-theme");}else{localStorage.setItem("r7aal-theme","light");}}
@@ -2450,6 +2450,45 @@ html[data-theme="light"] .projects::after{background:linear-gradient(180deg,rgba
 /* the two names and the portrait are scrubbed from JS; keep it on the compositor */
 .hero .disp .ln,.hero .portrait{will-change:transform,opacity}
 @media (prefers-reduced-motion: reduce){ .hero .disp .ln,.hero .portrait{will-change:auto} }
+<style>
+/* ===== v12m - the case study shows its structure and says why it looks like this ===== */
+.cs-hero{position:relative;overflow:hidden;--split:58%}
+.cs-hero .cs-fill,.cs-hero .cs-wire{position:absolute;inset:0;background:inherit;background-size:cover;background-position:center top;pointer-events:none}
+.cs-hero .cs-wire{filter:grayscale(1) brightness(.62) contrast(1.15);clip-path:inset(0 calc(100% - var(--split,58%)) 0 0)}
+.cs-hero .cs-wire::after{content:"";position:absolute;inset:0;
+  background-color:rgba(10,19,34,.62);
+  background-image:
+    repeating-linear-gradient(0deg,rgba(122,170,255,.20) 0 1px,transparent 1px 26px),
+    repeating-linear-gradient(90deg,rgba(122,170,255,.20) 0 1px,transparent 1px 26px)}
+.cs-hero .cs-split{position:absolute;top:0;bottom:0;left:var(--split,58%);width:2px;margin:0;padding:0;border:0;
+  background:rgba(122,170,255,.85);cursor:ew-resize;z-index:5;touch-action:none}
+.cs-hero .cs-split::after{content:"";position:absolute;top:50%;left:50%;width:36px;height:36px;translate:-50% -50%;
+  border-radius:50%;border:1px solid rgba(122,170,255,.85);background:rgba(9,15,26,.82);box-shadow:0 8px 22px rgba(0,0,0,.45)}
+.cs-hero .cs-split::before{content:"\2194";position:absolute;top:50%;left:50%;translate:-50% -50%;z-index:1;
+  color:#d6e6fb;font-size:14px;line-height:1}
+.cs-hero .cs-split:focus-visible{outline:2px solid #5b9bf0;outline-offset:4px}
+.cs-hero .cs-tag{position:absolute;bottom:12px;z-index:6;font-family:Geist,var(--ar);font-size:10px;letter-spacing:.14em;
+  padding:5px 10px;border-radius:999px;background:rgba(9,15,26,.74);border:1px solid rgba(122,170,255,.28);
+  color:#cfe0f7;pointer-events:none;white-space:nowrap}
+.cs-hero .cs-tag.a{left:12px}
+.cs-hero .cs-tag.b{right:12px}
+html[data-theme="light"] .cs-hero .cs-tag{background:rgba(255,255,255,.86);border-color:rgba(31,99,214,.24);color:#12305c}
+/* form decisions */
+.cs-decwrap{margin-top:clamp(18px,2.4vw,26px)}
+.cs-dec{list-style:none;display:grid;gap:10px;margin:0;padding:0}
+.cs-dec li{display:grid;gap:5px;padding:13px 15px;border-radius:14px;
+  background:rgba(122,170,255,.055);border:1px solid rgba(122,170,255,.14)}
+.cs-dec li::before{display:none!important;content:none!important}
+.cs-dec b{display:block;font-size:14px;line-height:1.7;color:var(--hi);font-weight:600}
+.cs-dec span{display:block;font-size:13px;line-height:1.95;color:var(--tx)}
+html:not([data-theme="light"]) .cs-dec b{color:#f2f1ee}
+html:not([data-theme="light"]) .cs-dec span{color:rgba(242,241,238,.7)}
+html[data-theme="light"] .cs-dec li{background:rgba(31,99,214,.045);border-color:rgba(31,99,214,.13)}
+html[data-theme="light"] .cs-dec b{color:#0b0b0c}
+/* the lab slider answers the hand */
+.lab-range::-webkit-slider-thumb{transition:transform .18s ease,box-shadow .18s ease}
+.lab-range:hover::-webkit-slider-thumb{transform:scale(1.12)}
+.lab-range:active::-webkit-slider-thumb{transform:scale(.94);box-shadow:0 0 0 6px rgba(91,155,240,.18)}
 </style>
 </head>
 <body class="ready">
@@ -2740,6 +2779,10 @@ html[data-theme="light"] .projects::after{background:linear-gradient(180deg,rgba
         <section><h3 id="cs-h1">المشكلة</h3><p id="cs-p1"></p></section>
         <section><h3 id="cs-h2">اللي اتبنى</h3><ul id="cs-l2"></ul></section>
         <section><h3 id="cs-h3">النتيجة</h3><p id="cs-p3"></p></section>
+      </div>
+      <div class="cs-blocks cs-decwrap">
+        <h3 id="cs-h4">قرارات الشكل</h3>
+        <ul class="cs-dec" id="cs-l4"></ul>
       </div>
       <a class="btn p mag cs-cta" id="cs-cta" href="https://wa.me/201033893624" target="_blank" rel="noopener">اطلب تفاصيل الحالة</a>
     </div>
@@ -3435,6 +3478,63 @@ var R7AAL_STATUS = {
     }
   };
 
+  var DEC = {
+    agency: {
+      ar: [
+        ["الكلمة والرمز بيحملوا البراند، مش صورة عامة",
+         "أول حاجة الزائر بيشوفها لازم تخليه يفتكرها، وصورة عامة بتخلي المنطمة شبه أي حد."],
+        ["زرارين بس: البطولات والكوميونيتي",
+         "كل زرار زيادة بيقسم الانتباه؛ الزائر بيجي يشوف بطولة أو ينضم، مفيش هدف تالت."],
+        ["شريط اسم متحرك في الآخر بدل فوتر ساكت",
+         "الصفحة بتخلص على حركة بدل فراغ، والاسم بيتكرر في الذاكرة."]
+      ],
+      en: [
+        ["The wordmark and the emblem carry the brand, not a stock photo",
+         "It is the first thing a visitor sees, and a generic photo makes the organisation look like anyone else."],
+        ["Two buttons only: tournaments and community",
+         "Every extra button splits the attention; people arrive to watch a tournament or to join, there is no third goal."],
+        ["A running name strip at the end instead of a quiet footer",
+         "The page finishes on movement rather than empty space, and the name repeats itself into memory."]
+      ]
+    },
+    finance: {
+      ar: [
+        ["كرت الدخول في النص، والرمز والشرح حواليه",
+         "المستخدم بيفهم التطبيق قبل ما يسجّل، ومش بيتحوّل لصفحة دخول فاضية."],
+        ["تلات شرائح للمزايا بدل قائمة طويلة",
+         "الخزنة والمصروفات وسجل التدقيق هم اللي بيفرقوا؛ الباقي تفاصيل ماتنافسش زرار الدخول."],
+        ["إظهار كلمة المرور و«نسيتها» جنب الحقل",
+         "ثقة قبل أي بيانات: المستخدم بيعرف إنه مش هيتقفل بره حسابه."]
+      ],
+      en: [
+        ["The sign-in card in the middle, the emblem and the explanation around it",
+         "People understand the product before they sign in, instead of landing on an empty login page."],
+        ["Three feature chips instead of a long list",
+         "The vault, the expenses and the audit log are what make it different; the rest should not compete with the sign-in button."],
+        ["Show password and forgot password beside the field",
+         "Trust before any data: the user knows they cannot get locked out of their own account."]
+      ]
+    },
+    bot: {
+      ar: [
+        ["التسجيل برسالة واحدة بدل فورم",
+         "على ديسكورد الفورم خطوة زيادة؛ الرسالة هي اللي الناس بتبعتها أصلاً."],
+        ["سلات مرقّمة بدل قائمة حرة",
+         "الترقيم بيمنع التكرار وبيخلي مين مع مين واضح."],
+        ["القرارات للمنظّمين بس",
+         "اللعب بيقف لما كل واحد يقدر يوافق."]
+      ],
+      en: [
+        ["Sign-up in one message instead of a form",
+         "On Discord a form is an extra step; the message is what people send anyway."],
+        ["Numbered slots instead of a free list",
+         "Numbering stops duplicates and makes it obvious who is with whom."],
+        ["Decisions belong to the organisers only",
+         "The run stalls when everyone can approve."]
+      ]
+    }
+  };
+
   function curLang(){
     var l = 'ar';
     try{ l = localStorage.getItem('r7aal-lang') || 'ar'; }catch(e){}
@@ -3442,6 +3542,59 @@ var R7AAL_STATUS = {
   }
 
   var openId = null, lastFocus = null, animating = false;
+
+  /* v12m - structure on one side, the finished screen on the other, dragged by hand */
+  function buildSplit(hero, L){
+    if(!hero) return;
+    if(hero.dataset.split !== '1'){
+      hero.dataset.split = '1';
+      var fillL = document.createElement('div'); fillL.className = 'cs-fill';
+      var wire = document.createElement('div'); wire.className = 'cs-wire';
+      var tagA = document.createElement('span'); tagA.className = 'cs-tag a';
+      var tagB = document.createElement('span'); tagB.className = 'cs-tag b';
+      var hd = document.createElement('button');
+      hd.type = 'button'; hd.className = 'cs-split';
+      hd.setAttribute('role', 'slider');
+      hd.setAttribute('aria-valuemin', '0'); hd.setAttribute('aria-valuemax', '100');
+      hd.setAttribute('aria-valuenow', '58');
+      hero.appendChild(fillL); hero.appendChild(wire);
+      hero.appendChild(tagA); hero.appendChild(tagB); hero.appendChild(hd);
+
+      function setPct(v){
+        v = v < 8 ? 8 : v > 92 ? 92 : v;
+        hero.style.setProperty('--split', v + '%');
+        hd.setAttribute('aria-valuenow', Math.round(v));
+      }
+      var drag = false;
+      function move(e){
+        var r = hero.getBoundingClientRect();
+        setPct(((e.clientX - r.left) / r.width) * 100);
+      }
+      hd.addEventListener('pointerdown', function(e){
+        drag = true; try{ hd.setPointerCapture(e.pointerId); }catch(err){}
+        e.preventDefault();
+      });
+      hd.addEventListener('pointermove', function(e){ if(drag) move(e); });
+      hd.addEventListener('pointerup', function(){ drag = false; });
+      hd.addEventListener('pointercancel', function(){ drag = false; });
+      hero.addEventListener('pointerdown', function(e){
+        if(e.target === hd) return;
+        move(e);
+      });
+      hd.addEventListener('keydown', function(e){
+        var cur = parseFloat(hero.style.getPropertyValue('--split')) || 58;
+        if(e.key === 'ArrowLeft'){ setPct(cur - 4); e.preventDefault(); }
+        else if(e.key === 'ArrowRight'){ setPct(cur + 4); e.preventDefault(); }
+        else if(e.key === 'Home'){ setPct(8); e.preventDefault(); }
+        else if(e.key === 'End'){ setPct(92); e.preventDefault(); }
+      });
+    }
+    var ta = hero.querySelector('.cs-tag.a'), tb = hero.querySelector('.cs-tag.b');
+    var hb = hero.querySelector('.cs-split');
+    if(ta) ta.textContent = L === 'en' ? 'STRUCTURE' : 'هيكل';
+    if(tb) tb.textContent = L === 'en' ? 'FINAL' : 'الشكل النهائي';
+    if(hb) hb.setAttribute('aria-label', L === 'en' ? 'Reveal the structure or the final screen' : 'اكشف الهيكل أو الشكل النهائي');
+  }
 
   function fill(id){
     var d = CS[id]; if(!d) return;
@@ -3459,6 +3612,20 @@ var R7AAL_STATUS = {
     cs.querySelector('#cs-p3').textContent = t.p3;
     var hero = cs.querySelector('#cs-hero');
     hero.className = 'cs-hero ' + d.cls;
+    var decList = cs.querySelector('#cs-l4');
+    if(decList){
+      var dd = (DEC[id] && DEC[id][L]) || [];
+      decList.innerHTML = '';
+      dd.forEach(function(x){
+        var li = document.createElement('li');
+        var b = document.createElement('b'); b.textContent = x[0];
+        var sp = document.createElement('span'); sp.textContent = x[1];
+        li.appendChild(b); li.appendChild(sp); decList.appendChild(li);
+      });
+      var h4 = cs.querySelector('#cs-h4');
+      if(h4) h4.textContent = L === 'en' ? 'Form decisions' : 'قرارات الشكل';
+    }
+    buildSplit(hero, L);
     var cta = cs.querySelector('#cs-cta');
     var name = cs.querySelector('#cs-title').textContent;
     var msg = L === 'en'
