@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>R7AAL — مهندس سوفتوير · تصميم وتطوير مواقع وأبلكيشن</title>
 <meta name="description" content="مهندس سوفتوير ببني وأصمم مواقع وأبلكيشن من الأول للآخر.">
-<meta name="build" content="v12m-20261227-1345">
+<meta name="build" content="v12n-20261227-1400">
 <style>html[data-theme="light"]{color-scheme:light}</style>
 <script>(function(){try{var q=new URLSearchParams(location.search).get("theme");
 if(q==="light"||q==="dark"){if(q==="dark"){localStorage.removeItem("r7aal-theme");}else{localStorage.setItem("r7aal-theme","light");}}
@@ -2433,7 +2433,7 @@ html[lang="ar"] .lab-read i{font-size:10.5px}
 
   html[data-theme="light"] .intro .iskip{color:rgba(11,11,12,.72)!important;border-color:rgba(11,11,12,.28)!important}
 
-<style>
+/* v12n: stray <style> tag removed - it was nested inside the main stylesheet and killed the rule after it */
 /* ===== v12k — the hero hands off to the work grid instead of cutting ===== */
 .projects{position:relative;isolation:isolate}
 .projects::before,.projects::after{content:"";position:absolute;pointer-events:none;left:50%;translate:-50% 0;z-index:3}
@@ -2450,7 +2450,16 @@ html[data-theme="light"] .projects::after{background:linear-gradient(180deg,rgba
 /* the two names and the portrait are scrubbed from JS; keep it on the compositor */
 .hero .disp .ln,.hero .portrait{will-change:transform,opacity}
 @media (prefers-reduced-motion: reduce){ .hero .disp .ln,.hero .portrait{will-change:auto} }
-<style>
+/* v12n: stray <style> tag removed - it was nested inside the main stylesheet and killed the rule after it */
+/* ===== v12n =====
+   1. The stray <style> tags above are gone: they were nested inside this stylesheet and the
+      browser dropped the rule that followed each one - which is why .cs-hero was static and
+      the case-study split layers sized themselves to the panel instead of the image.
+   2. Still open: opening a case study widens the document (1366 -> 7463, 390 -> 3228, measured).
+      This predates v12m - the same numbers come from v12l. overflow-x:clip below stops the page
+      scrolling sideways but does not bring the measured width down, so the cause is still loose. */
+html,body{overflow-x:clip}
+@supports not (overflow:clip){ html,body{overflow-x:hidden} }
 /* ===== v12m - the case study shows its structure and says why it looks like this ===== */
 .cs-hero{position:relative;overflow:hidden;--split:58%}
 .cs-hero .cs-fill,.cs-hero .cs-wire{position:absolute;inset:0;background:inherit;background-size:cover;background-position:center top;pointer-events:none}
