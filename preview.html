@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>R7AAL — مهندس سوفتوير · تصميم وتطوير مواقع وأبلكيشن</title>
 <meta name="description" content="مهندس سوفتوير ببني وأصمم مواقع وأبلكيشن من الأول للآخر.">
-<meta name="build" content="v12h-20261227-1111">
+<meta name="build" content="v12i-20261227-1125">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="R7AAL">
 <meta property="og:url" content="https://ybpower2020as-spec.github.io/r7aal-preview/preview.html">
@@ -366,7 +366,7 @@ body.ready .hv{opacity:1;transform:none;filter:none}
  .rv{opacity:1;transform:none;filter:none}
  .h1 .ln>span{transform:none}
  .cursor{display:none!important}
- .intro{display:none}
+ /* v12i - loader kept under reduced motion */
 }
 
 /* ================= v5 : scroll-as-experience ================= */
@@ -1324,7 +1324,7 @@ body.ready{overflow:auto!important;height:auto!important}
   border:1px solid rgba(11,11,12,.18);border-radius:999px;padding:9px 16px;font-family:inherit;font-size:12px;
   color:rgba(11,11,12,.62);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .intro.open .iskip{opacity:0;transition:opacity .2s}
-@media(prefers-reduced-motion:reduce){.intro{display:none!important}}
+/* v12i - the loader stays under reduced motion (shorter, no fly); it is not display:none any more */
 
 /* hero: photo flush to the fold (ref photo bottom = viewport bottom), name metrics, CTA size, nav box */
 @media(min-width:861px){
@@ -2386,6 +2386,14 @@ html[lang="ar"] .lab-read i{font-size:10.5px}
   .srow h3{opacity:1!important}
   .srow .pts{opacity:.86!important}
 }
+/* v12i - the loader's skip button was almost invisible on the dark loader */
+@media (prefers-color-scheme: dark){
+  .intro .iskip{color:rgba(242,241,238,.86)!important;border-color:rgba(242,241,238,.34)!important;background:rgba(255,255,255,.05)!important}
+  .intro .iskip:hover{color:#fff!important;border-color:rgba(91,155,240,.8)!important}
+}
+@media (prefers-color-scheme: light){
+  .intro .iskip{color:rgba(11,11,12,.72)!important;border-color:rgba(11,11,12,.28)!important}
+}
 </style>
 </head>
 <body class="ready">
@@ -2633,7 +2641,7 @@ html[lang="ar"] .lab-read i{font-size:10.5px}
   <div class="now-in rv">
     <span class="now-dot" id="now-dot" aria-hidden="true"></span>
     <div class="now-text">
-      <p class="now-lbl">أنا شغال على إيه دلوقتي</p>
+      <p class="now-lbl">الحالة</p>
       <p class="now-val" id="now-val"></p>
     </div>
     <span class="now-note" id="now-note"></span>
@@ -2719,17 +2727,18 @@ function runIntro(){
   try{ reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
   var noIntro = /[?&]nointro=1/.test(location.search);
   function remove(){ if(intro && intro.parentNode){ intro.parentNode.removeChild(intro); } intro = null; }
-  if(!intro || reduce || noIntro){ remove(); return; }
+  if(!intro || noIntro){ remove(); return; }   /* v12i - reduced motion still gets the loader, calmer */
   var mark  = intro.querySelector('.intro__mark');
   var brand = document.querySelector('#nav .brand b');
-  var HOLD = 1900, FLY = 1000, EXIT = 950;
+  /* v12i - reduced motion: a short hold, no fly to the nav, then straight out */
+  var HOLD = reduce ? 900 : 1900, FLY = reduce ? 0 : 1000, EXIT = reduce ? 0 : 950;
   var started = false, tHold;
   function go(){
     if(started) return; started = true;
     clearTimeout(tHold);
     intro.classList.add('open');
     if(window.__r7hero){ window.__r7hero(); window.__r7hero = null; }
-    if(mark && brand && mark.animate){
+    if(!reduce && mark && brand && mark.animate){
       try{
         var b = brand.getBoundingClientRect(), m = mark.getBoundingClientRect();
         if(b.width > 4 && m.width > 4){
@@ -3525,7 +3534,7 @@ var R7AAL_STATUS = {
     var dot = document.getElementById('now-dot');
     if(dot) dot.className = 'now-dot' + (a ? ' on' : '');
     var lbl = document.querySelector('.now-lbl');
-    if(lbl) lbl.textContent = L === 'en' ? 'Right now' : 'أنا شغال على إيه دلوقتي';
+    if(lbl) lbl.textContent = L === 'en' ? 'Status' : 'الحالة';
   }
   renderNow();
 
@@ -3630,13 +3639,18 @@ var R7AAL_STATUS = {
       if(document.body){ document.body.style.overflow=''; document.body.style.overflowY=''; }
       docEl.classList.remove('intro-open','cs-lock','lock');
       if(document.body){ document.body.classList.remove('intro-open','cs-lock','lock'); }
-      var it = document.getElementById('intro');
-      if(it){ it.classList.add('gone'); it.style.pointerEvents='none'; }
     }catch(e){}
   }
   addEventListener('DOMContentLoaded', unlock, {once:true});
   addEventListener('load', unlock, {once:true});
   setTimeout(unlock, 2200); setTimeout(unlock, 5200); setTimeout(unlock, 9000);
+  /* v12i - unlock() used to add .gone to #intro on DOMContentLoaded, which killed the loader
+     before it could play at all. It is only hidden here, well after the loader's own
+     fail-safes (HOLD + 4000ms), so the signature actually shows on every load. */
+  setTimeout(function(){
+    var it = document.getElementById('intro');
+    if(it){ it.classList.add('gone'); it.style.pointerEvents = 'none'; }
+  }, 6500);
 
   /* 2 — reveals ride an IntersectionObserver, not a motion preference */
   var rvs = [].slice.call(document.querySelectorAll('.rv'));
