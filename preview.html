@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>R7AAL — مهندس سوفتوير · تصميم وتطوير مواقع وأبلكيشن</title>
 <meta name="description" content="مهندس سوفتوير ببني وأصمم مواقع وأبلكيشن من الأول للآخر.">
-<meta name="build" content="v12k-20261227-1136">
+<meta name="build" content="v12l-20261227-1140">
 <style>html[data-theme="light"]{color-scheme:light}</style>
 <script>(function(){try{var q=new URLSearchParams(location.search).get("theme");
 if(q==="light"||q==="dark"){if(q==="dark"){localStorage.removeItem("r7aal-theme");}else{localStorage.setItem("r7aal-theme","light");}}
@@ -2913,6 +2913,22 @@ if(fine){
   document.addEventListener('mouseout', function(e){
     var t=e.target; if(t && t.closest && t.closest(hov)) cur.classList.remove('big');
   });
+  /* v12l - cards answer the pointer: a 2 degree tilt that follows the cursor */
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    document.querySelectorAll('.card,.mtile,.scard').forEach(function(el){
+      el.addEventListener('mousemove', function(e){
+        var r = el.getBoundingClientRect();
+        var mx = (e.clientX - r.left) / r.width - 0.5;
+        var my = (e.clientY - r.top) / r.height - 0.5;
+        el.style.transform = 'perspective(1100px) rotateX(' + (-my * 2).toFixed(2) + 'deg) rotateY(' + (mx * 2).toFixed(2) + 'deg)';
+      });
+      el.addEventListener('mouseleave', function(){ el.style.transform = ''; });
+      /* the case-study morph draws fixed-position ghosts; a transformed ancestor would
+         re-anchor them, so the tilt is cleared the moment a card is pressed */
+      el.addEventListener('pointerdown', function(){ el.style.transform = ''; }, {passive:true});
+    });
+  }
+
   document.querySelectorAll('.mag').forEach(function(el){
     el.addEventListener('mousemove', function(e){
       var r = el.getBoundingClientRect();
