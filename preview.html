@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>R7AAL · مهندس سوفتوير · تصميم وتطوير مواقع وأبلكيشن</title>
 <meta name="description" content="مهندس سوفتوير ببني وأصمم مواقع وأبلكيشن من الأول للآخر.">
-<meta name="build" content="v12w-20261227-1951">
+<meta name="build" content="v12x-20261227-1959">
 <style>html[data-theme="light"]{color-scheme:light}</style>
 <script>(function(){try{var q=new URLSearchParams(location.search).get("theme");
 if(q==="light"||q==="dark"){if(q==="dark"){localStorage.removeItem("r7aal-theme");}else{localStorage.setItem("r7aal-theme","light");}}
@@ -2007,7 +2007,9 @@ html,body{overflow-x:clip}
 .cs-blocks ul{list-style:none;display:grid;gap:8px}
 .cs-blocks li{position:relative;padding-right:18px}
 .cs-blocks li::before{content:"";position:absolute;right:0;top:13px;width:6px;height:6px;border-radius:50%;background:#5b9bf0}
-.cs-cta{margin-top:clamp(24px,3vw,34px)}
+.cs-ctas{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin-top:clamp(24px,3vw,34px)}
+.cs-ctas .cs-cta{margin-top:0}
+.cs-live[hidden]{display:none}
 body.cs-locked{overflow:hidden}
 
 /* ---- 7. section structure: a hairline rule at the top of every block ---- */
@@ -2777,9 +2779,12 @@ html[data-theme="light"] .cs-hero .cs-tag{background:rgba(255,255,255,.86);borde
       <div class="cs-blocks">
         <section><h3 id="cs-h1">المشكلة</h3><p id="cs-p1"></p></section>
         <section><h3 id="cs-h2">اللي اتبنى</h3><ul id="cs-l2"></ul></section>
-        <section><h3 id="cs-h3">النتيجة</h3><p id="cs-p3"></p></section>
+        <section><h3 id="cs-h3">اللي اتغيّر</h3><p id="cs-p3"></p></section>
       </div>
-      <a class="btn p mag cs-cta" id="cs-cta" href="https://wa.me/201033893624" target="_blank" rel="noopener">اطلب تفاصيل الحالة</a>
+      <div class="cs-ctas">
+        <a class="btn g mag cs-live" id="cs-live" href="#" target="_blank" rel="noopener">افتح الموقع الحقيقي ↗</a>
+        <a class="btn p mag cs-cta" id="cs-cta" href="https://wa.me/201033893624" target="_blank" rel="noopener">اطلب تفاصيل الحالة</a>
+      </div>
     </div>
   </article>
 </div>
@@ -3302,7 +3307,7 @@ frame();
     "برد عليك في نفس اليوم. الشغل بيبدأ من أول فكرة لحد التسليم.":"You get an answer the same day. The work runs from the first idea to handover.",
     "مهندس سوفتوير، القاهرة · ٢٠٢٦":"Software engineer, Cairo · 2026",
     /* case study */
-    "حالة مختارة · 01":"Selected case · 01","المشكلة":"The problem","اللي اتبنى":"What I built","النتيجة":"The result",
+    "حالة مختارة · 01":"Selected case · 01","المشكلة":"The problem","اللي اتبنى":"What I built","اللي اتغيّر":"What changed",
     "السنة":"Year","الدور":"Role","النوع":"Type","تصميم وبناء":"Design and build","موقع ومنصة":"Website and platform",
     "اطلب تفاصيل الحالة":"Ask about this case","إغلاق":"Close",
     "أول منتج كامل بنيته: موقع المنظمة، لوحة إدارتها، والباقات، من الفكرة للنشر.":
@@ -3408,6 +3413,8 @@ var R7AAL_STATUS = {
   var CS = {
     agency: {
       cls: 'img-agency',
+      url: 'https://sharkagency.vercel.app',
+      liveAr: 'افتح الموقع الحقيقي', liveEn: 'Open the live site',
       ar: { lbl:"حالة مختارة · 01", lead:"أول منتج كامل بنيته: موقع المنظمة، لوحة إدارتها، والباقات، من الفكرة للنشر.",
             d1:"٢٠٢٦", d2:"تصميم وبناء", d3:"موقع ومنصة",
             p1:"المنظمة كانت بتدير البطولات والباقات في أماكن متفرقة، والصفحة كانت بالعربي بس، فالزائر يسأل، والفريق يجاوب كل مرة من الأول.",
@@ -3427,6 +3434,8 @@ var R7AAL_STATUS = {
     },
     finance: {
       cls: 'img-finance',
+      url: 'https://shark-finance-app.vercel.app',
+      liveAr: 'افتح التطبيق الحقيقي', liveEn: 'Open the live app',
       ar: { lbl:"حالة مختارة · 02", lead:"تطبيق حسابات كامل للشركاء: الخزنة والمصروفات والمساهمات والتسوية في مكان واحد، بصلاحيات لكل دور.",
             d1:"٢٠٢٦", d2:"تصميم وبناء", d3:"تطبيق ويب",
             p1:"الحسابات المشتركة لازم تفضل مفهومة لكل شريك: مين دفع، مين عليه، والرصيد النهائي، من غير ملفات متفرقة ولا حساب يدوي.",
@@ -3446,6 +3455,8 @@ var R7AAL_STATUS = {
     },
     bot: {
       cls: 'img-bot',
+      url: '',
+      liveAr: '', liveEn: '',
       ar: { lbl:"حالة مختارة · 03", lead:"بوت بيدير السكريم من أول تسجيل الفرق لآخر سلات مرقّمة، بصلاحيات للمنظّمين وبيانات محفوظة.",
             d1:"٢٠٢٦", d2:"تصميم وبناء", d3:"بوت",
             p1:"تنظيم السكريم في الشات بيتحوّل لفوضى: تسجيلات متفرقة، سلات مكرّرة، ومين له حق يوافق مش واضح.",
@@ -3544,6 +3555,11 @@ var R7AAL_STATUS = {
     var hero = cs.querySelector('#cs-hero');
     hero.className = 'cs-hero ' + d.cls;
     buildSplit(hero, L);
+    var live = cs.querySelector('#cs-live');
+    if(live){
+      if(d.url){ live.hidden = false; live.href = d.url; live.textContent = (L === 'en' ? d.liveEn : d.liveAr) + ' ↗'; }
+      else { live.hidden = true; live.removeAttribute('href'); }
+    }
     var cta = cs.querySelector('#cs-cta');
     var name = cs.querySelector('#cs-title').textContent;
     var msg = L === 'en'
