@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>R7AAL — مهندس سوفتوير · تصميم وتطوير مواقع وأبلكيشن</title>
 <meta name="description" content="مهندس سوفتوير ببني وأصمم مواقع وأبلكيشن من الأول للآخر.">
-<meta name="build" content="v12o-20261227-1407">
+<meta name="build" content="v12p-20261227-1505">
 <style>html[data-theme="light"]{color-scheme:light}</style>
 <script>(function(){try{var q=new URLSearchParams(location.search).get("theme");
 if(q==="light"||q==="dark"){if(q==="dark"){localStorage.removeItem("r7aal-theme");}else{localStorage.setItem("r7aal-theme","light");}}
@@ -113,8 +113,15 @@ b,strong{font-weight:700}
 .clabel{position:absolute;top:0;left:0;transform:translate(-50%,-50%);font-family:var(--ar);font-size:9.5px;
  color:#dbe9f8;opacity:0;white-space:nowrap;transition:opacity .2s}
 .cursor.big .clabel{opacity:1}
-@media (hover:hover) and (pointer:fine){.cursor{display:block}
- html.cursor-on,html.cursor-on a,html.cursor-on button,html.cursor-on .item,html.cursor-on .srow{cursor:none}}
+/* v12p: a backdrop blur is re-composited every frame while the page moves, and on a machine
+   without a fast GPU that is the whole frame budget. It is kept for the resting page and
+   dropped only while scrolling. */
+html.scrolling .nav, html.scrolling .nav.solid, html.scrolling #nav,
+html.scrolling .iskip, html.scrolling .hpill, html.scrolling .jsticky,
+html.scrolling .glass, html.scrolling .progress{
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* v12p: the page never hides the pointer. The custom cursor layer is disabled for good. */
+#cur,.cursor{display:none!important}
 
 /* ---------- progress + avail bar ---------- */
 .progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:60;
@@ -2458,8 +2465,8 @@ html[data-theme="light"] .projects::after{background:linear-gradient(180deg,rgba
    2. Still open: opening a case study widens the document (1366 -> 7463, 390 -> 3228, measured).
       This predates v12m - the same numbers come from v12l. overflow-x:clip below stops the page
       scrolling sideways but does not bring the measured width down, so the cause is still loose. */
-html,body{overflow-x:clip}
-@supports not (overflow:clip){ html,body{overflow-x:hidden} }
+/* v12p: overflow-x:clip removed - it did not change the measured width and it sat on the
+   root, where clipping can affect fixed-position children such as the pointer layer. */
 /* ===== v12m - the case study shows its structure and says why it looks like this ===== */
 .cs-hero{position:relative;overflow:hidden;--split:58%}
 .cs-hero .cs-fill,.cs-hero .cs-wire{position:absolute;inset:0;background:inherit;background-size:cover;background-position:center top;pointer-events:none}
@@ -2509,7 +2516,7 @@ html[data-theme="light"] .cs-dec b{color:#0b0b0c}
 </div>
 
 
-<div class="cursor" id="cur"><span class="cring"></span><span class="cdot"></span></div>
+<!-- v12p: custom cursor layer removed; the system pointer is used -->
 <div class="curprev" id="curprev" aria-hidden="true"><span class="curprev-img" id="curprevImg"></span><span class="curprev-lbl" id="curprevLbl"></span></div>
 <div class="progress" id="prog"></div>
 <div class="bgfx"><div class="lamp" data-px="0.10"></div><div class="lamp2" data-px="-0.06"></div><div class="grid"></div><div class="grain"></div></div>
@@ -2823,7 +2830,7 @@ html[data-theme="light"] .cs-dec b{color:#0b0b0c}
 </script><script>(function(){
 'use strict';
 var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-var fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+var fine = matchMedia('(hover:hover) and (pointer:fine)').matches || /[?&]fine=1/.test(location.search);
 
 function runIntro(){
 /* ---------- intro: reference numbers (pen 1.25s + fade .4s @1.5s = 1.9s hold;
@@ -2942,55 +2949,49 @@ function onScroll(){ if(!ticking){ ticking = true; requestAnimationFrame(frame);
 addEventListener('scroll', onScroll, {passive:true});
 addEventListener('resize', onScroll, {passive:true});
 
-/* ---------- cursor + magnetic ---------- */
+/* ---------- pointer work (v12p: the custom cursor is gone) ----------
+   It hid the real cursor and drew its own, and when the drawn one failed the pointer
+   disappeared completely. The browser's own cursor is always correct, so it stays.
+   Everything below only moves things, never removes the pointer. */
 if(fine){
-  document.documentElement.classList.add('cursor-on');
-  var cur = document.getElementById('cur');
-  var ring = cur && cur.querySelector('.cring');
-  var dot  = cur && cur.querySelector('.cdot');
-  var tx=innerWidth/2, ty=innerHeight/2, rx=tx, ry=ty;
-  addEventListener('mousemove', function(e){
-    tx=e.clientX; ty=e.clientY;
-    if(dot) dot.style.transform = 'translate3d('+tx+'px,'+ty+'px,0)';
-  }, {passive:true});
-  (function loop(){
-    rx += (tx-rx)*0.18; ry += (ty-ry)*0.18;
-    if(ring) ring.style.transform = 'translate3d('+rx.toFixed(2)+'px,'+ry.toFixed(2)+'px,0)';
-    requestAnimationFrame(loop);
-  })();
-  var hov = 'a,button,.item,.srow,.chip,.step,.card,.cin,.lab-range';
-  document.addEventListener('mouseover', function(e){
-    var t=e.target; if(t && t.closest && t.closest(hov)) cur.classList.add('big');
-  });
-  document.addEventListener('mouseout', function(e){
-    var t=e.target; if(t && t.closest && t.closest(hov)) cur.classList.remove('big');
-  });
-  /* v12l - cards answer the pointer: a 2 degree tilt that follows the cursor */
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-    document.querySelectorAll('.card,.mtile,.scard').forEach(function(el){
-      el.addEventListener('mousemove', function(e){
-        var r = el.getBoundingClientRect();
-        var mx = (e.clientX - r.left) / r.width - 0.5;
-        var my = (e.clientY - r.top) / r.height - 0.5;
-        el.style.transform = 'perspective(1100px) rotateX(' + (-my * 2).toFixed(2) + 'deg) rotateY(' + (mx * 2).toFixed(2) + 'deg)';
-      });
-      el.addEventListener('mouseleave', function(){ el.style.transform = ''; });
-      /* the case-study morph draws fixed-position ghosts; a transformed ancestor would
-         re-anchor them, so the tilt is cleared the moment a card is pressed */
-      el.addEventListener('pointerdown', function(){ el.style.transform = ''; }, {passive:true});
-    });
+    document.querySelectorAll('.card,.mtile,.scard').forEach(function(el){ follow(el, 0, 0, true); });
   }
 
-  document.querySelectorAll('.mag').forEach(function(el){
+  /* one measured rect per hover, one write per frame - no layout read per mousemove */
+  function follow(el, maxX, maxY, tilt){
+    var rect = null, px = 0, py = 0, queued = false;
+    function paint(){
+      queued = false;
+      if(!rect) return;
+      var mx = (px - rect.left) / rect.width - 0.5;
+      var my = (py - rect.top) / rect.height - 0.5;
+      if(tilt){
+        el.style.transform = 'perspective(1100px) rotateX(' + (-my * 2).toFixed(2) + 'deg) rotateY(' + (mx * 2).toFixed(2) + 'deg)';
+      } else {
+        el.style.transform = 'translate3d(' + (mx * maxX).toFixed(1) + 'px,' + (my * maxY).toFixed(1) + 'px,0)';
+      }
+    }
+    el.addEventListener('pointerenter', function(){ rect = el.getBoundingClientRect(); });
     el.addEventListener('mousemove', function(e){
-      var r = el.getBoundingClientRect();
-      var mx = (e.clientX - r.left - r.width/2) / r.width;
-      var my = (e.clientY - r.top - r.height/2) / r.height;
-      el.style.transform = 'translate3d('+(mx*8).toFixed(1)+'px,'+(my*6).toFixed(1)+'px,0)';
-    });
-    el.addEventListener('mouseleave', function(){ el.style.transform = ''; });
-  });
+      px = e.clientX; py = e.clientY;
+      if(!queued){ queued = true; requestAnimationFrame(paint); }
+    }, {passive:true});
+    el.addEventListener('mouseleave', function(){ el.style.transform = ''; rect = null; });
+    el.addEventListener('pointerdown', function(){ el.style.transform = ''; }, {passive:true});
+  }
+  document.querySelectorAll('.mag').forEach(function(el){ follow(el, 16, 12, false); });
 }
+
+/* v12p - mark the page as moving so the blur can step aside */
+(function(){
+  var root = document.documentElement, t = 0;
+  addEventListener('scroll', function(){
+    if(!root.classList.contains('scrolling')) root.classList.add('scrolling');
+    clearTimeout(t);
+    t = setTimeout(function(){ root.classList.remove('scrolling'); }, 180);
+  }, {passive:true});
+})();
 
 /* ---------- go ---------- */
 frame();
@@ -3074,7 +3075,7 @@ frame();
 (function(){
   'use strict';
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+  var fine = matchMedia('(hover:hover) and (pointer:fine)').matches || /[?&]fine=1/.test(location.search);
   var noIntro = /[?&]nointro=1/.test(location.search);
 
   /* ---- loader percentage ---- */
