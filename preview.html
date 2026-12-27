@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>R7AAL — مهندس سوفتوير · تصميم وتطوير مواقع وأبلكيشن</title>
 <meta name="description" content="مهندس سوفتوير ببني وأصمم مواقع وأبلكيشن من الأول للآخر.">
-<meta name="build" content="v12f-20261227-0805">
+<meta name="build" content="v12g-20261227-0812">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="R7AAL">
 <meta property="og:url" content="https://ybpower2020as-spec.github.io/r7aal-preview/preview.html">
@@ -2374,6 +2374,12 @@ p,.lead,.lab-lead,.lab-para,.jbody p{text-wrap:pretty}
 
 /* v12e — tighten the lab's tail so the status strip does not float in dead space */
 @media (max-width:860px){ .lab{padding-bottom:34px} }
+
+/* v12g — the lab labels are Arabic on the Arabic page: no tracking on joined script */
+html[lang="ar"] .lab-ctl-top span,
+html[lang="ar"] .lab-read i{letter-spacing:0!important;text-transform:none!important}
+html[lang="ar"] .lab-ctl-top{font-size:11px}
+html[lang="ar"] .lab-read i{font-size:10.5px}
 </style>
 </head>
 <body class="ready">
@@ -2602,14 +2608,14 @@ p,.lead,.lab-lead,.lab-para,.jbody p{text-wrap:pretty}
       <span class="lab-word" id="labWord" dir="ltr">R7AAL</span>
       <p class="lab-para">اللي بيبان بسيط هو اللي متظبط أكتر. الوزن والمسافة والسطر كلهم قرار واحد.</p>
       <div class="lab-read">
-        <span><b id="labW">340</b><i>weight</i></span>
-        <span><b id="labT">-.010</b><i>tracking</i></span>
-        <span><b id="labL">1.18</b><i>leading</i></span>
-        <span><b id="labS">96</b><i>size</i></span>
+        <span><b id="labW">340</b><i>الوزن</i></span>
+        <span><b id="labT">-.010</b><i>تباعد الحروف</i></span>
+        <span><b id="labL">1.18</b><i>التباعد بين السطور</i></span>
+        <span><b id="labS">96</b><i>الحجم</i></span>
       </div>
     </div>
     <div class="lab-ctl">
-      <div class="lab-ctl-top"><span>DISPLAY</span><span>TEXT</span></div>
+      <div class="lab-ctl-top"><span>عرض</span><span>نص</span></div>
       <input class="lab-range" id="labRange" type="range" min="0" max="100" value="12" step="1"
              aria-label="Display to text — weight, tracking, leading and size" aria-valuetext="Display">
       <p class="lab-hint">اسحب الشريط: من العرض للنص.</p>
@@ -3160,6 +3166,9 @@ frame();
     "ريلز وشورتس بمقاساتها، تقطيع وتصحيح ألوان":"Reels and shorts in their formats, cuts and colour correction",
     "أفكار وسكربتات وخطة نشر بشكل موحّد":"Ideas, scripts and a publishing plan in one consistent voice",
     "كتابة كلام البروفايل والباقات بشكل مقنع":"Profile and package copy that actually persuades",
+    /* lab labels */
+    "عرض":"DISPLAY","نص":"TEXT","الوزن":"WEIGHT","تباعد الحروف":"TRACKING",
+    "التباعد بين السطور":"LEADING","الحجم":"SIZE",
     /* lab */
     "المعمل":"The Lab",
     "ده مش فيديو ولا صورة. اسحب الشريط، والنص اللي قدامك بيتغيّر بجد: الوزن، والمسافات بين الحروف، والتباعد بين السطور — نظام تايبوجرافي كامل في إيدك.":
