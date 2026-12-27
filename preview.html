@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>R7AAL — مهندس سوفتوير · تصميم وتطوير مواقع وأبلكيشن</title>
 <meta name="description" content="مهندس سوفتوير ببني وأصمم مواقع وأبلكيشن من الأول للآخر.">
-<meta name="build" content="v12g-20261227-0812">
+<meta name="build" content="v12h-20261227-1111">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="R7AAL">
 <meta property="og:url" content="https://ybpower2020as-spec.github.io/r7aal-preview/preview.html">
@@ -2172,8 +2172,8 @@ section[id],#journey,#work,#about2,#process,#contact{scroll-margin-top:104px}
 }
 
 /* ---- v10h: Arabic descenders were clipped by the mask window ---- */
-.masked .mw{overflow:hidden;padding-bottom:.2em;margin-bottom:-.2em}
-.masked .mi{transform:translateY(115%)}
+.masked .mw{overflow:hidden;padding:.26em 0 .2em;margin:-.26em 0 -.2em}
+.masked .mi{transform:translateY(135%)}
 
 /* ---- v10i: EN service rows read left-to-right, wider point column, theme-aware separators ---- */
 [dir=ltr] .srow h3,[dir=ltr] .srow .pts{text-align:left!important}
@@ -2240,7 +2240,7 @@ html:not(.js) .rv,html:not(.js) .hv,html:not(.js) .masked .mi{opacity:1!importan
   .jsticky{background:rgba(255,255,255,.82);border-color:rgba(11,11,12,.12);color:rgba(11,11,12,.78)}
   .jsticky .jn{color:rgba(11,11,12,.4)}
 }
-@media (max-width:860px){.jsticky{top:74px;font-size:10px;padding:7px 12px;margin-bottom:12px}}
+@media (max-width:860px){.jsticky{top:104px;font-size:10px;padding:7px 12px;margin-bottom:12px}}
 
 /* v11b — the head is not perfectly centred in the cutout (its centre sits 1vw left of the box centre),
    so the name pair shifts with it and both gaps come out equal */
@@ -2257,7 +2257,8 @@ html:not(.js) .rv,html:not(.js) .hv,html:not(.js) .masked .mi{opacity:1!importan
 .jsticky{position:fixed!important;top:84px!important;left:50%!important;margin:0!important;
   transform:translate(-50%,-8px)!important;z-index:9!important}
 .jsticky.on{transform:translate(-50%,0)!important}
-@media (max-width:860px){.jsticky{top:74px!important}}
+/* v12h - the phone nav is 99px tall, so a 74px pill sat under it and could not be read */
+@media (max-width:860px){.jsticky{top:104px!important}}
 
 /* v11e — the journey gets room to breathe so the chapter bar has a real scene to run under */
 @media (min-width:861px){
@@ -2380,6 +2381,11 @@ html[lang="ar"] .lab-ctl-top span,
 html[lang="ar"] .lab-read i{letter-spacing:0!important;text-transform:none!important}
 html[lang="ar"] .lab-ctl-top{font-size:11px}
 html[lang="ar"] .lab-read i{font-size:10.5px}
+/* v12h - a phone never hovers, so the dim-until-hover service rows stayed washed out */
+@media (hover:none){
+  .srow h3{opacity:1!important}
+  .srow .pts{opacity:.86!important}
+}
 </style>
 </head>
 <body class="ready">
@@ -2446,7 +2452,7 @@ html[lang="ar"] .lab-read i{font-size:10.5px}
   <ul class="deck">
     <li class="card" style="--i:0">
       <div class="cin">
-        <div class="ctop"><span class="cnum">01 / 03</span><span class="ctag">موقع · منصة</span></div>
+        <div class="ctop"><span class="cnum" dir="ltr">01 / 03</span><span class="ctag">موقع · منصة</span></div>
         <div class="cbody">
           <h3>SHARK AGENCY</h3>
           <p>موقع منظمتي — عربي وإنجليزي، لوحة إدارة، وصفحة باقات. مبني من الصفر.</p><button class="cs-open" type="button" data-cs="agency">افتح الحالة <i aria-hidden="true">↗</i></button>
@@ -2456,7 +2462,7 @@ html[lang="ar"] .lab-read i{font-size:10.5px}
     </li>
     <li class="card" style="--i:1">
       <div class="cin">
-        <div class="ctop"><span class="cnum">02 / 03</span><span class="ctag">تطبيق ويب · لوحة تحكم</span></div>
+        <div class="ctop"><span class="cnum" dir="ltr">02 / 03</span><span class="ctag">تطبيق ويب · لوحة تحكم</span></div>
         <div class="cbody">
           <h3>SHARK FINANCE</h3>
           <p>تطبيق حسابات الشركاء: خزنة، مصروفات، مساهمات، وتسجيل دخول محمي.</p><button class="cs-open" type="button" data-cs="finance">افتح الحالة <i aria-hidden="true">↗</i></button>
@@ -2466,7 +2472,7 @@ html[lang="ar"] .lab-read i{font-size:10.5px}
     </li>
     <li class="card" style="--i:2">
       <div class="cin">
-        <div class="ctop"><span class="cnum">03 / 03</span><span class="ctag">بوت · ديسكورد</span></div>
+        <div class="ctop"><span class="cnum" dir="ltr">03 / 03</span><span class="ctag">بوت · ديسكورد</span></div>
         <div class="cbody">
           <h3>SHARK SCRIMS BOT</h3>
           <p>بوت ديسكورد لإدارة السكريم: الفريق يسجّل برسالة واحدة، سلات مرقّمة، صلاحيات للمنظّمين، وبيانات محفوظة.</p>
@@ -2537,24 +2543,10 @@ html[lang="ar"] .lab-read i{font-size:10.5px}
   </div>
 </section>
 
-<!-- PROCESS -->
-<section class="process" id="process" data-stack="1">
-  <div class="pin">
-    <div class="pin-head"><span class="n">06</span><h2>طريقتي في الشغل</h2><span class="pin-hint">كمّل سكرول — الخطوات بتمشي أفقي</span></div>
-    <div class="track" id="track">
-      <article class="step"><span class="sn">01</span><h3>كلمني</h3><p>تبعتلي الفكرة على واتساب — حتى لو لسه مش واضحة. أرد عليك في نفس اليوم.</p></article>
-      <article class="step"><span class="sn">02</span><h3>نتفق</h3><p>نحدد الشغل والمدة والتفاصيل في رسالة واحدة واضحة قبل ما نبدأ أي حاجة.</p></article>
-      <article class="step"><span class="sn">03</span><h3>أنفّذ</h3><p>أشتغل وأبعتلك مراحل بتشوفها، وتعدّل عليها قبل ما نوصل للتسليم.</p></article>
-      <article class="step"><span class="sn">04</span><h3>تسليم ومتابعة</h3><p>تستلم الشغل جاهز للنشر، وفيه متابعة بعد التسليم لو احتجت أي تعديل.</p></article>
-    </div>
-    <div class="pin-bar"><i id="pbar"></i></div>
-  </div>
-</section>
-
 <!-- JOURNEY -->
 <section class="journey" id="journey">
   <div class="sec-head"><span class="n rv">04</span><h2 data-mask class="rv" style="--i:1">الرحلة</h2><span class="l rv" style="--i:2"></span></div>
-  <div class="jsticky" id="jsticky" aria-hidden="true"><span class="jy" id="jsticky-y">٢٠٢٦</span><span class="jt" id="jsticky-t">SHARK AGENCY</span><span class="jn" id="jsticky-n">01 / 04</span></div>
+  <div class="jsticky" id="jsticky" aria-hidden="true"><span class="jy" id="jsticky-y">٢٠٢٦</span><span class="jt" id="jsticky-t">SHARK AGENCY</span><span class="jn" id="jsticky-n" dir="ltr">01 / 04</span></div>
   <ol class="jline"><span class="jrail" aria-hidden="true"><i id="jfill"></i></span>
     <li class="jitem rv">
       <span class="jyear">٢٠٢٦</span>
@@ -2595,6 +2587,20 @@ html[lang="ar"] .lab-read i{font-size:10.5px}
       <div class="mimg"><img src="data:image/webp;base64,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" alt="" width="110" height="136" loading="lazy" decoding="async"></div>
       <b>هوية SHARK</b><span>اللوجو المعدني، والجيرسي</span>
     </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process" data-stack="1">
+  <div class="pin">
+    <div class="pin-head"><span class="n">06</span><h2>طريقتي في الشغل</h2><span class="pin-hint">كمّل سكرول — الخطوات بتمشي أفقي</span></div>
+    <div class="track" id="track">
+      <article class="step"><span class="sn">01</span><h3>كلمني</h3><p>تبعتلي الفكرة على واتساب — حتى لو لسه مش واضحة. أرد عليك في نفس اليوم.</p></article>
+      <article class="step"><span class="sn">02</span><h3>نتفق</h3><p>نحدد الشغل والمدة والتفاصيل في رسالة واحدة واضحة قبل ما نبدأ أي حاجة.</p></article>
+      <article class="step"><span class="sn">03</span><h3>أنفّذ</h3><p>أشتغل وأبعتلك مراحل بتشوفها، وتعدّل عليها قبل ما نوصل للتسليم.</p></article>
+      <article class="step"><span class="sn">04</span><h3>تسليم ومتابعة</h3><p>تستلم الشغل جاهز للنشر، وفيه متابعة بعد التسليم لو احتجت أي تعديل.</p></article>
+    </div>
+    <div class="pin-bar"><i id="pbar"></i></div>
   </div>
 </section>
 
@@ -2639,7 +2645,7 @@ html[lang="ar"] .lab-read i{font-size:10.5px}
   <div class="rv">
     <p class="lbl">تواصل</p>
     <h2 class="disp2" data-mask>عندك مشروع؟</h2>
-    <p>بترد في نفس اليوم. الشغل بيبدأ من أول فكرة لحد التسليم.</p>
+    <p>برد عليك في نفس اليوم. الشغل بيبدأ من أول فكرة لحد التسليم.</p>
     <div class="ctas"><a class="btn p mag" href="https://wa.me/201033893624" target="_blank" rel="noopener">واتساب</a><a class="btn g mag" href="mailto:beyousef01@gmail.com">إيميل</a></div>
     <p class="handle">واتساب: <span>@SharK.UP</span> · إيميل: <span>beyousef01@gmail.com</span></p>
   </div>
@@ -2775,16 +2781,11 @@ if(window.gsap && window.ScrollTrigger){
       setTimeout(function(){ if(window.gsap) gsap.set('#nav,.hero .disp .ln>span,.hero .portrait,.hero .hero-kick,.hero-bot > *',{clearProps:'opacity,transform,translate'}); }, 4000);
     }
     else { window.__r7hero = playHero; }
-    var targets = [].slice.call(document.querySelectorAll('.rv, .steps')).filter(function(el){
-      return !el.closest('.hero');
-    });
-    ScrollTrigger.batch(targets, {
-      start:'top 85%',
-      once:true,
-      onEnter:function(batch){
-        gsap.from(batch,{y:32,opacity:0,duration:.7,stagger:.1,ease:'power3.out',overwrite:true});
-      }
-    });
+    /* v12h — the ScrollTrigger.batch reveal is gone on purpose.
+       gsap.from() captured the CSS start value (opacity 0) as its END value for any block that
+       entered before the IntersectionObserver had added .in, so the block stayed invisible for
+       good. Reveals are owned by the CSS + IntersectionObserver layer below, which also works
+       with reduced motion. GSAP is only used for the hero timeline. */
     return function(){};
   });
 }
@@ -2933,25 +2934,8 @@ frame();
   addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
 })();
 
-/* ---------- v8 polish: hero parallax, smooth anchors, safe reveal cleanup ---------- */
-(function(){
-  var reduce = false;
-  try{ reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
-  var hero = document.querySelector('.hero');
-  if(!hero) return;
-  var ticking = false;
-  function frame(){
-    ticking = false;
-    if(reduce || window.innerWidth <= 860){ hero.style.setProperty('--py','0px'); return; }
-    var y = window.pageYOffset || document.documentElement.scrollTop;
-    var py = Math.max(-34, Math.min(34, y * 0.055));
-    hero.style.setProperty('--py', py.toFixed(1) + 'px');
-  }
-  function onS(){ if(!ticking){ ticking = true; requestAnimationFrame(frame); } }
-  addEventListener('scroll', onS, {passive:true});
-  addEventListener('resize', onS, {passive:true});
-  frame();
-})();
+/* v12h - the second hero-parallax writer was removed: the v11 rAF loop owns --py now,
+   and two writers on one variable made the portrait jump between two offsets. */
 
 /* ================= v9 : creative layer ================= */
 (function(){
@@ -3204,7 +3188,7 @@ frame();
     "هوية SHARK":"SHARK identity","اللوجو المعدني، والجيرسي":"The metal logo and the jersey",
     /* contact + footer */
     "عندك مشروع؟":"Got a project?",
-    "بترد في نفس اليوم. الشغل بيبدأ من أول فكرة لحد التسليم.":"You get an answer the same day. The work runs from the first idea to handover.",
+    "برد عليك في نفس اليوم. الشغل بيبدأ من أول فكرة لحد التسليم.":"You get an answer the same day. The work runs from the first idea to handover.",
     "مهندس سوفتوير — القاهرة · ٢٠٢٦":"Software engineer — Cairo · 2026",
     /* case study */
     "حالة مختارة · 01":"Selected case · 01","المشكلة":"The problem","اللي اتبنى":"What I built","النتيجة":"The result",
@@ -3223,6 +3207,7 @@ frame();
     /* skip button */
     "تخطي":"Skip"
   };
+  window.r7aalEN = EN;   /* v12h — the mask splitter needs the dictionary too */
 
   var ATTRS = [
     ['.portrait img','alt','يوسف — R7AAL','Yousef — R7AAL'],
@@ -3547,17 +3532,26 @@ var R7AAL_STATUS = {
   /* ---- masked, line-by-line heading reveal ---- */
   var masked = [];
   [].slice.call(document.querySelectorAll('[data-mask]')).forEach(function(h){
-    masked.push({el:h, html:h.innerHTML, done:false});
+    masked.push({el:h, html:h.innerHTML, ar:h.textContent.trim(), done:false});
   });
   function splitMask(h){
     var words = h.textContent.trim().split(/\s+/);
     h.innerHTML = words.map(function(w){ return '<span class="mw"><span class="mi">' + w + '</span></span>'; }).join(' ');
+  }
+  /* v12h — splitting a heading destroys the text nodes the language layer swaps, so the
+     heading keeps its Arabic source and is translated here before every split. */
+  function maskText(m){
+    var ar = m.ar || m.el.textContent.trim();
+    var L = document.documentElement.lang === 'en' ? 'en' : 'ar';
+    var d = window.r7aalEN || {};
+    return (L === 'en' && d[ar]) ? d[ar] : ar;
   }
   function armMask(){
     masked.forEach(function(m){
       var h = m.el;
       if(h.dataset.armed) return;
       h.dataset.armed = '1';
+      h.textContent = maskText(m);
       splitMask(h);
       h.classList.add('masked');
       var lines = [], prevTop = null;
