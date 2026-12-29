@@ -2710,24 +2710,6 @@ html[data-theme="light"] .cs-hero .cs-tag{background:rgba(255,255,255,.86);borde
   </div>
 </section>
 
-<!-- NOW -->
-<section class="lab" id="lab">
-  <div class="sec-head"><span class="n rv">LAB</span><h2 data-mask class="rv" style="--i:1">المعمل</h2><span class="l rv" style="--i:2"></span></div>
-  <p class="lab-lead rv" style="--i:3">كلمة واحدة، وحالتين: عنوان، ونص. اسحب بينهم.</p>
-  <div class="lab-grid rv" style="--i:4">
-    <div class="lab-stage" id="labStage" style="--w:340;--ls:-.01em;--lh:1.18;--fs:1">
-      <span class="lab-live" aria-hidden="true"><i></i>LIVE</span>
-      <span class="lab-word" id="labWord" dir="ltr">R7AAL</span>
-      <p class="lab-para">اللي بيبان بسيط هو اللي متظبط أكتر.</p>
-    </div>
-    <div class="lab-ctl">
-      <div class="lab-ctl-top"><span>عرض</span><span>نص</span></div>
-      <input class="lab-range" id="labRange" type="range" min="0" max="100" value="12" step="1"
-             aria-label="Display to text" aria-valuetext="Display">
-    </div>
-  </div>
-</section>
-
 <section class="now" id="now">
   <div class="now-in rv">
     <span class="now-dot" id="now-dot" aria-hidden="true"></span>
@@ -3266,8 +3248,7 @@ frame();
     /* lab labels */
     "عرض":"DISPLAY","نص":"TEXT",
     /* lab */
-    "المعمل":"The Lab",
-    "كلمة واحدة، وحالتين: عنوان، ونص. اسحب بينهم.":
+        "كلمة واحدة، وحالتين: عنوان، ونص. اسحب بينهم.":
       "One word, two states: display, and text. Drag between them.",
     "اللي بيبان بسيط هو اللي متظبط أكتر.":
       "What looks simple is what has been tuned hardest.",
@@ -3920,31 +3901,6 @@ var R7AAL_STATUS = {
   'use strict';
   var fine = false;
   try{ fine = matchMedia('(hover:hover) and (pointer:fine)').matches; }catch(e){}
-
-  /* --- 1. the lab: one control drives a real type system --- */
-  var range = document.getElementById('labRange');
-  var stage = document.getElementById('labStage');
-  var lerp = function(a,b,t){ return a + (b-a)*t; };
-  function lab(){
-    if(!range || !stage) return;
-    var t = (parseFloat(range.value) || 0) / 100;
-    var w  = Math.round(lerp(760, 380, t));
-    var ls = lerp(-0.030, 0.010, t);
-    var lh = lerp(0.92, 1.45, t);
-    var fs = lerp(1, 0.52, t);
-    stage.style.setProperty('--w', w);
-    stage.style.setProperty('--ls', ls.toFixed(3) + 'em');
-    stage.style.setProperty('--lh', lh.toFixed(2));
-    stage.style.setProperty('--fs', fs.toFixed(3));
-    var v = t < 0.12 ? 'Display' : t > 0.88 ? 'Text' : 'Between display and text';
-    range.setAttribute('aria-valuetext', v);
-  }
-  if(range){
-    range.addEventListener('input', lab);
-    range.addEventListener('change', lab);
-    lab();
-    setTimeout(lab, 400);
-  }
 
   /* --- 2. a preview that follows the pointer over a project --- */
   var prev = document.getElementById('curprev');
