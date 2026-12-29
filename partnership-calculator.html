@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="ar-EG" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="robots" content="noindex" />
+<title>حاسبة الشراكة</title>
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  :root{
+    --bg:#04070e;
+    --ink:#dae5f6;
+    --ink-2:#aabdd7;
+    --dim:#7e93b1;
+    --blue:#2f7bf0;
+    --blue-2:#66a9ff;
+    --stroke:rgba(120,170,255,.16);
+    --stroke-2:rgba(120,175,255,.30);
+    --neg:#ff8878;
+    --glass-a:rgba(31,56,100,.42);
+    --glass-b:rgba(8,16,32,.64);
+    --r:20px;
+  }
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100vh;
+    color:var(--ink);
+    font-family:"SF Arabic","Geeza Pro","Segoe UI",Tahoma,system-ui,-apple-system,sans-serif;
+    font-size:16px;
+    line-height:1.65;
+    background:
+      radial-gradient(900px 620px at 88% -12%, rgba(38,100,210,.34), transparent 62%),
+      radial-gradient(700px 520px at 0% 8%, rgba(20,62,145,.26), transparent 60%),
+      radial-gradient(820px 700px at 50% 112%, rgba(16,48,115,.32), transparent 66%),
+      linear-gradient(180deg,#05080f 0%,#04070e 45%,#03060c 100%);
+    background-attachment:fixed;
+    -webkit-text-size-adjust:100%;
+    padding:18px 14px calc(104px + env(safe-area-inset-bottom));
+  }
+  main{max-width:760px;margin:0 auto;display:grid;gap:14px}
+  .col{display:grid;gap:14px;align-content:start}
+  @media (min-width:940px){
+    main{max-width:1080px;grid-template-columns:minmax(320px,410px) minmax(0,1fr);gap:20px;align-items:start}
+    .head{grid-column:1 / -1}
+    .dock{display:none}
+    body{padding-bottom:36px}
+  }
+
+  .head{display:flex;align-items:center;gap:12px;padding:2px 4px}
+  .mark{
+    width:44px;height:44px;flex:0 0 44px;border-radius:14px;
+    display:grid;place-items:center;
+    background:linear-gradient(160deg,rgba(58,118,220,.55),rgba(10,24,52,.8));
+    border:1px solid var(--stroke-2);
+    box-shadow:0 10px 26px -14px rgba(47,123,240,.9), inset 0 1px 0 rgba(160,200,255,.22);
+  }
+  .mark svg{width:22px;height:22px;display:block}
+  .head h1{margin:0;font-size:20px;font-weight:800;letter-spacing:.2px}
+  .head p{margin:1px 0 0;font-size:12.5px;color:var(--dim);line-height:1.5}
+
+  .card{
+    position:relative;
+    border-radius:var(--r);
+    padding:16px;
+    background:linear-gradient(155deg,var(--glass-a),var(--glass-b));
+    border:1px solid var(--stroke);
+    box-shadow:0 20px 44px -28px rgba(0,0,0,.95), inset 0 1px 0 rgba(150,190,255,.14), inset 0 -1px 0 rgba(0,0,0,.42);
+    -webkit-backdrop-filter:blur(16px) saturate(150%);
+    backdrop-filter:blur(16px) saturate(150%);
+  }
+  .card h2{margin:0;font-size:16.5px;font-weight:800;letter-spacing:.1px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .card .cap{margin:2px 0 14px;font-size:12.5px;color:var(--dim);line-height:1.5}
+  .tag{
+    font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:99px;
+    color:var(--blue-2);background:rgba(47,123,240,.14);border:1px solid rgba(90,150,255,.28);
+  }
+  .tag.soft{color:var(--dim);background:rgba(120,170,255,.07);border-color:rgba(120,170,255,.16)}
+
+  .p-head{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+  .p-head h2{flex:1;min-width:0}
+  .p-head + .cap{margin-top:8px}
+  input.p-name{
+    flex:1;min-width:0;height:44px;
+    border-radius:12px;padding:0 12px;
+    background:rgba(4,10,22,.5);
+    border:1px solid var(--stroke);
+    color:var(--ink);
+    font-family:inherit;font-size:15.5px;font-weight:800;
+    direction:rtl;text-align:right;letter-spacing:0;
+    outline:none;
+    transition:border-color .18s, box-shadow .18s;
+  }
+  input.p-name:focus{border-color:rgba(70,135,250,.7);box-shadow:0 0 0 3px rgba(47,123,240,.18)}
+  input.p-name::placeholder{color:rgba(126,147,177,.6);font-weight:700}
+  .del{
+    width:42px;height:42px;flex:0 0 42px;
+    border-radius:12px;font-size:20px;line-height:1;font-weight:700;
+    color:#ffa093;background:rgba(255,110,95,.10);
+    border:1px solid rgba(255,110,95,.26);
+    display:grid;place-items:center;box-shadow:none;padding:0;
+  }
+  .del:active{transform:scale(.95)}
+
+  .field + .field{margin-top:13px}
+  .field label{display:block;font-size:13px;color:var(--ink-2);margin-bottom:7px;font-weight:600}
+  .field label span{color:var(--dim);font-weight:500}
+  input[type=text]{
+    width:100%;height:56px;
+    border-radius:14px;
+    padding:0 15px;
+    background:rgba(4,10,22,.66);
+    border:1px solid var(--stroke);
+    color:var(--ink);
+    font-family:inherit;
+    font-size:19px;font-weight:700;letter-spacing:.4px;
+    font-variant-numeric:tabular-nums;
+    text-align:right;direction:ltr;
+    -webkit-appearance:none;appearance:none;outline:none;
+    transition:border-color .18s, box-shadow .18s, background .18s;
+  }
+  input[type=text]::placeholder{color:rgba(126,147,177,.5);font-weight:500;letter-spacing:0}
+  input[type=text]:focus{
+    border-color:rgba(70,135,250,.75);
+    background:rgba(6,14,30,.8);
+    box-shadow:0 0 0 3px rgba(47,123,240,.20);
+  }
+
+  .tog{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    margin-top:14px;padding:12px 14px;border-radius:14px;
+    background:rgba(8,18,36,.5);
+    border:1px solid rgba(120,170,255,.12);
+    cursor:pointer;-webkit-tap-highlight-color:transparent;
+  }
+  .tog span{font-size:13.5px;color:var(--ink-2);font-weight:600;line-height:1.4}
+  .tog small{display:block;font-size:11.5px;color:var(--dim);font-weight:500}
+  .sw{
+    position:relative;width:50px;height:29px;flex:0 0 50px;border-radius:99px;
+    background:rgba(120,170,255,.14);
+    border:1px solid rgba(120,170,255,.22);
+    transition:background .2s, border-color .2s;
+  }
+  .sw::after{
+    content:"";position:absolute;top:3px;right:3px;
+    width:21px;height:21px;border-radius:50%;
+    background:linear-gradient(180deg,#b9cdea,#7c93b4);
+    transition:transform .22s cubic-bezier(.4,1.4,.5,1), background .2s;
+  }
+  .tog input{position:absolute;opacity:0;width:1px;height:1px}
+  .tog input:checked + .sw{background:linear-gradient(180deg,rgba(58,124,240,.85),rgba(24,70,165,.9));border-color:rgba(110,170,255,.6)}
+  .tog input:checked + .sw::after{transform:translateX(-21px);background:linear-gradient(180deg,#e7f0ff,#b9cdea)}
+
+  .btns{display:grid;grid-template-columns:1.35fr 1fr;gap:10px}
+  button{
+    font-family:inherit;font-size:15px;font-weight:800;
+    height:54px;border-radius:16px;cursor:pointer;
+    border:1px solid var(--stroke-2);
+    background:linear-gradient(180deg,rgba(50,96,180,.42),rgba(14,28,56,.62));
+    color:var(--ink);
+    -webkit-tap-highlight-color:transparent;
+    transition:transform .12s, filter .18s, box-shadow .18s;
+    box-shadow:inset 0 1px 0 rgba(160,200,255,.16), 0 12px 26px -20px rgba(0,0,0,.9);
+  }
+  button:active{transform:scale(.98)}
+  button:focus-visible{outline:2px solid var(--blue-2);outline-offset:2px}
+  button.primary{
+    background:linear-gradient(180deg,#3f8bff,#1f5fd6);
+    border-color:rgba(140,190,255,.5);
+    color:#eaf2ff;
+    box-shadow:0 14px 30px -16px rgba(47,123,240,.85), inset 0 1px 0 rgba(200,225,255,.35);
+  }
+  button.ghost{background:rgba(120,170,255,.06);border-color:rgba(120,170,255,.18);color:var(--ink-2)}
+  button.add{
+    width:100%;height:54px;
+    border-radius:16px;
+    border:1px dashed rgba(120,170,255,.4);
+    background:rgba(47,123,240,.10);
+    color:#9dc6ff;
+    font-size:15px;
+    box-shadow:none;
+  }
+  .bdi{unicode-bidi:isolate}
+
+  .block + .block{margin-top:18px;padding-top:16px;border-top:1px solid rgba(120,170,255,.11)}
+  .lbl{font-size:12px;font-weight:700;letter-spacing:.6px;color:var(--dim);margin-bottom:8px}
+  .big{
+    font-size:31px;font-weight:800;line-height:1.15;
+    color:#eaf2ff;font-variant-numeric:tabular-nums;letter-spacing:.5px;
+  }
+  .big .unit{font-size:15px;font-weight:700;color:var(--blue-2);margin-inline-start:4px}
+  .big.neg{color:var(--neg)}
+  .sub{font-size:12.5px;color:var(--dim);margin-top:5px;line-height:1.55}
+  .hint{font-size:12.5px;color:var(--dim);margin:10px 0 0;line-height:1.55}
+  .negv{color:var(--neg)}
+
+  .who{margin-top:14px}
+  .who:first-of-type{margin-top:0}
+  .who-t{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .who-t span{font-size:13.5px;color:var(--ink-2);font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .who-t b{font-size:18px;font-weight:800;color:var(--blue-2);font-variant-numeric:tabular-nums;flex:0 0 auto}
+  .bar{height:8px;border-radius:99px;background:rgba(120,170,255,.12);margin:7px 0 5px;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#1f5fd6,#66a9ff);transition:width .35s cubic-bezier(.4,.9,.4,1)}
+  .who-s{font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums;line-height:1.5}
+
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:4px}
+  .split div{padding:10px 12px;border-radius:14px;background:rgba(9,20,40,.55);border:1px solid rgba(120,170,255,.11)}
+  .split span{display:block;font-size:11px;color:var(--dim);margin-bottom:3px}
+  .split b{display:block;font-size:15.5px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink)}
+
+  .dil-row{
+    margin-top:9px;padding:11px 12px;border-radius:14px;
+    background:rgba(9,20,40,.5);border:1px solid rgba(120,170,255,.1);
+  }
+  .dil-n{font-size:13px;color:var(--ink-2);font-weight:700;margin-bottom:7px}
+  .dil-cs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .dil-c span{display:block;font-size:10.5px;color:var(--dim);letter-spacing:.3px}
+  .dil-c b{display:block;font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink);line-height:1.3}
+  .dil-c b.up{color:var(--blue-2)}
+  .dil-c i{display:block;font-style:normal;font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
+
+  .vgp{margin-top:16px;padding-top:14px;border-top:1px dashed rgba(120,170,255,.16)}
+  .vgp:first-of-type{margin-top:0;padding-top:0;border-top:0}
+  .vgp-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:2px}
+  .vgp-h span{font-size:13.5px;font-weight:800;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .vgp-h b{font-size:13.5px;font-weight:800;color:var(--blue-2);font-variant-numeric:tabular-nums;flex:0 0 auto}
+  .vgp-s{font-size:11.5px;color:var(--dim);line-height:1.5;margin-bottom:8px}
+
+  .vg{margin-top:4px}
+  .vg-h,.vg-r{display:grid;grid-template-columns:1.25fr .8fr 1fr;gap:8px;align-items:center}
+  .vg-h{padding:0 4px 7px;border-bottom:1px solid rgba(120,170,255,.11)}
+  .vg-h span{font-size:10.5px;font-weight:700;color:var(--dim);letter-spacing:.3px}
+  .vg-h span:nth-child(2),.vg-h span:nth-child(3){text-align:left}
+  .vg-r{padding:9px 4px;border-bottom:1px solid rgba(120,170,255,.07);font-variant-numeric:tabular-nums}
+  .vg-r:last-child{border-bottom:0}
+  .vg-r span:first-child{font-size:13px;color:var(--ink-2)}
+  .vg-r b{font-size:14.5px;font-weight:800;color:var(--ink);text-align:left}
+  .vg-r i{font-style:normal;font-size:12.5px;color:var(--dim);text-align:left}
+  .vg-r.zero b,.vg-r.zero i{color:#7a6a6a}
+
+  .warn{
+    border-radius:var(--r);
+    padding:14px 15px;
+    background:linear-gradient(155deg,rgba(90,30,30,.42),rgba(28,10,14,.6));
+    border:1px solid rgba(255,120,105,.32);
+    box-shadow:inset 0 1px 0 rgba(255,170,160,.14);
+  }
+  .warn h3{margin:0 0 6px;font-size:14px;font-weight:800;color:#ffb3a8;display:flex;align-items:center;gap:7px}
+  .warn h3::before{
+    content:"!";display:grid;place-items:center;
+    width:19px;height:19px;border-radius:50%;
+    background:rgba(255,120,105,.22);border:1px solid rgba(255,120,105,.5);
+    font-size:12px;font-weight:900;color:#ffcabf;
+  }
+  .warn ul{margin:0;padding-inline-start:18px}
+  .warn li{font-size:13px;color:#f0cfc9;line-height:1.6;margin-top:3px}
+
+  .empty{padding:22px 4px;text-align:center;color:var(--dim);font-size:13.5px;line-height:1.7}
+  .foot{font-size:11.5px;color:#6a7e9a;text-align:center;line-height:1.7;padding:2px 8px}
+
+  .dock{
+    position:fixed;inset-inline:0;bottom:0;z-index:20;
+    padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    background:linear-gradient(180deg,rgba(4,7,14,.35),rgba(4,7,14,.92) 55%);
+    -webkit-backdrop-filter:blur(14px) saturate(140%);
+    backdrop-filter:blur(14px) saturate(140%);
+    border-top:1px solid rgba(120,170,255,.12);
+  }
+  .dock-in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px;font-variant-numeric:tabular-nums}
+  .dock-c{flex:1;min-width:0}
+  .dock-c span{display:block;font-size:10.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dock-c b{display:block;font-size:16px;font-weight:800;color:var(--blue-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dock-c.tot b{color:#eaf2ff;font-size:15px}
+  .dock-div{width:1px;height:26px;background:rgba(120,170,255,.16);flex:0 0 1px}
+</style>
+</head>
+<body>
+
+<main>
+  <header class="head">
+    <div class="mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#8fc0ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4" y="2.5" width="16" height="19" rx="3.2"/>
+        <path d="M8 7.5h8M8 12h3M13 12h3M8 16.5h3M13 16.5h3"/>
+      </svg>
+    </div>
+    <div>
+      <h1>حاسبة الشراكة</h1>
+      <p>نسبة كل شريك، قيمة جهده، والفستنج، والدايلوشن.</p>
+    </div>
+  </header>
+
+  <div class="col col-a">
+    <div id="partners" class="col"></div>
+
+    <button type="button" class="add" id="btnAdd">+ أضف شريك</button>
+
+    <section class="card">
+      <div class="p-head">
+        <h2>المستثمر <span class="tag soft">اختياري</span></h2>
+        <button type="button" class="del" id="btnDropInv" aria-label="شيل المستثمر" hidden>&#215;</button>
+      </div>
+      <p class="cap">لو فيه حد داخل بفلوس مقابل نسبة. لو مفيش، سيبه فاضي أو دوس &#215;.</p>
+      <div class="field">
+        <label for="invAmt">المبلغ اللي بيدفعه <span>(جنيه)</span></label>
+        <input id="invAmt" type="text" inputmode="decimal" autocomplete="off" placeholder="0" />
+      </div>
+      <div class="field">
+        <label for="invPct">النسبة اللي هياخدها <span>(%)</span></label>
+        <input id="invPct" type="text" inputmode="decimal" autocomplete="off" placeholder="0" />
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>الفستنج</h2>
+      <p class="cap">المدة اللي الحصة بتستحق فيها. الافتراضي 4 سنين.</p>
+      <div class="field">
+        <label for="years">المدة <span>(سنين)</span></label>
+        <input id="years" type="text" inputmode="numeric" autocomplete="off" value="4" />
+      </div>
+      <label class="tog" for="cliff">
+        <span>حاجز السنة الأولى<small>لو مشي قبل 12 شهر، مفيش حصة</small></span>
+        <input id="cliff" type="checkbox" checked />
+        <i class="sw" aria-hidden="true"></i>
+      </label>
+    </section>
+
+    <div class="btns">
+      <button type="button" class="primary" id="btnExample">مثال SHARK</button>
+      <button type="button" class="ghost" id="btnClear">امسح</button>
+    </div>
+  </div>
+
+  <div class="col col-b">
+    <div id="warnZone"></div>
+
+    <section class="card">
+      <h2>النتيجة</h2>
+      <p class="cap">بتتحدث لوحدها مع أي رقم بتغيره.</p>
+      <div id="empty" class="empty">لسه مفيش أرقام.<br />املأ الخانات، أو دوس «مثال SHARK».</div>
+      <div id="out" hidden></div>
+    </section>
+
+    <p class="foot">الحساب كله في الصفحة على جهازك. مفيش أي بيانات بتتبعت لأي مكان، ولا كوكيز، ولا تتبع. تقدر تحفظ الصفحة وتفتحها من غير نت.</p>
+  </div>
+</main>
+
+<div class="dock" aria-hidden="true">
+  <div class="dock-in">
+    <div class="dock-c tot"><span>المجموع</span><b id="dockTotal">&#8230;</b></div>
+    <div class="dock-div"></div>
+    <div class="dock-c"><span id="dockTopName">أكبر شريك</span><b id="dockTop">&#8230;</b></div>
+    <div class="dock-div"></div>
+    <div class="dock-c"><span>المستثمر</span><b id="dockInv">&#8230;</b></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var $ = function (id) { return document.getElementById(id); };
+  var AR_D = "٠١٢٣٤٥٦٧٨٩";
+  var FA_D = "۰۱۲۳۴۵۶۷۸۹";
+  var partners = [];
+  var seq = 0;
+
+  /* ---------- numbers ---------- */
+  function toLatin(s) {
+    return String(s)
+      .replace(/[٠-٩]/g, function (d) { return String(AR_D.indexOf(d)); })
+      .replace(/[۰-۹]/g, function (d) { return String(FA_D.indexOf(d)); });
+  }
+
+  function parseNum(v) {
+    var s = toLatin(v == null ? "" : v)
+      .replace(/[,\u066C\u060C\u066B\u00A0\s]/g, "")
+      .replace(/[٪%]/g, "");
+    if (s === "" || s === "-" || s === "." || s === "-.") return 0;
+    var n = parseFloat(s);
+    return isFinite(n) ? n : 0;
+  }
+
+  function money(v) {
+    if (!isFinite(v)) return "0";
+    var r = Math.round(v);
+    var out = (r === 0 ? 0 : r).toLocaleString("en-US");
+    return r < 0 ? "\u200E" + out : out;
+  }
+
+  function pct(v) {
+    if (!isFinite(v)) return "0.0";
+    return (Math.round(v * 10) / 10).toFixed(1);
+  }
+
+  function pctT(v) { return '<bdi class="bdi" dir="ltr">' + pct(v) + "%</bdi>"; }
+
+  function clamp(v, a, b) { return v < a ? a : (v > b ? b : v); }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+
+  function yearWord(y) {
+    if (y === 1) return "سنة";
+    if (y === 2) return "سنتين";
+    return y + " سنين";
+  }
+
+  function vestedFrac(monthsElapsed, years, cliff) {
+    if (cliff && monthsElapsed < 12) return 0;
+    return clamp(monthsElapsed / (years * 12), 0, 1);
+  }
+
+  /* ---------- state ---------- */
+  function makePartner(name) {
+    seq += 1;
+    return { id: "p" + seq, name: name || "", cash: "", mkt: "", pay: "", months: "" };
+  }
+
+  function label(p, i) {
+    var n = (p.name || "").trim();
+    return n === "" ? "شريك " + (i + 1) : n;
+  }
+
+  /* ---------- partner inputs ---------- */
+  function cardHTML(p, i) {
+    var id = p.id;
+    var html = '<section class="card" data-id="' + id + '">';
+    html += '<div class="p-head">';
+    html += '<input class="p-name" type="text" data-field="name" aria-label="اسم الشريك" placeholder="اسم الشريك ' + (i + 1) + '" value="' + esc(p.name) + '" />';
+    if (partners.length > 1) {
+      html += '<button type="button" class="del" data-del="' + id + '" aria-label="احذف ' + esc(label(p, i)) + '">&#215;</button>';
+    }
+    html += "</div>";
+
+    html += '<div class="field"><label for="cash-' + id + '">كاش <span>(جنيه)</span></label>' +
+      '<input id="cash-' + id + '" type="text" inputmode="decimal" autocomplete="off" data-field="cash" placeholder="0" value="' + esc(p.cash) + '" /></div>';
+
+    html += '<div class="field"><label for="mkt-' + id + '">مرتبه في السوق <span>(جنيه في الشهر)</span></label>' +
+      '<input id="mkt-' + id + '" type="text" inputmode="decimal" autocomplete="off" data-field="mkt" placeholder="0" value="' + esc(p.mkt) + '" /></div>';
+
+    html += '<div class="field"><label for="pay-' + id + '">اللي هيقبضه فعلًا <span>(جنيه في الشهر)</span></label>' +
+      '<input id="pay-' + id + '" type="text" inputmode="decimal" autocomplete="off" data-field="pay" placeholder="0" value="' + esc(p.pay) + '" /></div>';
+
+    html += '<div class="field"><label for="mo-' + id + '">عدد الشهور</label>' +
+      '<input id="mo-' + id + '" type="text" inputmode="numeric" autocomplete="off" data-field="months" placeholder="0" value="' + esc(p.months) + '" /></div>';
+
+    html += "</section>";
+    return html;
+  }
+
+  function drawPartners() {
+    var box = $("partners");
+    var html = "";
+    for (var i = 0; i < partners.length; i++) html += cardHTML(partners[i], i);
+    box.innerHTML = html;
+  }
+
+  /* ---------- calculation ---------- */
+  function compute() {
+    var rows = [];
+    for (var i = 0; i < partners.length; i++) {
+      var p = partners[i];
+      var cash = parseNum(p.cash);
+      var mkt = parseNum(p.mkt);
+      var pay = parseNum(p.pay);
+      var months = parseNum(p.months);
+      var effort = (mkt - pay) * months;
+      rows.push({
+        p: p, i: i, name: label(p, i),
+        cash: cash, mkt: mkt, pay: pay, months: months,
+        effort: effort, total: cash + effort
+      });
+    }
+    return rows;
+  }
+
+  /* ---------- render ---------- */
+  function render() {
+    var rows = compute();
+    var sumCash = 0, sumEffort = 0, sumTotal = 0, sumSplit = 0;
+    var i;
+
+    for (i = 0; i < rows.length; i++) {
+      sumCash += rows[i].cash;
+      sumEffort += rows[i].effort;
+      sumTotal += rows[i].total;
+      /* a negative contribution can not take a share away from the others */
+      rows[i].base = Math.max(0, rows[i].total);
+      sumSplit += rows[i].base;
+    }
+
+    var invAmt = parseNum($("invAmt").value);
+    var invPct = parseNum($("invPct").value);
+    var yearsIn = Math.round(parseNum($("years").value));
+    var cliff = $("cliff").checked;
+
+    var warns = [];
+
+    /* ---- input checks ---- */
+    var years = yearsIn;
+    if (!(years >= 1)) years = 4;
+    if (yearsIn > 20) { years = 20; warns.push("مدة الفستنج أطول من 20 سنة، حسبناها على 20."); }
+
+    for (i = 0; i < rows.length; i++) {
+      var r = rows[i];
+      if (r.cash < 0) warns.push(r.name + ": الكاش بالسالب. المساهمة مش بتتحسب بالسالب.");
+      if (r.mkt < 0) warns.push(r.name + ": مرتب السوق بالسالب.");
+      if (r.pay < 0) warns.push(r.name + ": المرتب اللي هيقبضه بالسالب.");
+      if (r.months < 0) warns.push(r.name + ": عدد الشهور بالسالب.");
+      if (r.months > 0 && r.mkt > 0 && r.pay > r.mkt) {
+        warns.push(r.name + ": اللي هيقبضه أكبر من مرتب السوق، فقيمة جهده بالسالب (" + money(r.effort) + " ج). يا المرتب عالي عن السوق، يا الرقمين متعكسين.");
+      }
+    }
+
+    if (invAmt < 0) warns.push("مبلغ المستثمر بالسالب.");
+    if (invPct < 0) warns.push("نسبة المستثمر بالسالب.");
+    if (invPct >= 100) warns.push("نسبة المستثمر " + pct(invPct) + " بالمئة يعني الشركاء التانيين حصتهم صفر.");
+    if (invAmt > 0 && invPct <= 0) warns.push("المستثمر بيدفع فلوس بس النسبة صفر. حدد النسبة.");
+    if (invPct > 0 && invAmt <= 0) warns.push("المستثمر طالب نسبة من غير مبلغ. حدد المبلغ.");
+    if (sumTotal < 0) warns.push("إجمالي المساهمات بالسالب، فمفيش حاجة تتقسم.");
+
+    var wz = $("warnZone");
+    if (warns.length) {
+      wz.innerHTML = '<div class="warn"><h3>راجع الأرقام دي</h3><ul>' +
+        warns.map(function (w) { return "<li>" + esc(w) + "</li>"; }).join("") + "</ul></div>";
+    } else {
+      wz.innerHTML = "";
+    }
+
+    var dropBtn = $("btnDropInv");
+    if (dropBtn) dropBtn.hidden = !(invAmt !== 0 || invPct !== 0 || $("invAmt").value.trim() !== "" || $("invPct").value.trim() !== "");
+
+    var dockTotal = $("dockTotal"), dockTop = $("dockTop"), dockTopName = $("dockTopName"), dockInv = $("dockInv");
+
+    /* ---- nothing to split ---- */
+    if (!(sumSplit > 0)) {
+      $("out").hidden = true;
+      $("empty").hidden = false;
+      $("empty").innerHTML = (sumCash !== 0 || sumEffort !== 0)
+        ? "المجموع صفر، فمفيش نسب تتحسب.<br />راجع الأرقام اللي فوق."
+        : "لسه مفيش أرقام.<br />املأ الخانات، أو دوس «مثال SHARK».";
+      dockTotal.textContent = "\u2026";
+      dockTopName.textContent = "أكبر شريك";
+      dockTop.textContent = "\u2026";
+      dockInv.textContent = "\u2026";
+      return;
+    }
+
+    var invOk = invAmt > 0 && invPct > 0 && invPct < 100;
+    var post = invOk ? invAmt / (invPct / 100) : 0;
+    var pre = invOk ? post - invAmt : 0;
+    var keep = invOk ? (1 - invPct / 100) : 1;
+    var compVal = invOk ? post : sumSplit;
+
+    /* ---- dock ---- */
+    var topIdx = 0;
+    for (i = 1; i < rows.length; i++) if (rows[i].total > rows[topIdx].total) topIdx = i;
+
+    dockTotal.textContent = money(sumSplit) + " ج";
+    dockTopName.textContent = rows[topIdx].name;
+    dockTop.textContent = pct(rows[topIdx].base / sumSplit * 100) + "%";
+    dockInv.textContent = invOk ? pct(invPct) + "%" : "\u2026";
+
+    /* ---- build ---- */
+    var html = "";
+
+    html += '<div class="block">';
+    html += '<div class="lbl">المجموع</div>';
+    html += '<div class="big">' + money(sumSplit) + '<span class="unit">ج</span></div>';
+    html += '<div class="sub">كاش ' + money(sumCash) + " ج + جهد " + money(sumEffort) + " ج، على " + rows.length + (rows.length === 1 ? " شريك." : " شركاء.") + "</div>";
+    if (sumSplit !== sumTotal) {
+      html += '<p class="hint">في مساهمة بالسالب، فحسبناها صفر في التقسيم بدل ما تاكل من حصة حد تاني.</p>';
+    }
+    html += "</div>";
+
+    /* ---- shares ---- */
+    html += '<div class="block">';
+    html += '<div class="lbl">النسب</div>';
+    for (i = 0; i < rows.length; i++) {
+      var r2 = rows[i];
+      var share = r2.base / sumSplit * 100;
+      html += '<div class="who">';
+      html += '<div class="who-t"><span>' + esc(r2.name) + "</span><b>" + pctT(share) + "</b></div>";
+      html += '<div class="bar"><i style="width:' + clamp(share, 0, 100).toFixed(2) + '%"></i></div>';
+      html += '<div class="who-s">كاش ' + money(r2.cash) + " ج + جهد " + money(r2.effort) + " ج = " + money(r2.total) + " ج";
+      if (r2.total < 0) html += " (محسوبة صفر في التقسيم)";
+      html += "</div>";
+      html += "</div>";
+    }
+    if (sumEffort < 0 || sumCash < 0) {
+      html += '<p class="hint">الأرقام اللي فوق فيها سالب. ظبطها قبل أي توقيع، النسب دي مش نهائية.</p>';
+    }
+    html += "</div>";
+
+    /* ---- vesting ---- */
+    html += '<div class="block">';
+    html += '<div class="lbl">الفستنج</div>';
+
+    var vestCount = 0;
+    for (i = 0; i < rows.length; i++) {
+      var rv = rows[i];
+      if (rv.effort <= 0) continue;
+      vestCount += 1;
+
+      var vp = rv.base / sumSplit * 100 * keep;
+
+      html += '<div class="vgp">';
+      html += '<div class="vgp-h"><span>' + esc(rv.name) + "</span><b>" + pctT(vp) + "</b></div>";
+      html += '<div class="vgp-s">' + pctT(100 / years) + " من حصته كل سنة، ومحسوبة على قيمة شركة " + money(compVal) + " ج.</div>";
+      html += '<div class="vg">';
+      html += '<div class="vg-h"><span>المدة</span><span>النسبة</span><span>بالفلوس</span></div>';
+
+      var pts = [6];
+      for (var y = 1; y <= years; y++) pts.push(y * 12);
+
+      for (var k = 0; k < pts.length; k++) {
+        var m = pts[k];
+        var f = vestedFrac(m, years, cliff);
+        var label2 = (m === 6) ? "بعد 6 شهور" : "بعد " + yearWord(m / 12);
+        html += '<div class="vg-r' + (f === 0 ? " zero" : "") + '">' +
+          "<span>" + label2 + "</span>" +
+          "<b>" + pctT(vp * f) + "</b>" +
+          "<i>" + money(compVal * (vp / 100) * f) + " ج</i>" +
+          "</div>";
+      }
+      html += "</div></div>";
+    }
+
+    if (vestCount === 0) {
+      html += '<p class="hint">مفيش شريك عنده جهد، فمفيش فستنج يتحسب. الفستنج بيتطبق على الشغل مش على الكاش.</p>';
+    } else if (cliff) {
+      html += '<p class="hint">الحاجز شغال: أول استحقاق بعد 12 شهر.</p>';
+    } else {
+      html += '<p class="hint">مفيش حاجز: الاستحقاق بيمشي بالنسبة من أول شهر.</p>';
+    }
+    html += "</div>";
+
+    /* ---- dilution ---- */
+    html += '<div class="block">';
+    html += '<div class="lbl">الدايلوشن</div>';
+
+    if (!invOk) {
+      var noInv;
+      if (invAmt > 0 && invPct >= 100) {
+        noInv = "نسبة المستثمر " + pct(invPct) + " بالمئة مش ممكنة، فمفيش دايلوشن يتحسب. صحح النسبة فوق.";
+      } else if (invAmt > 0 || invPct > 0) {
+        noInv = "بيانات المستثمر ناقصة (مبلغ ونسبة مع بعض)، فمفيش دايلوشن يتحسب. النسب الحالية زي ما هي.";
+      } else {
+        noInv = "مفيش مستثمر، فمفيش دايلوشن. النسب زي ما هي، وقيمة الشركة بحساب المساهمات " + money(sumSplit) + " ج.";
+      }
+      html += '<p class="hint">' + noInv + "</p>";
+      for (i = 0; i < rows.length; i++) {
+        var rd = rows[i];
+        var sd = rd.base / sumSplit * 100;
+        html += '<div class="dil-row"><div class="dil-n">' + esc(rd.name) + "</div>" +
+          '<div class="dil-cs">' +
+          '<div class="dil-c"><span>النسبة</span><b>' + pctT(sd) + "</b><i>" + money(rd.total) + " ج</i></div>" +
+          '<div class="dil-c"><span>قيمتها</span><b>' + money(sumSplit * sd / 100) + " ج</b><i>من " + money(sumSplit) + " ج</i></div>" +
+          "</div></div>";
+      }
+    } else {
+      html += '<div class="split">' +
+        '<div><span>الشركة قبل المستثمر</span><b>' + money(pre) + " ج</b></div>" +
+        '<div><span>الشركة بعد المستثمر</span><b>' + money(post) + " ج</b></div>" +
+        "</div>";
+      html += '<p class="hint">المستثمر دفع ' + money(invAmt) + " ج مقابل " + pctT(invPct) + ". المساهمات اللي اتحطت في الشركة " + money(sumSplit) + " ج.</p>";
+
+      for (i = 0; i < rows.length; i++) {
+        var rb = rows[i];
+        var pb = rb.base / sumSplit * 100;
+        var pa = pb * keep;
+        html += '<div class="dil-row"><div class="dil-n">' + esc(rb.name) + "</div>" +
+          '<div class="dil-cs">' +
+          '<div class="dil-c"><span>قبل</span><b>' + pctT(pb) + "</b><i>" + money(pre * pb / 100) + " ج</i></div>" +
+          '<div class="dil-c"><span>بعد</span><b class="up">' + pctT(pa) + "</b><i>" + money(post * pa / 100) + " ج</i></div>" +
+          "</div></div>";
+      }
+
+      html += '<div class="dil-row"><div class="dil-n">المستثمر</div>' +
+        '<div class="dil-cs">' +
+        '<div class="dil-c"><span>قبل</span><b><bdi class="bdi" dir="ltr">0.0%</bdi></b><i>0 ج</i></div>' +
+        '<div class="dil-c"><span>بعد</span><b class="up">' + pctT(invPct) + "</b><i>" + money(invAmt) + " ج</i></div>" +
+        "</div></div>";
+
+      html += '<p class="hint">قيمة الحصة بالفلوس بتفضل زي ما هي في الجولة السعرية، اللي بينزل هي النسبة بس.</p>';
+      if (pre < sumSplit) {
+        html += '<p class="hint">تقييم المستثمر (' + money(pre) + " ج) أقل من المساهمات اللي اتحطت (" + money(sumSplit) + " ج). خد بالك من النقطة دي قبل ما توقّع.</p>";
+      }
+    }
+    html += "</div>";
+
+    $("out").innerHTML = html;
+    $("out").hidden = false;
+    $("empty").hidden = true;
+  }
+
+  /* ---------- actions ---------- */
+  function fillExample() {
+    partners = [];
+    seq = 0;
+    var a = makePartner("شريك الكاش");
+    a.cash = "500000";
+    var b = makePartner("شريك الشغل");
+    b.mkt = "25000";
+    b.pay = "8000";
+    b.months = "24";
+    partners = [a, b];
+    $("invAmt").value = "300000";
+    $("invPct").value = "10";
+    $("years").value = "4";
+    $("cliff").checked = true;
+    drawPartners();
+    render();
+  }
+
+  function clearAll() {
+    partners = [];
+    seq = 0;
+    partners = [makePartner(""), makePartner("")];
+    $("invAmt").value = "";
+    $("invPct").value = "";
+    $("years").value = "4";
+    $("cliff").checked = true;
+    drawPartners();
+    render();
+  }
+
+  function addPartner() {
+    partners.push(makePartner(""));
+    drawPartners();
+    render();
+    var cards = $("partners").querySelectorAll(".card");
+    var last = cards[cards.length - 1];
+    if (last) {
+      var inp = last.querySelector("input.p-name");
+      if (inp) inp.focus();
+    }
+  }
+
+  $("btnDropInv").addEventListener("click", function () {
+    $("invAmt").value = "";
+    $("invPct").value = "";
+    render();
+  });
+
+  $("btnAdd").addEventListener("click", addPartner);
+  $("btnExample").addEventListener("click", fillExample);
+  $("btnClear").addEventListener("click", clearAll);
+
+  $("partners").addEventListener("input", function (e) {
+    var t = e.target;
+    var field = t.getAttribute("data-field");
+    if (!field) return;
+    var card = t.closest(".card");
+    if (!card) return;
+    var id = card.getAttribute("data-id");
+    for (var i = 0; i < partners.length; i++) {
+      if (partners[i].id === id) {
+        partners[i][field] = t.value;
+        break;
+      }
+    }
+    render();
+  });
+
+  $("partners").addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-del]");
+    if (!btn) return;
+    if (partners.length <= 1) return;
+    var id = btn.getAttribute("data-del");
+    partners = partners.filter(function (p) { return p.id !== id; });
+    drawPartners();
+    render();
+  });
+
+  ["invAmt", "invPct", "years"].forEach(function (id) {
+    $(id).addEventListener("input", render);
+    $(id).addEventListener("change", render);
+  });
+  $("cliff").addEventListener("change", render);
+
+  clearAll();
+})();
+</script>
+</body>
+</html>
