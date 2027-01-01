@@ -367,14 +367,8 @@ body.ready .hv{opacity:1;transform:none;filter:none}
  .chips .chip{font-size:10px;padding:6px 10px}
 }
 
-@media (prefers-reduced-motion:reduce){
- *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;
-  transition-duration:.001ms!important;scroll-behavior:auto!important}
- .rv{opacity:1;transform:none;filter:none}
- .h1 .ln>span{transform:none}
- .cursor{display:none!important}
- /* v12i - loader kept under reduced motion */
-}
+/* Motion runs on every device, including with the OS reduce-motion setting on (the owner's call).
+   Nothing here disables a transition or an animation. */
 
 /* ================= v5 : scroll-as-experience ================= */
 .work,.services,.tst,.about,.contact{position:relative;z-index:2;max-width:var(--max);margin:0 auto;
@@ -2492,6 +2486,16 @@ html[data-theme="light"] .cs-hero .cs-tag{background:rgba(255,255,255,.86);borde
   .card:active,.mtile:active,.scard:active{transform:scale(.995)}
   a:active{opacity:.85}
 }
+
+/* ================= design pass: type, numerals, focus, contrast ================= */
+h1,h2,h3,.disp,.h1{text-wrap:balance}
+p,li{text-wrap:pretty}
+.hero .disp,.h1{letter-spacing:-.03em}
+[dir="rtl"] .hero .disp,[dir="rtl"] .h1{letter-spacing:0}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid #6fb0da;outline-offset:3px;border-radius:4px}
+.mut,.sub,.hint{color:#a6b4c2}
+.mono,.year,.num,time{font-variant-numeric:tabular-nums}
+img{max-width:100%}
 </style>
 </head>
 <body class="ready">
@@ -2790,7 +2794,7 @@ html[data-theme="light"] .cs-hero .cs-tag{background:rgba(255,255,255,.86);borde
 
 </script><script>(function(){
 'use strict';
-var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+var reduce = false; /* the site keeps its motion whatever the OS setting says */
 var fine = matchMedia('(hover:hover) and (pointer:fine)').matches || /[?&]fine=1/.test(location.search);
 
 function runIntro(){
