@@ -2205,7 +2205,7 @@ html[data-theme="light"] .cs-tghost{color:#0b0b0c}
 /* ---- v10i: EN service rows read left-to-right, wider point column, theme-aware separators ---- */
 [dir=ltr] .srow h3,[dir=ltr] .srow .pts{text-align:left!important}
 [dir=ltr] .srow .pts{max-width:none!important}
-[dir=ltr] .srow{grid-template-columns:5.5rem minmax(0,1.02fr) minmax(0,1.3fr)!important}
+@media(min-width:861px){[dir=ltr] .srow{grid-template-columns:5.5rem minmax(0,1.02fr) minmax(0,1.3fr)!important}}
 .srow .pts li:not(:last-child)::after{color:var(--ink-4)!important}
 
 /* ---- v10j: the inactive half of the language switch must read as text and as a button ---- */
@@ -2496,6 +2496,35 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid 
 .mut,.sub,.hint{color:#a6b4c2}
 .mono,.year,.num,time{font-variant-numeric:tabular-nums}
 img{max-width:100%}
+
+/* ================= mobile layout pass: one column, equal gutters, nothing glued to the edge ================= */
+@media(max-width:860px){
+  /* the service rows were still a 3-column desktop grid on a phone: title in a 180px column, one word a line */
+  .srow{grid-template-columns:28px minmax(0,1fr)!important;gap:12px 10px!important;min-height:0!important;
+    padding:20px 18px!important;align-items:start!important}
+  .srow .sbody{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+  .srow h3{font-size:clamp(1.35rem,6.2vw,1.9rem)!important;line-height:1.22!important;opacity:1!important;transform:none!important}
+  .srow .pts{grid-column:auto!important;max-width:none!important;opacity:1!important;transform:none!important;
+    font-size:15px!important;line-height:1.7!important}
+  .srow .idx{align-self:start!important;padding-top:6px!important}
+  .srow .sgo{display:none!important}
+  /* the journey rows sat on the viewport edge: no horizontal padding at all */
+  .jitem{padding-inline:18px!important}
+  .jbody{padding-inline:0!important;border:0!important}
+  .jbody p{max-width:none!important;font-size:15px!important;line-height:1.8!important}
+  .jyear{text-align:start!important}
+  /* the projects section ran edge to edge: its heading and every card sat on the glass */
+  .projects{padding-inline:18px!important}
+  /* one gutter for every section on a phone */
+  .section,.journey,.more,.services,.work,.about,.contact{padding-inline:18px!important}
+  .sec-head,.proj-head{max-width:none!important}
+  .lead,.proj-sub{max-width:none!important}
+}
+
+/* ================= the signature writes itself once the loader leaves ================= */
+html.js .hero .portrait .sig{clip-path:inset(0 100% 0 0)}
+html.js .hero .portrait .sig.draw{animation:sigwrite 1.55s cubic-bezier(.52,.04,.28,1) .06s forwards}
+@keyframes sigwrite{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 -3% 0 0)}}
 </style>
 </head>
 <body class="ready">
@@ -3971,5 +4000,17 @@ var R7AAL_STATUS = {
   }catch(e){}
 })();
 </script>
+<script>(function(){
+  var sig=document.querySelector('.hero .portrait .sig'); if(!sig) return;
+  var done=false; function draw(){ if(done) return; done=true; sig.classList.add('draw'); }
+  var intro=document.getElementById('intro');
+  if(!intro){ setTimeout(draw,320); return; }
+  var mo=new MutationObserver(function(){
+    if(intro.classList.contains('open')||!intro.parentNode){ mo.disconnect(); setTimeout(draw,260); }
+  });
+  mo.observe(intro,{attributes:true,attributeFilter:['class']});
+  setTimeout(function(){ if(intro && intro.classList.contains('open')) draw(); },2600);
+  setTimeout(draw,5200); /* failsafe: the loader never holds the signature hostage */
+})();</script>
 </body>
 </html>
