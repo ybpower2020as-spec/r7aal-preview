@@ -2521,23 +2521,86 @@ img{max-width:100%}
   .lead,.proj-sub{max-width:none!important}
 }
 
-/* ================= the signature writes itself once the loader leaves ================= */
-html.js .hero .portrait .sig{clip-path:inset(0 100% 0 0)}
-html.js .hero .portrait .sig.draw{animation:sigwrite 1.55s cubic-bezier(.52,.04,.28,1) .06s forwards}
-@keyframes sigwrite{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 -3% 0 0)}}
+/* ================= the signature arrives once the loader leaves =================
+   A soft mask sweeps across while the signature fades up, and the moment the sweep ends
+   every inline style is cleared: the resting signature is the original, pixel for pixel.
+   No clip-path: a hard vertical edge across the script read as a smear. */
+.hero .portrait .sig.draw{animation:sigwrite 1.15s cubic-bezier(.38,.05,.28,1) .05s both}
+@keyframes sigwrite{
+  from{opacity:0;
+    -webkit-mask-image:linear-gradient(100deg,#000 26%,transparent 52%);-webkit-mask-size:320% 100%;-webkit-mask-position:100% 0;
+    mask-image:linear-gradient(100deg,#000 26%,transparent 52%);mask-size:320% 100%;mask-position:100% 0}
+  to{opacity:1;-webkit-mask-position:0 0;mask-position:0 0}
+}
+
+/* ================= the agency loader, carried over whole ================= */
+.intro__half,.intro__mark,.intro__word,.iskip{display:none!important}
+.intro{display:grid;place-items:center;background:
+  radial-gradient(40% 35% at 50% 45%, rgb(30 127 196 / .18) 0%, transparent 70%),
+  radial-gradient(66% 48% at 82% 2%, rgb(34 138 208 / .34) 0%, rgb(34 138 208 / 0) 62%),
+  radial-gradient(58% 44% at 10% 96%, rgb(20 87 127 / .30) 0%, rgb(20 87 127 / 0) 66%),
+  #05070a!important;clip-path:none!important;transition:none}
+.intro.ld-done{transform:translateY(-100%);transition:transform .4s cubic-bezier(.76,0,.24,1);pointer-events:none}
+.ld-lines{position:absolute;inset:-80px;pointer-events:none;background:repeating-linear-gradient(115deg, rgb(255 255 255 / .03) 0 1px, transparent 1px 90px);animation:lddrift 6s linear infinite}
+.ld{position:relative;display:flex;flex-direction:column;align-items:center;width:min(320px,100% - 64px)}
+.ld-mark{position:relative;display:block;width:clamp(132px,16vw,184px);aspect-ratio:1024/1267;animation:ldmarkin .8s cubic-bezier(.22,.8,.24,1) both}
+.ld-mark::before{content:"";position:absolute;inset:-52%;background:radial-gradient(closest-side, rgb(158 208 245 / .58) 0%, rgb(120 185 232 / .30) 46%, transparent 76%);animation:ldpulse 2.2s ease-in-out infinite}
+.ld-base,.ld-fill{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.ld-base{opacity:.55}
+.ld-clip{position:absolute;inset:0;clip-path:inset(calc((1 - var(--p)) * 100%) 0 0 0)}
+.ld-bar{position:relative;display:block;width:100%;height:2px;margin-top:34px;border-radius:2px;background:rgb(255 255 255 / .12)}
+.ld-bar > span{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,#1e7fc4,#6fb0da);transform-origin:left;transform:scaleX(var(--p))}
+.ld-bar::after{content:"";position:absolute;top:50%;left:calc(var(--p) * 100%);width:6px;height:6px;border-radius:50%;background:#eaf6ff;box-shadow:0 0 12px 3px rgb(111 176 218 / .7);transform:translate(-50%,-50%)}
+[dir="rtl"] .ld-bar > span{transform-origin:right}
+[dir="rtl"] .ld-bar::after{left:auto;right:calc(var(--p) * 100%);transform:translate(50%,-50%)}
+.ld-meta{display:flex;flex-direction:column-reverse;align-items:center;gap:10px;width:100%;margin-top:18px;text-align:center;animation:ldrise .8s .15s cubic-bezier(.22,.8,.24,1) both}
+.ld-tag{font-size:.6875rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#6b7a89}
+.ld-pct{font-size:1.875rem;font-weight:800;line-height:1;color:#6fb0da;font-variant-numeric:tabular-nums}
+.ld-pct b{font-weight:inherit}
+@keyframes lddrift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-90px,90px,0)}}
+@keyframes ldpulse{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
+@keyframes ldmarkin{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+@keyframes ldrise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* ================= reading and touch pass (mobile first) ================= */
+@media(max-width:860px){
+  /* body copy was 12-12.5px: too small to read on a phone */
+  p,.proj-sub,.jbody p,.step p,.card p,.mtile span,.pts li,.about p,.contact p,.acol-text p{font-size:15px!important;line-height:1.75!important}
+  .proj-sub{max-width:none!important}
+  /* meta stays meta, but never under 12.5px */
+  .hero-kick,.clink,.hint,.jyear,figcaption,small,.mono,.role{font-size:12.5px!important}
+  .hero-kick{letter-spacing:.12em!important;padding-inline:18px!important}
+  /* the language switch was a 23px target */
+  .langsw button{min-height:44px!important;min-width:44px!important;padding-block:10px!important}
+  .clink{min-height:44px!important;display:inline-flex;align-items:center}
+  .hlinks a{min-height:44px;display:inline-flex;align-items:center}
+}
+@media(min-width:861px){
+  .hero-kick{font-size:12px!important;padding-inline:clamp(20px,4vw,64px)!important}
+  .proj-sub{font-size:13.5px!important;line-height:1.8!important}
+  .jbody p,.step p{font-size:15px!important}
+}
+
+/* service points and the language switch: the specific rules above outrank a plain selector */
+@media(max-width:860px){ .srow .pts li{font-size:15px!important;line-height:1.75!important} }
+.langsw button{min-height:40px!important;min-width:40px!important}
+@media(pointer:coarse){ .langsw button{min-height:44px!important;min-width:44px!important} }
+
+@media(min-width:861px){
+  .hero .lead,.about2 p,.acol-text p,.srow .pts li{font-size:15px!important;line-height:1.8!important}
+}
 </style>
 </head>
 <body class="ready">
 
-<div class="intro" id="intro">
-  <i class="intro__half"></i><i class="intro__half"></i>
-  <div class="intro__mark"><img src="tile-bot.webp" loading="lazy" decoding="async" alt="" width="300" height="372"><span class="ld-sig" aria-hidden="true">R7AAL</span><span class="ld-bar" aria-hidden="true"><i></i></span><span class="ld-num" id="ldnum" aria-hidden="true">00</span></div>
-  <button class="iskip" id="iskip" type="button">تخطي <span>→</span></button>
+<div class="intro" id="intro" style="--p:0">
+  <i class="ld-lines" aria-hidden="true"></i>
+  <div class="ld" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="ldbar">
+    <span class="ld-mark"><img class="ld-base" src="shark-mark-1024.webp" alt=""><span class="ld-clip"><img class="ld-fill" src="shark-mark-1024.webp" alt=""></span></span>
+    <span class="ld-bar"><span></span></span>
+    <span class="ld-meta"><span class="ld-tag">SHARK AGENCY</span><span class="ld-pct" dir="ltr"><b id="ldnum">0</b>%</span></span>
+  </div>
 </div>
-
-
-<!-- v12p: custom cursor layer removed; the system pointer is used -->
-<div class="curprev" id="curprev" aria-hidden="true"><span class="curprev-img" id="curprevImg"></span><span class="curprev-lbl" id="curprevLbl"></span></div>
 <div class="progress" id="prog"></div>
 <div class="bgfx"><div class="lamp" data-px="0.10"></div><div class="lamp2" data-px="-0.06"></div><div class="grid"></div><div class="grain"></div></div>
 
@@ -2568,7 +2631,7 @@ html.js .hero .portrait .sig.draw{animation:sigwrite 1.55s cubic-bezier(.52,.04,
   <div class="hero-bot">
     <div class="hb-text">
       <p class="role rv">Software Engineer <b>×</b> Designer</p>
-      <p class="lead rv" style="--i:1">ببني وأصمم مواقع وأبلكيشن من أول الفكرة لآخر التسليم. الشكل والتنفيذ في إيد واحدة، ومعايا مونتاج ومحتوى وجرافيك.</p>
+      <p class="lead rv" style="--i:1">بصمم وأبني مواقع وأبلكيشن، من أول فكرة لآخر تسليم. التصميم والتنفيذ في إيد واحدة، ومعاهم مونتاج ومحتوى وجرافيك.</p>
     </div>
     <div class="hb-right rv" style="--i:2">
       <a class="hpill mag" href="#work"><span>افتح الأعمال</span><i>↗</i></a>
@@ -2586,7 +2649,7 @@ html.js .hero .portrait .sig.draw{animation:sigwrite 1.55s cubic-bezier(.52,.04,
   <div class="proj-head">
     <p class="lbl rv">شغل مختار</p>
     <h2 data-mask class="big rv" style="--i:1">أعمال</h2>
-    <p class="proj-sub rv" style="--i:2">منتجات رقمية مبنية من أول فكرة لحد التجربة الكاملة.</p>
+    <p class="proj-sub rv" style="--i:2">مواقع وأبلكيشن، من أول فكرة لآخر تفصيلة.</p>
   </div>
   <ul class="deck">
     <li class="card" style="--i:0">
@@ -2633,7 +2696,7 @@ html.js .hero .portrait .sig.draw{animation:sigwrite 1.55s cubic-bezier(.52,.04,
   <div class="about-cols">
     <div class="acol-text rv">
       <p>أنا يوسف (R7AAL)، مهندس سوفتوير من القاهرة. بدأت بموقع منظمتي <b>SHARK AGENCY</b>، وبنيت لها تطبيق حسابات كامل، واشتغلت على بوسترات وهوية ومحتوى. بشتغل على المنتج كله، من الشكل اللي الزائر بيشوفه لحد آخر تفصيلة بتخليه يشتغل.</p>
-      <p>ومع التنفيذ، بعمل تصميم الواجهة والهوية، وبونتاج الريلز، وأكتب المحتوى، لأن البزنس محتاج حد واحد يشيل الصورة كاملة.</p>
+      <p>ومع التنفيذ، بعمل تصميم الواجهة والهوية، وبونتاج الريلز، وبكتب المحتوى. البزنس محتاج حد واحد شايل الصورة كاملة.</p>
       <a class="btn p mag" href="https://wa.me/201033893624" target="_blank" rel="noopener">كلمني على واتساب</a>
     </div>
   </div>
@@ -2840,35 +2903,26 @@ function runIntro(){
   var mark  = intro.querySelector('.intro__mark');
   var brand = document.querySelector('#nav .brand b');
   /* v12i - reduced motion: a short hold, no fly to the nav, then straight out */
-  var HOLD = reduce ? 900 : 1900, FLY = reduce ? 0 : 1000, EXIT = reduce ? 0 : 950;
-  var started = false, tHold;
+  var HOLD = 1150, t0 = 0, started = false;
+  var num = document.getElementById('ldnum'), bar = document.getElementById('ldbar');
   function go(){
     if(started) return; started = true;
-    clearTimeout(tHold);
-    intro.classList.add('open');
+    intro.classList.add('ld-done');
     if(window.__r7hero){ window.__r7hero(); window.__r7hero = null; }
-    if(!reduce && mark && brand && mark.animate){
-      try{
-        var b = brand.getBoundingClientRect(), m = mark.getBoundingClientRect();
-        if(b.width > 4 && m.width > 4){
-          mark.animate(
-            [{transform:'none',opacity:1},
-             {transform:'translate('+(b.left-m.left)+'px,'+(b.top-m.top)+'px) scale('+(b.width/m.width)+')',opacity:1,offset:.62},
-             {transform:'translate('+(b.left-m.left)+'px,'+(b.top-m.top)+'px) scale('+(b.width/m.width)+')',opacity:0}],
-            {duration:FLY, easing:'cubic-bezier(.65,0,.2,1)', fill:'forwards'}
-          );
-        } else {
-          mark.animate([{opacity:1},{opacity:0}],{duration:400,fill:'forwards'});
-        }
-      }catch(e){}
-    }
-    setTimeout(remove, Math.max(FLY, EXIT) + 400);
+    setTimeout(remove, 520);
   }
+  function tick(now){
+    if(!t0) t0 = now;
+    var p = Math.min(1, (now - t0) / HOLD);
+    intro.style.setProperty('--p', p.toFixed(3));
+    if(num) num.textContent = Math.round(p * 100);
+    if(bar) bar.setAttribute('aria-valuenow', Math.round(p * 100));
+    if(p < 1) requestAnimationFrame(tick); else setTimeout(go, 160);
+  }
+  requestAnimationFrame(tick);
   if(skip){ skip.addEventListener('click', function(e){ e.preventDefault(); go(); }); }
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape'){ go(); } });
-  tHold = setTimeout(go, HOLD);
-  setTimeout(function(){ if(intro && !started) go(); }, HOLD + 1500);   /* fail-safe 1 */
-  setTimeout(remove, HOLD + 4000);                                       /* fail-safe 2 */
+  setTimeout(function(){ if(intro && !started) go(); }, 4200);   /* fail-safe */
 }
 runIntro();
 
@@ -3236,12 +3290,12 @@ frame();
     "القائمة":"Menu",
     /* hero */
     "متاح لمشروع جديد · القاهرة · أونلاين":"Open for a new project · Cairo · Online",
-    "ببني وأصمم مواقع وأبلكيشن من أول الفكرة لآخر التسليم. الشكل والتنفيذ في إيد واحدة، ومعايا مونتاج ومحتوى وجرافيك.":
-      "I build and design sites and apps from the first idea to the final handover. Design and build in one pair of hands, plus editing, content and graphics.",
+    "بصمم وأبني مواقع وأبلكيشن، من أول فكرة لآخر تسليم. التصميم والتنفيذ في إيد واحدة، ومعاهم مونتاج ومحتوى وجرافيك.":
+      "I design and build sites and apps, from the first idea to the final handover. Design and build sit in one pair of hands, with editing, content and graphics alongside.",
     "افتح الأعمال":"See the work","واتساب":"WhatsApp","إيميل":"Email",
     /* projects */
     "شغل مختار":"Selected work","أعمال":"Work",
-    "منتجات رقمية مبنية من أول فكرة لحد التجربة الكاملة.":"Digital products built from the first idea to the full experience.",
+    "مواقع وأبلكيشن، من أول فكرة لآخر تفصيلة.":"Sites and apps, from the first idea to the last detail.",
     "موقع · منصة":"Website · Platform","تطبيق ويب · لوحة تحكم":"Web app · Dashboard","بوت · أتمتة":"Bot · Automation",
     "موقع منظمتي بالعربي والإنجليزي، لوحة إدارة، وصفحة باقات. من الفكرة للنشر.":
       "My organisation's site in Arabic and English, an admin panel, and a packages page. From idea to launch.",
@@ -3259,8 +3313,8 @@ frame();
       "I'm Yousef (R7AAL), a software engineer from Cairo. I started with my organisation's site",
     "، وبنيت لها تطبيق حسابات كامل، واشتغلت على بوسترات وهوية ومحتوى. بشتغل على المنتج كله، من الشكل اللي الزائر بيشوفه لحد آخر تفصيلة بتخليه يشتغل.":
       ", built a full accounts app for it, and worked on posters, identity and content. I work on the whole product, from the screen a visitor sees to the last detail that makes it work.",
-    "ومع التنفيذ، بعمل تصميم الواجهة والهوية، وبونتاج الريلز، وأكتب المحتوى، لأن البزنس محتاج حد واحد يشيل الصورة كاملة.":
-      "Alongside the build I do interface and identity design, edit reels, and write the content, because a business needs one person who can carry the whole picture.",
+    "ومع التنفيذ، بعمل تصميم الواجهة والهوية، وبونتاج الريلز، وبكتب المحتوى. البزنس محتاج حد واحد شايل الصورة كاملة.":
+      "Alongside the build I design the interface and identity, edit reels and write the copy. One person carrying the whole picture.",
     "كلمني على واتساب":"Message me on WhatsApp",
     /* band */
     "SOFTWARE ENGINEER · تصميم · تطوير · مونتاج · محتوى · جرافيك · SHARK AGENCY ·":
@@ -3340,6 +3394,8 @@ frame();
     ['.cs-x','aria-label','إغلاق','Close']
   ];
 
+  var EN_NORM = {};
+  Object.keys(EN).forEach(function(k){ EN_NORM[k.replace(/\s+/g,' ').trim()] = EN[k]; });
   var orig = new Map();
   function collect(){
     if(orig.size) return;
@@ -3363,7 +3419,7 @@ frame();
     document.body.classList.toggle('lang-en', lang === 'en');
     orig.forEach(function(v, node){
       if(lang === 'en'){
-        var key = v.trim(), en = EN[key];
+        var key = v.replace(/\s+/g,' ').trim(), en = EN_NORM[key];
         if(en == null){ node.nodeValue = v; return; }
         var lead = v.match(/^\s*/)[0], trail = v.match(/\s*$/)[0];
         node.nodeValue = lead + en + trail;
@@ -3735,8 +3791,25 @@ var R7AAL_STATUS = {
     var ar = m.ar || m.el.textContent.trim();
     var L = document.documentElement.lang === 'en' ? 'en' : 'ar';
     var d = window.r7aalEN || {};
-    return (L === 'en' && d[ar]) ? d[ar] : ar;
+    function norm(x){ return String(x).replace(/\u00a0/g,' ').replace(/\s+/g,' ').trim(); }
+    if(L === 'en'){
+      if(d[ar]) return d[ar];
+      var k = norm(ar);
+      for(var key in d){ if(norm(key) === k) return d[key]; }
+    }
+    return ar;
   }
+  /* A split heading keeps Arabic words after a language switch: put the translated
+     sentence back as plain text (the word-by-word reveal has already played). */
+  document.addEventListener('langchange', function(){
+    masked.forEach(function(m){
+      var h = m.el;
+      if(!h.dataset.armed) return;
+      h.classList.remove('masked');
+      h.textContent = maskText(m);
+      h.dataset.armed = '';
+    });
+  });
   function armMask(){
     masked.forEach(function(m){
       var h = m.el;
@@ -4003,6 +4076,16 @@ var R7AAL_STATUS = {
 <script>(function(){
   var sig=document.querySelector('.hero .portrait .sig'); if(!sig) return;
   var done=false; function draw(){ if(done) return; done=true; sig.classList.add('draw'); }
+  function settle(){
+    if(!sig.classList.contains('draw')) return;
+    sig.classList.remove('draw');
+    sig.style.animation='none'; sig.style.opacity='';
+    sig.style.maskImage=''; sig.style.webkitMaskImage='';
+    sig.style.maskPosition=''; sig.style.webkitMaskPosition='';
+    sig.style.maskSize=''; sig.style.webkitMaskSize='';
+  }
+  setTimeout(settle,1600);
+  sig.addEventListener('animationend',settle,{once:true});
   var intro=document.getElementById('intro');
   if(!intro){ setTimeout(draw,320); return; }
   var mo=new MutationObserver(function(){
