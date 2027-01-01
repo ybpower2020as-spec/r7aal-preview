@@ -580,6 +580,7 @@ body.ready .disp .ln2>span{transition-delay:.12s;color:#5b9bf0;font-weight:300;l
 .foot-row{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:clamp(18px,4vh,36px);
  font-size:10.5px;color:var(--mute);max-width:var(--max);margin-inline:auto}
 .foot-row a{color:#6f8dae;padding:8px 0;display:inline-block}
+a:not([href]){cursor:default}
 
 @media (max-width:860px){
  .hero{height:auto;min-height:88svh;padding-top:96px}
@@ -1570,7 +1571,7 @@ html:not(.js) .intro{display:none!important}
   html:not([data-theme="light"]) .nav .brand b, html:not([data-theme="light"]) .nav .brand span{color:var(--ink)!important}
   html:not([data-theme="light"]) .contact, html:not([data-theme="light"]) .about2, html:not([data-theme="light"]) .services, html:not([data-theme="light"]) .tst, html:not([data-theme="light"]) .work, html:not([data-theme="light"]) .projects, html:not([data-theme="light"]) .journey, html:not([data-theme="light"]) .more{border-color:rgba(242,241,238,.09)!important}
   html:not([data-theme="light"]) .foot{border-color:rgba(242,241,238,.10)!important;background:var(--bg-3)!important}
-  html:not([data-theme="light"]) .foot-big{background:linear-gradient(180deg,rgba(242,241,238,.22),rgba(242,241,238,.03));
+  html:not([data-theme="light"]) .foot-big{background:linear-gradient(180deg,rgba(242,241,238,.38),rgba(242,241,238,.09));
     -webkit-background-clip:text;background-clip:text;color:transparent}
   html:not([data-theme="light"]) .foot-row a{color:rgba(242,241,238,.5)!important}
   html:not([data-theme="light"]) .srow .pts li::after{color:rgba(242,241,238,.38)!important}
@@ -2607,7 +2608,7 @@ img{max-width:100%}
 <nav class="nav" id="nav">
   <div class="brand"><b>R7AAL</b><span>SOFTWARE ENGINEER</span></div>
   <div class="nlinks"><a href="#work" data-sec="work">الأعمال</a><a href="#about" data-sec="about">عني</a><a href="#services" data-sec="services">الخدمات</a><a href="#journey" data-sec="journey">الرحلة</a><a href="#more" data-sec="more">شغل إضافي</a><a href="#process" data-sec="process">طريقة الشغل</a></div><button class="mbtn" id="mbtn" type="button" aria-label="القائمة" aria-expanded="false"><i></i><i></i><i></i></button>
-  <div class="nav-end"><div class="langsw" id="langsw" role="group" aria-label="Language"><button type="button" data-lang="ar" class="on">ع</button><button type="button" data-lang="en">EN</button></div><a class="cta mag" href="https://wa.me/201033893624" target="_blank" rel="noopener">ابدأ مشروع <span class="ar">↗</span></a></div>
+  <div class="nav-end"><div class="langsw" id="langsw" role="group" aria-label="Language"><button type="button" data-lang="ar" class="on">ع</button><button type="button" data-lang="en">EN</button></div><a class="cta mag" href="#contact">ابدأ مشروع</a></div>
 </nav>
 
 
@@ -2616,7 +2617,7 @@ img{max-width:100%}
     <a href="#work">الأعمال</a><a href="#about">عني</a><a href="#services">الخدمات</a>
     <a href="#journey">الرحلة</a><a href="#more">شغل إضافي</a><a href="#process">طريقة الشغل</a><a href="#contact">تواصل</a>
     <div class="langsw m-langsw" role="group" aria-label="Language"><button type="button" data-lang="ar" class="on">ع</button><button type="button" data-lang="en">EN</button></div>
-    <a class="mcta" href="https://wa.me/201033893624" target="_blank" rel="noopener">ابدأ مشروع ↗</a>
+    <a class="mcta" href="#contact">ابدأ مشروع</a>
   </div>
 </div>
 
@@ -2636,8 +2637,8 @@ img{max-width:100%}
     <div class="hb-right rv" style="--i:2">
       <a class="hpill mag" href="#work"><span>افتح الأعمال</span><i>↗</i></a>
       <div class="hlinks">
-        <a href="https://wa.me/201033893624" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11 11 0 0 0 3.2 17.1L2 22l5-1.3A11 11 0 0 0 20.5 3.5Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 8.2c.3-.6 1-.7 1.4-.2l.9 1.2c.3.4.2.8-.1 1.1l-.5.5c.6 1.2 1.5 2 2.7 2.6l.5-.5c.3-.3.7-.4 1.1-.1l1.2.9c.5.4.4 1.1-.2 1.4-1 .5-2.2.4-3.6-.4-1.9-1-3.5-2.7-4.4-4.6-.6-1.2-.5-2.1.1-2.9Z" fill="currentColor"/></svg><span>واتساب</span></a>
-        <a href="mailto:beyousef01@gmail.com"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m3.5 6.5 8.5 6 8.5-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>إيميل</span></a>
+        <a href="#contact"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11 11 0 0 0 3.2 17.1L2 22l5-1.3A11 11 0 0 0 20.5 3.5Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 8.2c.3-.6 1-.7 1.4-.2l.9 1.2c.3.4.2.8-.1 1.1l-.5.5c.6 1.2 1.5 2 2.7 2.6l.5-.5c.3-.3.7-.4 1.1-.1l1.2.9c.5.4.4 1.1-.2 1.4-1 .5-2.2.4-3.6-.4-1.9-1-3.5-2.7-4.4-4.6-.6-1.2-.5-2.1.1-2.9Z" fill="currentColor"/></svg><span>واتساب</span></a>
+        <a href="#contact"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m3.5 6.5 8.5 6 8.5-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>إيميل</span></a>
         <span class="hl"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6 21 8v8L12 21.4 3 16V8l9-5.4Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7.4 14.6 10 10l2 3 2-3 2.6 4.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>SHARK AGENCY</span></span>
       </div>
     </div>
@@ -2654,7 +2655,7 @@ img{max-width:100%}
   <ul class="deck">
     <li class="card" style="--i:0">
       <div class="cin">
-        <div class="ctop"><span class="cnum" dir="ltr">01 / 03</span><span class="ctag">موقع · منصة</span></div>
+        <div class="ctop"><span class="cnum" dir="ltr">01 / 02</span><span class="ctag">موقع · منصة</span></div>
         <div class="cbody">
           <h3>SHARK AGENCY</h3>
           <p>موقع منظمتي بالعربي والإنجليزي، لوحة إدارة، وصفحة باقات. من الفكرة للنشر.</p><button class="cs-open" type="button" data-cs="agency">افتح الحالة <i aria-hidden="true">↗</i></button>
@@ -2664,23 +2665,12 @@ img{max-width:100%}
     </li>
     <li class="card" style="--i:1">
       <div class="cin">
-        <div class="ctop"><span class="cnum" dir="ltr">02 / 03</span><span class="ctag">تطبيق ويب · لوحة تحكم</span></div>
+        <div class="ctop"><span class="cnum" dir="ltr">02 / 02</span><span class="ctag">تطبيق ويب · لوحة تحكم</span></div>
         <div class="cbody">
           <h3>SHARK FINANCE</h3>
           <p>تطبيق حسابات الشركاء: خزنة، مصروفات، مساهمات، وتسجيل دخول محمي.</p><button class="cs-open" type="button" data-cs="finance">افتح الحالة <i aria-hidden="true">↗</i></button>
         </div>
         <div class="cimg img-finance" role="img" aria-label="SHARK FINANCE"></div>
-      </div>
-    </li>
-    <li class="card" style="--i:2">
-      <div class="cin">
-        <div class="ctop"><span class="cnum" dir="ltr">03 / 03</span><span class="ctag">بوت · أتمتة</span></div>
-        <div class="cbody">
-          <h3>SHARK SCRIMS BOT</h3>
-          <p>بوت لإدارة السكريم: الفريق يسجّل برسالة واحدة، سلات مرقّمة، صلاحيات للمنظّمين، وبيانات محفوظة.</p>
-          <span class="clink soon">متاح للعرض عند الطلب</span><button class="cs-open" type="button" data-cs="bot">افتح الحالة <i aria-hidden="true">↗</i></button>
-        </div>
-        <div class="cimg img-bot" role="img" aria-label="SHARK SCRIMS BOT"><img src="tile-bot2.webp" loading="lazy" decoding="async" alt="" width="110" height="136" loading="lazy" decoding="async"></div>
       </div>
     </li>
   </ul>
@@ -2697,7 +2687,7 @@ img{max-width:100%}
     <div class="acol-text rv">
       <p>أنا يوسف (R7AAL)، مهندس سوفتوير من القاهرة. بدأت بموقع منظمتي <b>SHARK AGENCY</b>، وبنيت لها تطبيق حسابات كامل، واشتغلت على بوسترات وهوية ومحتوى. بشتغل على المنتج كله، من الشكل اللي الزائر بيشوفه لحد آخر تفصيلة بتخليه يشتغل.</p>
       <p>ومع التنفيذ، بعمل تصميم الواجهة والهوية، وبونتاج الريلز، وبكتب المحتوى. البزنس محتاج حد واحد شايل الصورة كاملة.</p>
-      <a class="btn p mag" href="https://wa.me/201033893624" target="_blank" rel="noopener">كلمني على واتساب</a>
+      <a class="btn p mag" href="#contact">كلمني على واتساب</a>
     </div>
   </div>
 </section>
@@ -2761,11 +2751,6 @@ img{max-width:100%}
         <p>تطبيق حسابات الشركاء: خزنة، مصروفات، مساهمات، تسوية، وأرشيف، مع تسجيل دخول محمي وصلاحيات لكل دور.</p></div>
     </li>
     <li class="jitem rv" style="--i:2">
-      <span class="jyear">٢٠٢٦</span>
-      <div class="jbody"><h3>SHARK SCRIMS BOT</h3>
-        <p>بوت للسكريم: تسجيل الفرق، سلات مرقّمة، صلاحيات للمنظّمين، وبيانات محفوظة.</p></div>
-    </li>
-    <li class="jitem rv" style="--i:3">
       <span class="jyear">مستمر</span>
       <div class="jbody"><h3>تصميم وهوية</h3>
         <p>الجيرسي وهوية SHARK المعدنية، وشغلهم بيتم مع باقي الشغل في نفس الوقت.</p></div>
@@ -2823,14 +2808,13 @@ img{max-width:100%}
     <p class="lbl">تواصل</p>
     <h2 class="disp2" data-mask>عندك مشروع؟</h2>
     <p>برد عليك في نفس اليوم. الشغل بيبدأ من أول فكرة لحد التسليم.</p>
-    <div class="ctas"><a class="btn p mag" href="https://wa.me/201033893624" target="_blank" rel="noopener">واتساب</a><a class="btn g mag" href="mailto:beyousef01@gmail.com">إيميل</a></div>
     <p class="handle">واتساب: <span>@SharK.UP</span> · إيميل: <span>beyousef01@gmail.com</span></p>
   </div>
 </section>
 
 <footer class="foot">
   <div class="foot-big">R7AAL</div>
-  <div class="foot-row"><span>مهندس سوفتوير، القاهرة · ٢٠٢٦</span><span><a href="https://wa.me/201033893624" target="_blank" rel="noopener">واتساب <span class="num">+20 103 389 3624</span></a> · <a href="mailto:beyousef01@gmail.com">beyousef01@gmail.com</a></span></div>
+  <div class="foot-row"><span>مهندس سوفتوير، القاهرة · ٢٠٢٦</span><span>واتساب <span class="num">+20 103 389 3624</span> · beyousef01@gmail.com</span></div>
 </footer>
 
 
@@ -2853,10 +2837,6 @@ img{max-width:100%}
         <section><h3 id="cs-h1">المشكلة</h3><p id="cs-p1"></p></section>
         <section><h3 id="cs-h2">اللي اتبنى</h3><ul id="cs-l2"></ul></section>
         <section><h3 id="cs-h3">اللي اتغيّر</h3><p id="cs-p3"></p></section>
-      </div>
-      <div class="cs-ctas">
-        <a class="btn g mag cs-live" id="cs-live" href="#" target="_blank" rel="noopener">افتح الموقع الحقيقي ↗</a>
-        <a class="btn p mag cs-cta" id="cs-cta" href="https://wa.me/201033893624" target="_blank" rel="noopener">اطلب تفاصيل الحالة</a>
       </div>
     </div>
   </article>
@@ -3167,16 +3147,38 @@ frame();
   addEventListener('resize', function(){ placeRail(); journey(); });
   addEventListener('scroll', journey, {passive:true});
 
-  /* ---- kinetic words ---- */
+  /* ---- kinetic words ----
+     The split replaces the statement's text node with word spans, so the language layer
+     can no longer reach it. Keep the source sentence here and rebuild the words in the
+     current language on every language change. */
   var st = document.querySelector('.about2 .statement');
-  if(st && fine && !reduce){
-    var words = st.textContent.trim().split(/\s+/);
+  var stSrc = st ? st.textContent.replace(/\s+/g,' ').trim() : '';
+  var spans = [];
+  function stText(){
+    var d = window.r7aalEN || {};
+    if(document.documentElement.lang === 'en'){
+      if(d[stSrc]) return d[stSrc];
+      for(var k in d){ if(k.replace(/\s+/g,' ').trim() === stSrc) return d[k]; }
+    }
+    return stSrc;
+  }
+  function stSplit(){
+    if(!st) return;
+    var words = stText().split(/\s+/);
     st.textContent = '';
-    var spans = [];
+    spans = [];
     words.forEach(function(w){
       var s = document.createElement('span'); s.className='kw'; s.textContent=w;
       st.appendChild(s); st.appendChild(document.createTextNode(' ')); spans.push(s);
     });
+  }
+  document.addEventListener('langchange', function(){
+    if(!st) return;
+    if(fine && !reduce){ stSplit(); }
+    else { st.textContent = stText(); }
+  });
+  if(st && fine && !reduce){
+    stSplit();
     var sec = st.closest('.about2'), raf = 0, px = 0, py = 0;
     function apply(){
       raf = 0;
@@ -3296,13 +3298,11 @@ frame();
     /* projects */
     "شغل مختار":"Selected work","أعمال":"Work",
     "مواقع وأبلكيشن، من أول فكرة لآخر تفصيلة.":"Sites and apps, from the first idea to the last detail.",
-    "موقع · منصة":"Website · Platform","تطبيق ويب · لوحة تحكم":"Web app · Dashboard","بوت · أتمتة":"Bot · Automation",
+    "موقع · منصة":"Website · Platform","تطبيق ويب · لوحة تحكم":"Web app · Dashboard",
     "موقع منظمتي بالعربي والإنجليزي، لوحة إدارة، وصفحة باقات. من الفكرة للنشر.":
       "My organisation's site in Arabic and English, an admin panel, and a packages page. From idea to launch.",
     "تطبيق حسابات الشركاء: خزنة، مصروفات، مساهمات، وتسجيل دخول محمي.":
       "Partner accounts app: vault, expenses, contributions, and protected sign-in.",
-    "بوت لإدارة السكريم: الفريق يسجّل برسالة واحدة، سلات مرقّمة، صلاحيات للمنظّمين، وبيانات محفوظة.":
-      "A bot for running scrims: teams sign up in one message, numbered slots, organiser permissions, saved data.",
     "متاح للعرض عند الطلب":"Available to view on request",
     "افتح الحالة":"Open case study",
     /* about */
@@ -3356,8 +3356,6 @@ frame();
       "The first site I built: the organisation's site in Arabic and English, an admin panel, and a packages page updated from the panel, from idea to launch.",
     "تطبيق حسابات الشركاء: خزنة، مصروفات، مساهمات، تسوية، وأرشيف، مع تسجيل دخول محمي وصلاحيات لكل دور.":
       "Partner accounts app: vault, expenses, contributions, settlement and archive, with protected sign-in and per-role permissions.",
-    "بوت للسكريم: تسجيل الفرق، سلات مرقّمة، صلاحيات للمنظّمين، وبيانات محفوظة.":
-      "A bot for scrims: team sign-up, numbered slots, organiser permissions, saved data.",
     "تصميم وهوية":"Design and identity",
     "الجيرسي وهوية SHARK المعدنية، وشغلهم بيتم مع باقي الشغل في نفس الوقت.":
       "The jersey and SHARK's metal identity, with that design work happening alongside the rest of the work.",
@@ -3384,7 +3382,8 @@ frame();
     "بقى كل حاجة في مكان واحد: المحتوى والباقات والبطولات بتتدار من لوحة واحدة، والزائر بيوصل للمعلومة من غير ما يسأل.":
       "Everything now lives in one place: content, packages and tournaments are run from one panel, and visitors find the answer without asking.",
     /* skip button */
-    "تخطي":"Skip"
+    "تخطي":"Skip",
+    "افتح الموقع الحقيقي ↗":"Open the live site ↗"
   };
   window.r7aalEN = EN;   /* v12h — the mask splitter needs the dictionary too */
 
@@ -3473,13 +3472,10 @@ var R7AAL_STATUS = {
   'use strict';
   var cs = document.getElementById('cs');
   if(!cs) return;
-  var WA = 'https://wa.me/201033893624';
 
   var CS = {
     agency: {
       cls: 'img-agency',
-      url: 'https://sharkagency.vercel.app',
-      liveAr: 'افتح الموقع الحقيقي', liveEn: 'Open the live site',
       ar: { lbl:"حالة مختارة · 01", lead:"أول منتج كامل بنيته: موقع المنظمة، لوحة إدارتها، والباقات، من الفكرة للنشر.",
             d1:"٢٠٢٦", d2:"تصميم وبناء", d3:"موقع ومنصة",
             p1:"المنظمة كانت بتدير البطولات والباقات في أماكن متفرقة، والصفحة كانت بالعربي بس، فالزائر يسأل، والفريق يجاوب كل مرة من الأول.",
@@ -3499,8 +3495,6 @@ var R7AAL_STATUS = {
     },
     finance: {
       cls: 'img-finance',
-      url: 'https://shark-finance-app.vercel.app',
-      liveAr: 'افتح التطبيق الحقيقي', liveEn: 'Open the live app',
       ar: { lbl:"حالة مختارة · 02", lead:"تطبيق حسابات كامل للشركاء: الخزنة والمصروفات والمساهمات والتسوية في مكان واحد، بصلاحيات لكل دور.",
             d1:"٢٠٢٦", d2:"تصميم وبناء", d3:"تطبيق ويب",
             p1:"الحسابات المشتركة لازم تفضل مفهومة لكل شريك: مين دفع، مين عليه، والرصيد النهائي، من غير ملفات متفرقة ولا حساب يدوي.",
@@ -3517,27 +3511,6 @@ var R7AAL_STATUS = {
                 "Settlement between partners and an archive of past movements.",
                 "Protected sign-in and permissions for each role."],
             p3:"A partner opens the app and sees their position in a second: the balance, what they owe, what they are owed, without asking anyone." }
-    },
-    bot: {
-      cls: 'img-bot',
-      url: '',
-      liveAr: '', liveEn: '',
-      ar: { lbl:"حالة مختارة · 03", lead:"بوت بيدير السكريم من أول تسجيل الفرق لآخر سلات مرقّمة، بصلاحيات للمنظّمين وبيانات محفوظة.",
-            d1:"٢٠٢٦", d2:"تصميم وبناء", d3:"بوت",
-            p1:"تنظيم السكريم في الشات بيتحوّل لفوضى: تسجيلات متفرقة، سلات مكرّرة، ومين له حق يوافق مش واضح.",
-            l2:["الفريق يسجّل برسالة واحدة، والبوت ياخد البيانات لوحده.",
-                "سلات مرقّمة بالترتيب، مفيش تكرار.",
-                "صلاحيات للمنظّمين بس للقرارات.",
-                "البيانات محفوظة، فالصفحة بتفتح زي ما هي في أي وقت."],
-            p3:"السكريم بيتجهّز من غير لف ودوران، والقرارات واضحة لمين بياخدها." },
-      en: { lbl:"Selected case · 03", lead:"A bot that runs scrims from team sign-up to numbered slots, with organiser permissions and saved data.",
-            d1:"2026", d2:"Design and build", d3:"Bot",
-            p1:"Running scrims in chat turns messy: sign-ups buried in messages, duplicated slots, and no clear answer to who can approve.",
-            l2:["A team signs up in one message and the bot takes the data itself.",
-                "Numbered slots in order, no duplicates.",
-                "Organiser-only permissions for the decisions.",
-                "Saved data, so the board opens exactly as it was, any time."],
-            p3:"A scrim gets set up without the runaround, and it is clear who makes the calls." }
     }
   };
 
@@ -3607,7 +3580,7 @@ var R7AAL_STATUS = {
     var d = CS[id]; if(!d) return;
     var L = curLang(), t = d[L];
     cs.querySelector('#cs-lbl').textContent = t.lbl;
-    cs.querySelector('#cs-title').textContent = (id === 'agency' ? 'SHARK AGENCY' : id === 'finance' ? 'SHARK FINANCE' : 'SHARK SCRIMS BOT');
+    cs.querySelector('#cs-title').textContent = (id === 'finance' ? 'SHARK FINANCE' : 'SHARK AGENCY');
     cs.querySelector('#cs-lead').textContent = t.lead;
     cs.querySelector('#cs-d1').textContent = t.d1;
     cs.querySelector('#cs-d2').textContent = t.d2;
@@ -3620,18 +3593,6 @@ var R7AAL_STATUS = {
     var hero = cs.querySelector('#cs-hero');
     hero.className = 'cs-hero ' + d.cls;
     buildSplit(hero, L);
-    var live = cs.querySelector('#cs-live');
-    if(live){
-      if(d.url){ live.hidden = false; live.href = d.url; live.textContent = (L === 'en' ? d.liveEn : d.liveAr) + ' ↗'; }
-      else { live.hidden = true; live.removeAttribute('href'); }
-    }
-    var cta = cs.querySelector('#cs-cta');
-    var name = cs.querySelector('#cs-title').textContent;
-    var msg = L === 'en'
-      ? "Hi Yousef, I saw the " + name + " case on your site and I'd like to talk about something similar."
-      : "أهلاً يوسف، شفت حالة " + name + " على الموقع وحابب نتكلم عن حاجة زيها.";
-    cta.href = WA + '?text=' + encodeURIComponent(msg);
-    cta.textContent = L === 'en' ? 'Work with me on this' : 'أشتغل معاك على حاجة زي دي';
   }
 
   function ghost(fromEl, toRect, bg){
@@ -3840,19 +3801,6 @@ var R7AAL_STATUS = {
     setTimeout(armMask, 30);
   });
 
-  /* ---- generic WhatsApp messages for the rest of the page ---- */
-  function genericWA(){
-    var L = curLang();
-    var msg = L === 'en'
-      ? "Hi Yousef, I'd like to talk about a project."
-      : "أهلاً يوسف، حابب نتكلم عن مشروع.";
-    [].slice.call(document.querySelectorAll('a[href^="https://wa.me/201033893624"]')).forEach(function(a){
-      if(a.classList.contains('cs-cta')) return;
-      a.href = WA + '?text=' + encodeURIComponent(msg);
-    });
-  }
-  genericWA();
-  document.addEventListener('langchange', genericWA);
 })();
 
 /* ---- v10d: mask reveal safety net + drop the scrim blur while flying ---- */
@@ -3939,6 +3887,13 @@ var R7AAL_STATUS = {
   var jbarN = document.getElementById('jsticky-n');
   var ticking = false;
 
+  /* the sticky year is written by script, so the language layer never sees it */
+  function jbarTr(t){
+    var d = window.r7aalEN || {};
+    if(document.documentElement.lang === 'en' && d[t]) return d[t];
+    return t;
+  }
+
   function frame(){
     ticking = false;
     var y = window.pageYOffset || docEl.scrollTop || 0;
@@ -3989,7 +3944,7 @@ var R7AAL_STATUS = {
         var it = jitems[act];
         if(it && on){
           var yr = it.querySelector('.jyear'), h3 = it.querySelector('h3');
-          if(jbarY && yr) jbarY.textContent = yr.textContent;
+          if(jbarY && yr) jbarY.textContent = jbarTr(yr.textContent);
           if(jbarT && h3) jbarT.textContent = h3.textContent;
           if(jbarN) jbarN.textContent = ('0' + (act + 1)).slice(-2) + ' / ' + ('0' + jitems.length).slice(-2);
         }
@@ -3999,6 +3954,7 @@ var R7AAL_STATUS = {
   function onS(){ if(!ticking){ ticking = true; requestAnimationFrame(frame); } }
   addEventListener('scroll', onS, {passive:true});
   addEventListener('resize', onS, {passive:true});
+  document.addEventListener('langchange', onS);
   frame(); setTimeout(frame, 320); setTimeout(frame, 1300);
 })();
 
