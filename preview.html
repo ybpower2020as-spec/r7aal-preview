@@ -4,6 +4,8 @@
 <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__r7boot)document.documentElement.classList.remove("js")},4500);</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>R7AAL · مهندس سوفتوير · تصميم وتطوير مواقع وأبلكيشن</title>
 <meta name="description" content="مهندس سوفتوير ببني وأصمم مواقع وأبلكيشن من الأول للآخر.">
 <meta name="build" content="v13b-20261227-2111">
@@ -2675,7 +2677,7 @@ img{max-width:100%}
   <p class="lbl rv">نبذة عني</p>
   <div class="about-top">
     <h2 class="big2 rv"><span>مهندس</span> <em>×</em> <span>مصمم</span></h2>
-    <p class="statement rv" style="--i:1">اللي بيفرق إني بشتغل في الاتنين: التصميم والتنفيذ. فالشغل بيطلع متماسك من أول فكرة لآخر بكسل.</p>
+    <p class="statement rv" style="--i:1">اللي بيفرق إني بشتغل في الاتنين: التصميم والتنفيذ. فالشغل بيطلع قطعة واحدة، مش حتت متجمعة.</p>
   </div>
   <div class="about-cols">
     <div class="acol-text rv">
@@ -3305,8 +3307,8 @@ frame();
     "افتح الحالة":"Open case study",
     /* about */
     "نبذة عني":"About","مهندس":"Engineer","مصمم":"Designer",
-    "اللي بيفرق إني بشتغل في الاتنين: التصميم والتنفيذ. فالشغل بيطلع متماسك من أول فكرة لآخر بكسل.":
-      "I work in both design and build, so the work holds together from the first idea to the last pixel.",
+    "اللي بيفرق إني بشتغل في الاتنين: التصميم والتنفيذ. فالشغل بيطلع قطعة واحدة، مش حتت متجمعة.":
+      "I work in both design and build, so the work comes out as one piece, not parts stuck together.",
     "أنا يوسف (R7AAL)، مهندس سوفتوير من القاهرة. بدأت بموقع منظمتي":
       "I'm Yousef (R7AAL), a software engineer from Cairo. I started with my organisation's site",
     "، وبنيت لها تطبيق حسابات كامل، واشتغلت على بوسترات وهوية ومحتوى. بشتغل على المنتج كله، من الشكل اللي الزائر بيشوفه لحد آخر تفصيلة بتخليه يشتغل.":
@@ -4209,5 +4211,19 @@ var R7AAL_STATUS = {
   frame(); setTimeout(frame, 400); setTimeout(frame, 1400); setTimeout(frame, 2800);
 })();
 </script>
+<style>
+/* ===== v7CM — design pass below the hero: title hierarchy, reading measure, touch targets ===== */
+@media (max-width:860px){
+  .sec-head h2,.pin-head h2{font-size:clamp(28px,7.4vw,34px)!important;line-height:1.16!important;letter-spacing:-.02em}
+  .sec-head{margin-bottom:clamp(24px,3.4vh,34px)}
+}
+@media (min-width:861px){
+  .journey .jbody p{max-width:34em}
+  .about2 .acol-text p{max-width:34em}
+}
+.journey .jbody p,.about2 .acol-text p,.sbody li,.sbody p,.cbody p,.now-text p,.contact p{text-wrap:pretty}
+.about2 .acol-text p,.journey .jbody p{line-height:1.85}
+.section .btn:active,.contact .btn:active,.about2 .btn:active{transform:translateY(1px)}
+</style>
 </body>
 </html>
