@@ -2804,7 +2804,7 @@ img{max-width:100%}
     <p class="lbl">تواصل</p>
     <h2 class="disp2" data-mask>عندك مشروع؟</h2>
     <p>برد عليك في نفس اليوم. الشغل بيبدأ من أول فكرة لحد التسليم.</p>
-    <div class="ctas"><a class="btn p mag" href="https://wa.me/201033893624" target="_blank" rel="noopener">واتساب</a><a class="btn g mag" href="mailto:beyousef01@gmail.com">إيميل</a></div>
+    <div class="ctas"><a class="btn p mag" href="https://wa.me/201033893624" target="_blank" rel="noopener">واتساب</a><a class="btn g mag" href="mailto:beyousef01@gmail.com">إيميل</a><a class="btn g mag" href="https://whatsapp.com/channel/0029Vb9pd7yGE56sYTuxbK0E" target="_blank" rel="noopener">قناة واتساب</a></div>
     <p class="handle">واتساب: <span>@SharK.UP</span> · إيميل: <span>beyousef01@gmail.com</span></p>
   </div>
 </section>
@@ -3294,7 +3294,7 @@ frame();
     "متاح لمشروع جديد · القاهرة · أونلاين":"Open for a new project · Cairo · Online",
     "بصمم وأبني مواقع وأبلكيشن، من أول فكرة لآخر تسليم. التصميم والتنفيذ في إيد واحدة، ومعاهم مونتاج ومحتوى وجرافيك.":
       "I design and build sites and apps, from the first idea to the final handover. Design and build sit in one pair of hands, with editing, content and graphics alongside.",
-    "افتح الأعمال":"See the work","واتساب":"WhatsApp","إيميل":"Email",
+    "افتح الأعمال":"See the work","واتساب":"WhatsApp","إيميل":"Email","قناة واتساب":"WhatsApp channel",
     /* projects */
     "شغل مختار":"Selected work","أعمال":"Work",
     "مواقع وأبلكيشن، من أول فكرة لآخر تفصيلة.":"Sites and apps, from the first idea to the last detail.",
@@ -4224,6 +4224,11 @@ var R7AAL_STATUS = {
 .journey .jbody p,.about2 .acol-text p,.sbody li,.sbody p,.cbody p,.now-text p,.contact p{text-wrap:pretty}
 .about2 .acol-text p,.journey .jbody p{line-height:1.85}
 .section .btn:active,.contact .btn:active,.about2 .btn:active{transform:translateY(1px)}
+@media (max-width:520px){
+  .contact .ctas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .contact .ctas .btn{flex:none;width:100%}
+  .contact .ctas .btn:last-child{grid-column:1/-1}
+}
 </style>
 </body>
 </html>
