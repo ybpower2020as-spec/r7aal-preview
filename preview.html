@@ -4224,6 +4224,11 @@ var R7AAL_STATUS = {
 .journey .jbody p,.about2 .acol-text p,.sbody li,.sbody p,.cbody p,.now-text p,.contact p{text-wrap:pretty}
 .about2 .acol-text p,.journey .jbody p{line-height:1.85}
 .section .btn:active,.contact .btn:active,.about2 .btn:active{transform:translateY(1px)}
+/* the light-theme rule for .btn.p was leaking into the dark theme: the primary buttons
+   rendered black on black (about, contact, case-study panel) */
+html:not([data-theme="light"]) .btn.p{background:linear-gradient(180deg,#3f8bff,#1d55b8);color:#f0f7ff;box-shadow:0 14px 34px rgba(24,84,190,.42)}
+@media (hover:hover){html:not([data-theme="light"]) .btn.p:hover{background:linear-gradient(180deg,#4f97ff,#2464cf)}}
+html:not([data-theme="light"]) .btn.p:active{background:linear-gradient(180deg,#3a80ec,#1a4dab)}
 @media (max-width:520px){
   .contact .ctas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .contact .ctas .btn{flex:none;width:100%}
