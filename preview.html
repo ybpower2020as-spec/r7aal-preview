@@ -4048,13 +4048,23 @@ var R7AAL_STATUS = {
   }catch(e){}
 })();
 </script>
+<style>
+/* ===== v7CB2 — the signature rides higher, so the whole stroke sits inside the hero ===== */
+@media(min-width:861px){ .hero .portrait .sig{bottom:19%!important} }
+</style>
 <script>(function(){
-  /* The hero signature is written on, letter by letter, the moment the loader slides away.
-     A pen crosses the script: everything behind it is solid ink, everything ahead is still
-     paper, with a narrow feathered edge so the stroke never reads as a hard cut. */
+  /* The hero signature is written on as the loader leaves.
+     A pen crosses the script from left to right at a steady hand speed; every letter rises
+     out of a soft ink edge, so the stroke reads as writing and never as a cut. The pen stops
+     come from the font's own advance widths at play time, so the stroke stays in step at any
+     size and on any device. When the pen lifts, every inline style is cleared and the resting
+     signature is the original, pixel for pixel. */
   var sig=document.querySelector('.hero .portrait .sig'); if(!sig) return;
   var text=(sig.textContent||'').trim(); if(!text) return;
   var started=false, calm=false, iv=0;
+  var WRITE=2400;      /* how long the whole word takes */
+  var LIFT=12;         /* the pen lifts a beat between letters */
+  var SETTLE=520;      /* a beat after the loader has cleared the hero */
 
   function clearInk(){
     sig.style.willChange='';
@@ -4064,7 +4074,7 @@ var R7AAL_STATUS = {
     sig.style.webkitMaskPosition=''; sig.style.maskPosition='';
   }
   function paint(pen,feather){
-    var solid=Math.max(0,pen-feather).toFixed(1), tip=pen.toFixed(1);
+    var solid=Math.max(0,pen-feather).toFixed(1), tip=Math.max(0.5,pen).toFixed(1);
     var g='linear-gradient(90deg,#000 0px,#000 '+solid+'px,rgba(0,0,0,0) '+tip+'px)';
     sig.style.webkitMaskImage=g; sig.style.maskImage=g;
     sig.style.webkitMaskRepeat='no-repeat'; sig.style.maskRepeat='no-repeat';
@@ -4077,28 +4087,29 @@ var R7AAL_STATUS = {
     ctx.font=cs.fontStyle+' '+cs.fontWeight+' '+fs+'px '+cs.fontFamily;
     var m=ctx.measureText(text), edges=[0], i;
     for(i=1;i<=text.length;i++) edges.push(ctx.measureText(text.slice(0,i)).width);
-    return {edges:edges, ink:Math.max(m.actualBoundingBoxRight,edges[edges.length-1])};
+    return {edges:edges, ink:Math.max(m.actualBoundingBoxRight,edges[edges.length-1]), fs:fs};
   }
   function run(){
     var stops=penStops();
     if(!stops){ clearInk(); return; }
     var edges=stops.edges, n=text.length, i;
-    var from=-3, to=stops.ink+6;
-    var GAP=52, TOTAL=1180, travel=TOTAL-GAP*(n-1), span=0, t=0, legs=[];
+    var from=-4, to=stops.ink+8;
+    /* the ink edge is wide enough to read as a nib, never as a slice */
+    var feather=Math.min(26,Math.max(9,stops.fs*0.17));
+    var legs=[], t=0, span=0;
     for(i=0;i<n;i++) span+=Math.max(1,edges[i+1]-edges[i]);
     for(i=0;i<n;i++){
-      var d=travel*(Math.max(1,edges[i+1]-edges[i])/span);
-      legs.push({a:edges[i],b:edges[i+1],s:t,d:Math.max(60,d)});
-      t+=d+GAP;
+      var d=WRITE*(Math.max(1,edges[i+1]-edges[i])/span);
+      legs.push({a:edges[i],b:edges[i+1],s:t,d:Math.max(120,d)});
+      t+=d+LIFT;
     }
-    var feather=Math.min(16,Math.max(5,(to-from)*0.022));
-    function ease(x){ return x<.5 ? 4*x*x*x : 1-Math.pow(-2*x+2,3)/2; }
+    var total=t;
     function at(el){
       for(var k=0;k<legs.length;k++){
         var g=legs[k];
         if(el>=g.s+g.d) continue;
-        if(el<=g.s) return g.a;
-        return g.a+(g.b-g.a)*ease((el-g.s)/g.d);
+        if(el<=g.s) return g.a;                    /* steady speed, no popping */
+        return g.a+(g.b-g.a)*((el-g.s)/g.d);
       }
       return to;
     }
@@ -4107,33 +4118,32 @@ var R7AAL_STATUS = {
     function frame(now){
       if(!t0) t0=now;
       var el=now-t0;
-      if(el>=TOTAL){ clearInk(); return; }
-      paint(at(el),feather);
+      if(el>=total){ clearInk(); return; }
+      paint(from+(at(el)-from)*1, feather);
       requestAnimationFrame(frame);
     }
     paint(from,feather);
     requestAnimationFrame(frame);
     /* never leave the signature half-written, whatever the tab does */
-    setTimeout(clearInk,TOTAL+700);
+    setTimeout(clearInk,total+800);
   }
   function write(){
     if(started) return; started=true;
     if(calm){ clearInk(); return; }
-    /* the pen stops come from the script's own advances: measure once the font is really there */
     if(document.fonts && document.fonts.ready) document.fonts.ready.then(run);
     else run();
   }
   try{ calm=matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
-  /* hold the stroke back before the first paint, so a slow script never flashes the finished signature */
-  if(!calm){ paint(0,1); setTimeout(function(){ if(!started) clearInk(); },6000); }
+  if(!calm){ paint(0,1); setTimeout(function(){ if(!started) clearInk(); },7000); }
   var intro=document.getElementById('intro');
-  if(!intro){ setTimeout(write,320); return; }
+  if(!intro){ setTimeout(write,SETTLE); return; }
   iv=setInterval(function(){
     if(!intro.parentNode || intro.classList.contains('ld-done')){
-      clearInterval(iv); setTimeout(write,intro.parentNode?140:60);
+      clearInterval(iv); setTimeout(write,SETTLE);
     }
   },120);
-  setTimeout(function(){ clearInterval(iv); write(); },5200); /* failsafe: the loader never holds the signature hostage */
+  setTimeout(function(){ clearInterval(iv); write(); },6000); /* failsafe: the loader never holds the signature hostage */
 })();</script>
+
 </body>
 </html>
