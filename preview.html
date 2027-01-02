@@ -4086,18 +4086,19 @@ var R7AAL_STATUS = {
     for(var i=0;i<paths.length;i++){
       paths[i].style.strokeDasharray=lens[i]+' '+lens[i];
       paths[i].style.strokeDashoffset=lens[i];
+      paths[i].style.opacity='0';      /* an unstarted stroke must not paint a cap dot */
     }
     return true;
   }
   function release(){
-    for(var i=0;i<paths.length;i++){ paths[i].style.strokeDasharray=''; paths[i].style.strokeDashoffset=''; }
+    for(var i=0;i<paths.length;i++){ paths[i].style.strokeDasharray=''; paths[i].style.strokeDashoffset=''; paths[i].style.opacity=''; }
   }
   function paint(drawn){
     for(var i=0;i<paths.length;i++){
       var d=drawn-starts[i];
-      if(d<=0) paths[i].style.strokeDashoffset=lens[i];
-      else if(d>=lens[i]) paths[i].style.strokeDashoffset=0;
-      else paths[i].style.strokeDashoffset=(lens[i]-d).toFixed(2);
+      if(d<=0){ paths[i].style.strokeDashoffset=lens[i]; paths[i].style.opacity='0'; }
+      else { paths[i].style.opacity=''; if(d>=lens[i]) paths[i].style.strokeDashoffset=0;
+      else paths[i].style.strokeDashoffset=(lens[i]-d).toFixed(2); }
     }
   }
   function write(){
