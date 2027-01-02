@@ -2521,17 +2521,12 @@ img{max-width:100%}
   .lead,.proj-sub{max-width:none!important}
 }
 
-/* ================= the signature arrives once the loader leaves =================
-   A soft mask sweeps across while the signature fades up, and the moment the sweep ends
-   every inline style is cleared: the resting signature is the original, pixel for pixel.
-   No clip-path: a hard vertical edge across the script read as a smear. */
-.hero .portrait .sig.draw{animation:sigwrite 1.15s cubic-bezier(.38,.05,.28,1) .05s both}
-@keyframes sigwrite{
-  from{opacity:0;
-    -webkit-mask-image:linear-gradient(100deg,#000 26%,transparent 52%);-webkit-mask-size:320% 100%;-webkit-mask-position:100% 0;
-    mask-image:linear-gradient(100deg,#000 26%,transparent 52%);mask-size:320% 100%;mask-position:100% 0}
-  to{opacity:1;-webkit-mask-position:0 0;mask-position:0 0}
-}
+/* ================= the signature writes itself once the loader leaves =================
+   A pen crosses the script from left to right and the letters come up in order, each one
+   behind a soft ink edge instead of a hard cut. The pen stops come from the font's own
+   advance widths when the writing starts, so the stroke stays in step at any size and on
+   any device. The moment the pen lifts every inline style is cleared: the resting
+   signature is the original, pixel for pixel. */
 
 /* ================= the agency loader, carried over whole ================= */
 .intro__half,.intro__mark,.intro__word,.iskip{display:none!important}
@@ -4054,26 +4049,91 @@ var R7AAL_STATUS = {
 })();
 </script>
 <script>(function(){
+  /* The hero signature is written on, letter by letter, the moment the loader slides away.
+     A pen crosses the script: everything behind it is solid ink, everything ahead is still
+     paper, with a narrow feathered edge so the stroke never reads as a hard cut. */
   var sig=document.querySelector('.hero .portrait .sig'); if(!sig) return;
-  var done=false; function draw(){ if(done) return; done=true; sig.classList.add('draw'); }
-  function settle(){
-    if(!sig.classList.contains('draw')) return;
-    sig.classList.remove('draw');
-    sig.style.animation='none'; sig.style.opacity='';
-    sig.style.maskImage=''; sig.style.webkitMaskImage='';
-    sig.style.maskPosition=''; sig.style.webkitMaskPosition='';
-    sig.style.maskSize=''; sig.style.webkitMaskSize='';
+  var text=(sig.textContent||'').trim(); if(!text) return;
+  var started=false, calm=false, iv=0;
+
+  function clearInk(){
+    sig.style.willChange='';
+    sig.style.webkitMaskImage=''; sig.style.maskImage='';
+    sig.style.webkitMaskRepeat=''; sig.style.maskRepeat='';
+    sig.style.webkitMaskSize=''; sig.style.maskSize='';
+    sig.style.webkitMaskPosition=''; sig.style.maskPosition='';
   }
-  setTimeout(settle,1600);
-  sig.addEventListener('animationend',settle,{once:true});
+  function paint(pen,feather){
+    var solid=Math.max(0,pen-feather).toFixed(1), tip=pen.toFixed(1);
+    var g='linear-gradient(90deg,#000 0px,#000 '+solid+'px,rgba(0,0,0,0) '+tip+'px)';
+    sig.style.webkitMaskImage=g; sig.style.maskImage=g;
+    sig.style.webkitMaskRepeat='no-repeat'; sig.style.maskRepeat='no-repeat';
+    sig.style.webkitMaskSize='100% 100%'; sig.style.maskSize='100% 100%';
+  }
+  function penStops(){
+    var cs=getComputedStyle(sig), fs=parseFloat(cs.fontSize)||16;
+    var ctx=document.createElement('canvas').getContext('2d');
+    if(!ctx) return null;
+    ctx.font=cs.fontStyle+' '+cs.fontWeight+' '+fs+'px '+cs.fontFamily;
+    var m=ctx.measureText(text), edges=[0], i;
+    for(i=1;i<=text.length;i++) edges.push(ctx.measureText(text.slice(0,i)).width);
+    return {edges:edges, ink:Math.max(m.actualBoundingBoxRight,edges[edges.length-1])};
+  }
+  function run(){
+    var stops=penStops();
+    if(!stops){ clearInk(); return; }
+    var edges=stops.edges, n=text.length, i;
+    var from=-3, to=stops.ink+6;
+    var GAP=52, TOTAL=1180, travel=TOTAL-GAP*(n-1), span=0, t=0, legs=[];
+    for(i=0;i<n;i++) span+=Math.max(1,edges[i+1]-edges[i]);
+    for(i=0;i<n;i++){
+      var d=travel*(Math.max(1,edges[i+1]-edges[i])/span);
+      legs.push({a:edges[i],b:edges[i+1],s:t,d:Math.max(60,d)});
+      t+=d+GAP;
+    }
+    var feather=Math.min(16,Math.max(5,(to-from)*0.022));
+    function ease(x){ return x<.5 ? 4*x*x*x : 1-Math.pow(-2*x+2,3)/2; }
+    function at(el){
+      for(var k=0;k<legs.length;k++){
+        var g=legs[k];
+        if(el>=g.s+g.d) continue;
+        if(el<=g.s) return g.a;
+        return g.a+(g.b-g.a)*ease((el-g.s)/g.d);
+      }
+      return to;
+    }
+    sig.style.willChange='mask-image';
+    var t0=0;
+    function frame(now){
+      if(!t0) t0=now;
+      var el=now-t0;
+      if(el>=TOTAL){ clearInk(); return; }
+      paint(at(el),feather);
+      requestAnimationFrame(frame);
+    }
+    paint(from,feather);
+    requestAnimationFrame(frame);
+    /* never leave the signature half-written, whatever the tab does */
+    setTimeout(clearInk,TOTAL+700);
+  }
+  function write(){
+    if(started) return; started=true;
+    if(calm){ clearInk(); return; }
+    /* the pen stops come from the script's own advances: measure once the font is really there */
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(run);
+    else run();
+  }
+  try{ calm=matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+  /* hold the stroke back before the first paint, so a slow script never flashes the finished signature */
+  if(!calm){ paint(0,1); setTimeout(function(){ if(!started) clearInk(); },6000); }
   var intro=document.getElementById('intro');
-  if(!intro){ setTimeout(draw,320); return; }
-  var mo=new MutationObserver(function(){
-    if(intro.classList.contains('open')||!intro.parentNode){ mo.disconnect(); setTimeout(draw,260); }
-  });
-  mo.observe(intro,{attributes:true,attributeFilter:['class']});
-  setTimeout(function(){ if(intro && intro.classList.contains('open')) draw(); },2600);
-  setTimeout(draw,5200); /* failsafe: the loader never holds the signature hostage */
+  if(!intro){ setTimeout(write,320); return; }
+  iv=setInterval(function(){
+    if(!intro.parentNode || intro.classList.contains('ld-done')){
+      clearInterval(iv); setTimeout(write,intro.parentNode?140:60);
+    }
+  },120);
+  setTimeout(function(){ clearInterval(iv); write(); },5200); /* failsafe: the loader never holds the signature hostage */
 })();</script>
 </body>
 </html>
