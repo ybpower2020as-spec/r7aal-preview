@@ -4158,5 +4158,56 @@ var R7AAL_STATUS = {
   setTimeout(clear,400); setTimeout(clear,1400); setTimeout(clear,3000);
 })();
 </script>
+<style>
+/* ===== v7CJ — light parallax on the work media: the picture drifts, the card does not ===== */
+.deck .card .cimg{transform:translate3d(0,var(--py,0px),0) scale(.98)}
+@media (hover:hover){.deck .card:hover .cimg{transform:translate3d(0,var(--py,0px),0) scale(1)}}
+.section img[data-py]{transform:translate3d(0,var(--py,0px),0)}
+</style>
+<script>
+/* ===== v7CJ — the blocks under the hero ride the scroll: they fade and slide with their own
+   progress, and the work pictures drift a little. One rAF loop, CSS transforms, no libraries. */
+(function(){
+  'use strict';
+  var hero = document.querySelector('.hero');
+  var reduce = false;
+  try{ reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+  var calm = reduce ? 0.45 : 1;
+  function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
+  function pick(sel){
+    return [].slice.call(document.querySelectorAll(sel)).filter(function(el){
+      return !hero || !hero.contains(el);
+    });
+  }
+  var flow = pick('.deck, .process .pin-head');
+  var pics = pick('.deck .card .cimg, .section img');
+  if(!flow.length && !pics.length) return;
+  pics.forEach(function(el){ el.setAttribute('data-py', ''); });
+  var ticking = false, vh = innerHeight;
+  function frame(){
+    ticking = false;
+    vh = innerHeight;
+    var i, el, r, p;
+    for(i = 0; i < flow.length; i++){
+      el = flow[i]; r = el.getBoundingClientRect();
+      if(r.bottom < -200 || r.top > vh + 200) continue;
+      p = clamp((vh * 0.95 - r.top) / (vh * 0.5), 0, 1);
+      el.style.opacity = (0.08 + 0.92 * p).toFixed(3);
+      el.style.transform = 'translate3d(0,' + ((1 - p) * 30 * calm).toFixed(1) + 'px,0)';
+    }
+    for(i = 0; i < pics.length; i++){
+      el = pics[i]; r = el.getBoundingClientRect();
+      if(r.bottom < -200 || r.top > vh + 200) continue;
+      var k = clamp((r.top + r.height / 2 - vh / 2) / vh, -1, 1);
+      el.style.setProperty('--py', (k * -16 * calm).toFixed(1) + 'px');
+    }
+  }
+  function onS(){ if(!ticking){ ticking = true; requestAnimationFrame(frame); } }
+  addEventListener('scroll', onS, {passive:true});
+  addEventListener('resize', onS, {passive:true});
+  document.addEventListener('langchange', function(){ setTimeout(onS, 80); });
+  frame(); setTimeout(frame, 400); setTimeout(frame, 1400); setTimeout(frame, 2800);
+})();
+
 </body>
 </html>
