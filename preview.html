@@ -4131,5 +4131,32 @@ var R7AAL_STATUS = {
 
 
 
+<style>
+/* ===== v7CF — the status line above the hero always clears the fixed nav ===== */
+.hero .hero-kick{margin-top:0}
+</style>
+<script>
+(function(){
+  var nav=document.getElementById('nav');
+  var hero=document.querySelector('.hero');
+  var kick=document.querySelector('.hero .hero-kick');
+  if(!nav||!hero||!kick) return;
+  var GAP=18;
+  function clear(){
+    kick.style.marginTop='';
+    var nb=nav.getBoundingClientRect().bottom;
+    var pad=parseFloat(getComputedStyle(hero).paddingTop)||0;
+    var heroDocTop=hero.getBoundingClientRect().top+window.pageYOffset;
+    var need=Math.round(nb+GAP-(heroDocTop+pad));
+    if(need>0) kick.style.marginTop=need+'px';
+  }
+  window.r7aalNavClear=clear;
+  clear();
+  window.addEventListener('resize',clear);
+  window.addEventListener('orientationchange',function(){ setTimeout(clear,150); });
+  document.addEventListener('langchange',function(){ setTimeout(clear,80); });
+  setTimeout(clear,400); setTimeout(clear,1400); setTimeout(clear,3000);
+})();
+</script>
 </body>
 </html>
